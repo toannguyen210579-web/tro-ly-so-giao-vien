@@ -9,9 +9,18 @@ mkdir -p "$R" "$OUT" /root/.local/share/unity3d/Unity /root/.cache/unity3d /root
 
 # Unity 6 Personal là giấy phép theo tài khoản (named user). Theo tài liệu Unity: kích hoạt bằng dòng lệnh
 # với "-serial" KHÔNG kèm giá trị + -username + -password (GameCI truyền "-serial x" nên báo "serial invalid").
+# Nếu UNITY_LICENSE là tệp Unity_lic.ulf kiểu cũ (có <DeveloperData>) thì lấy số serial Personal trong đó (cách của GameCI).
+SERIAL=""
+if printf '%s' "$UNITY_LICENSE" | grep -q '<DeveloperData Value="'; then
+  SERIAL=$(printf '%s' "$UNITY_LICENSE" | grep -o '<DeveloperData Value="[^"]*"' | head -1 | sed 's/.*Value="//; s/"$//' | base64 -d 2>/dev/null | tail -c +5 | tr -d '\0\r\n')
+  [ -n "$SERIAL" ] && echo "::add-mask::$SERIAL"
+  echo "tep .ulf co serial: $([ -n "$SERIAL" ] && echo co || echo khong) (dai ${#SERIAL})"
+else
+  echo "tep giay phep khong co DeveloperData (dang giay phep theo tai khoan), kich hoat khong serial"
+fi
 echo "=== kich hoat giay phep Personal ==="
 unity-editor -batchmode -nographics -quit -logFile /dev/stdout \
-  -serial -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /w/du-an 2>&1 | tee "$R/kich_hoat.log"
+  -serial $SERIAL -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /w/du-an 2>&1 | tee "$R/kich_hoat.log"
 echo "=== ma thoat kich hoat: ${PIPESTATUS[0]} ==="
 ls -la /root/.config/unity3d/Unity/licenses /root/.local/share/unity3d/Unity 2>/dev/null | sed 's/^/  /' || true
 
@@ -29,7 +38,7 @@ dung 1; ma=$?
 echo "=== ma thoat Unity: $ma ==="
 if ! { [ "$ma" -eq 0 ] && [ -f "$OUT/index.html" ]; } && grep -qiE "No ULF license|No license activation|0 entitlement groups|no valid Unity Editor license|headless' was not found" "$R/unity_1.log"; then
   echo "=== lan 2: dong goi kem dang nhap ==="
-  dung 2 -serial -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"; ma=$?
+  dung 2 -serial $SERIAL -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"; ma=$?
   echo "=== ma thoat Unity: $ma ==="
 fi
 
