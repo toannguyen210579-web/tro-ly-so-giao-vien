@@ -4,7 +4,7 @@ name: Thanh co - dong goi WebGL
 on:
   push:
     branches: [thanh-co-unity]
-    paths: ['thanhco/nguon.enc', '.github/workflows/thanhco_dong_goi.yml', 'thanhco/tai_tai_nguyen.py', 'thanhco/quay_phim.cjs']
+    paths: ['thanhco/nguon.enc', '.github/workflows/thanhco_dong_goi.yml', 'thanhco/tai_tai_nguyen.py', 'thanhco/quay_phim.cjs', 'thanhco/dung_unity.sh']
   workflow_dispatch:
 permissions:
   contents: write
@@ -80,24 +80,19 @@ jobs:
           path: du-an/Library
           key: Library-thanhco-${{ hashFiles('thanhco/nguon.enc') }}
           restore-keys: Library-thanhco-
-      - name: Dong goi WebGL (GameCI)
+      - name: Dong goi WebGL (Unity 6, dang nhap Personal)
         id: dung
         if: steps.bm.outputs.thieu == ''
         continue-on-error: true
-        uses: game-ci/unity-builder@v4
+        timeout-minutes: 150
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          projectPath: du-an
-          targetPlatform: WebGL
-          unityVersion: 6000.0.17f1
-          customImage: unityci/editor:ubuntu-6000.0.17f1-webgl-4
-          buildMethod: ThanhCoBuild.DungWebGL
-          buildName: GiongPhaThanh
-          buildsPath: build
-          allowDirtyBuild: true
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          docker pull -q unityci/editor:ubuntu-6000.0.17f1-webgl-4
+          docker run --rm -e UNITY_EMAIL -e UNITY_PASSWORD -e UNITY_LICENSE \
+            -v "$GITHUB_WORKSPACE":/w -w /w unityci/editor:ubuntu-6000.0.17f1-webgl-4 bash /w/thanhco/dung_unity.sh
       - name: Day ban dung len nhanh thanh-co-ban-dung
         if: steps.bm.outputs.thieu == ''
         env:
@@ -105,7 +100,9 @@ jobs:
         run: |
           echo "$(date -u +%FT%TZ) ket qua dong goi: ${{ steps.dung.outcome }}" >> /tmp/ra/trang_thai.txt
           ls -laR build | head -60 >> /tmp/ra/trang_thai.txt || true
-          bash thanhco/day_ket_qua.sh dong_goi /tmp/ra/trang_thai.txt
+          cp build/nhat_ky/loi_gon.txt /tmp/ra/loi_gon.txt 2>/dev/null || true
+          tail -n 400 build/nhat_ky/unity_1.log > /tmp/ra/unity_cuoi.log 2>/dev/null || true
+          bash thanhco/day_ket_qua.sh dong_goi /tmp/ra/trang_thai.txt $(ls /tmp/ra/loi_gon.txt /tmp/ra/unity_cuoi.log 2>/dev/null)
           D=$(find build -name index.html -path "*GiongPhaThanh*" -printf '%h\n' | head -1)
           if [ -n "$D" ]; then
             sudo chown -R "$(id -u)" build || true
