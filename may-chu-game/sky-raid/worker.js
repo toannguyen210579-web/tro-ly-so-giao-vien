@@ -1,6 +1,7 @@
 // Máy chủ chơi online của Sky Raid (Phi Công Đột Kích), chạy trên Cloudflare Workers.
 // - Board: bảng xếp hạng (điểm nhiệm vụ cộng dồn, điểm tuần, số máy bay bắn hạ khi đấu online), lưu SQLite.
 // - Lobby: ghép trận nhanh (phòng công khai) và tạo phòng riêng có mã 4 ký tự.
+// Mã máy bay do máy điều khiển (bot) bắt đầu bằng '_' (mã người chơi chỉ có chữ thường và số).
 // - Room: một phòng chơi, tối đa 6 người, nối bằng WebSocket; chỉ chuyển tiếp vị trí, phát bắn trúng, tính điểm, đếm giờ trận.
 // Máy chủ không chạy mô phỏng bay: mỗi máy tự tính máy bay của mình; máy bay do máy điều khiển (bot) chạy trên máy chủ phòng (host).
 // Không có chat.
@@ -198,19 +199,19 @@ export class Room extends DurableObject {
     const s = this.st;
     switch (m.t) {
       case 's': case 'b': case 'fx': m.f = me; this.bcast(m, ws); break;   // my plane, the bots (from the host), effects: pass on
-      case 'hit': {   // m.to: a player id, or a bot id ("b...") that lives on the host
+      case 'hit': {   // m.to: a player id, or a bot id ("_1", "_2"...) that lives on the host
         const to = String(m.to || ''), d = Math.max(0, Math.min(200, +m.d || 0));
         if (!d || to === me) break;
-        this.sendTo(to[0] === 'b' ? s.host : to, { t: 'hit', to, d, f: me, k: m.k === 'm' ? 'm' : 'g' });
+        this.sendTo(to[0] === '_' ? s.host : to, { t: 'hit', to, d, f: me, k: m.k === 'm' ? 'm' : 'g', bb: /^_\d{1,5}$/.test(m.bb || '') && me === s.host ? m.bb : undefined });   // bb: a bot on the host fired it
         break;
       }
       case 'die': {   // m.id: who went down (the sender, or a bot when the sender is the host); m.by: who shot it down
         if (s.ph !== 'play') break;
         const id = String(m.id || me), by = String(m.by || '');
-        if (id !== me && !(id[0] === 'b' && me === s.host)) break;
-        if (id[0] !== 'b') { s.sc[id] = s.sc[id] || { n: 'Pilot', k: 0, d: 0 }; s.sc[id].d++; }
-        if (by && by !== id && by[0] !== 'b' && s.sc[by]) s.sc[by].k++;
-        if (s.mode === 'coop' && id[0] === 'b') s.team = (s.team || 0) + 1;
+        if (id !== me && !(id[0] === '_' && me === s.host)) break;
+        if (id[0] !== '_') { s.sc[id] = s.sc[id] || { n: 'Pilot', k: 0, d: 0 }; s.sc[id].d++; }
+        if (by && by !== id && by[0] !== '_' && s.sc[by]) s.sc[by].k++;
+        if (s.mode === 'coop' && id[0] === '_') s.team = (s.team || 0) + 1;
         this.bcast({ t: 'kill', id, by, sc: s.sc, team: s.team || 0 });
         await this.save(); break;
       }

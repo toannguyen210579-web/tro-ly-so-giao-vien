@@ -42,10 +42,10 @@ function conn(room, pid, name, jet = 'viper') {
   p2.send({ t: 'start' }); await sleep(300); ok(!p1.box.some(x => x.t === 'go'), 'người không phải chủ phòng không bắt đầu được');
   p1.send({ t: 'start' }); m = await p2.wait(x => x.t === 'go'); ok(m && m.ph === 'play' && m.end > Date.now(), 'chủ phòng bắt đầu trận');
   p1.send({ t: 's', p: [1, 2, 3], v: [0, 0, 50], a: [0, 0, 0], h: 100 }); m = await p2.wait(x => x.t === 's'); ok(m && m.f === a && m.p[2] === 3, 'vị trí người 1 tới người 2');
-  p1.send({ t: 'b', l: [['b1', 0, 100, 0, 0, 0, 1, 0, 1]] }); m = await p2.wait(x => x.t === 'b'); ok(!!m, 'máy bay máy (bot) từ chủ phòng tới người 2');
-  p2.send({ t: 'hit', to: 'b1', d: 9 }); m = await p1.wait(x => x.t === 'hit' && x.to === 'b1'); ok(m && m.f === b && m.d === 9, 'người 2 bắn trúng bot, chủ phòng nhận');
-  p1.send({ t: 'die', id: 'b1', by: b }); m = await p2.wait(x => x.t === 'kill' && x.id === 'b1'); ok(m && m.sc[b].k === 1 && m.team === 1, 'bot rơi, người 2 được tính 1 lần hạ');
-  p2.send({ t: 'die', id: 'b2', by: b }); await sleep(300); ok(!p1.box.some(x => x.t === 'kill' && x.id === 'b2'), 'người thường không tự báo bot rơi được');
+  p1.send({ t: 'b', l: [['_1', 0, 100, 0, 0, 0, 1, 0, 1]] }); m = await p2.wait(x => x.t === 'b'); ok(!!m, 'máy bay máy (bot) từ chủ phòng tới người 2');
+  p2.send({ t: 'hit', to: '_1', d: 9 }); m = await p1.wait(x => x.t === 'hit' && x.to === '_1'); ok(m && m.f === b && m.d === 9, 'người 2 bắn trúng bot, chủ phòng nhận');
+  p1.send({ t: 'die', id: '_1', by: b }); m = await p2.wait(x => x.t === 'kill' && x.id === '_1'); ok(m && m.sc[b].k === 1 && m.team === 1, 'bot rơi, người 2 được tính 1 lần hạ');
+  p2.send({ t: 'die', id: '_2', by: b }); await sleep(300); ok(!p1.box.some(x => x.t === 'kill' && x.id === '_2'), 'người thường không tự báo bot rơi được');
   p1.send({ t: 'win' }); m = await p2.wait(x => x.t === 'end'); ok(m && m.won && m.list.length === 2, 'thắng trận cùng phe ' + JSON.stringify(m && m.list));
   p1.ws.close(); m = await p2.wait(x => x.t === 'host'); ok(m && m.pid === b, 'chủ phòng rời, người 2 thành chủ phòng');
   p2.ws.close();
