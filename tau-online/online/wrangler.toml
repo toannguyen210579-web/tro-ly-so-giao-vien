@@ -1,0 +1,23 @@
+name = "sea-patrol-online"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[[durable_objects.bindings]]
+name = "SANH"
+class_name = "Sanh"
+
+[[durable_objects.bindings]]
+name = "PHONG"
+class_name = "Phong"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sanh", "Phong"]
+
+[[durable_objects.bindings]]
+name = "BXH"
+class_name = "BangXH"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["BangXH"]

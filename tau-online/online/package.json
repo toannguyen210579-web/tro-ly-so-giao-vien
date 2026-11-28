@@ -1,0 +1,1 @@
+{ "name": "sea-patrol-online", "private": true, "type": "module", "devDependencies": { "wrangler": "^4.40.0", "ws": "^8.18.0" } }

@@ -1,0 +1,28 @@
+name: Tau tuan tra - trien khai may chu online
+on:
+  workflow_dispatch:
+  push:
+    branches: [sea-patrol-online]
+    paths: ["tau-online/**", ".github/workflows/tau_online_trien_khai.yml"]
+jobs:
+  trien_khai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dua may chu sea-patrol-online len Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: tau-online/online
+          wranglerVersion: "4.165.0"
+          command: deploy
+      - name: Kiem tra /health
+        run: |
+          for i in 1 2 3 4 5 6; do
+            r=$(curl -s --max-time 10 https://sea-patrol-online.toannguyen210579.workers.dev/health || true)
+            echo "lan $i: $r"
+            echo "$r" | grep -q '"ok":true' && exit 0
+            sleep 10
+          done
+          exit 1
