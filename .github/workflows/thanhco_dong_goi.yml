@@ -107,7 +107,7 @@ jobs:
           echo "$(date -u +%FT%TZ) ket qua dong goi: ${{ steps.dung.outcome }}" >> /tmp/ra/trang_thai.txt
           ls -laR build | head -60 >> /tmp/ra/trang_thai.txt || true
           cp build/nhat_ky/loi_gon.txt /tmp/ra/loi_gon.txt 2>/dev/null || true
-          tail -n 400 build/nhat_ky/unity_1.log > /tmp/ra/unity_cuoi.log 2>/dev/null || true
+          cp build/nhat_ky/unity_cuoi.log /tmp/ra/unity_cuoi.log 2>/dev/null || true
           bash thanhco/day_ket_qua.sh dong_goi /tmp/ra/trang_thai.txt $(ls /tmp/ra/loi_gon.txt /tmp/ra/unity_cuoi.log 2>/dev/null)
           D=$(find build -name index.html -path "*GiongPhaThanh*" -printf '%h\n' | head -1)
           if [ -n "$D" ]; then
