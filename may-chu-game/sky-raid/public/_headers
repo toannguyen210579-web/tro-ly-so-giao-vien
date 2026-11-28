@@ -1,0 +1,3 @@
+/goi/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
