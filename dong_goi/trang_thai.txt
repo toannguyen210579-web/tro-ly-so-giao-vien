@@ -1,30 +1,31 @@
-2026-11-28T14:19:41Z thieu bi mat: khong
+2026-11-28T14:24:59Z thieu bi mat: khong
 dang bi mat: KEY dai 65 (khoa 64 hex: co); LICENSE dai 5714 (the License: 1); EMAIL dai 26 (dang email: 1); PASSWORD dai 11
-2026-11-28T14:23:31Z ket qua dong goi: failure
+2026-11-28T14:28:46Z ket qua dong goi: failure
 build:
 total 16
-drwxrwxrwx 4 root   root   4096 Nov 28 14:23 .
-drwxr-xr-x 7 runner runner 4096 Nov 28 14:23 ..
-drwxrwxrwx 3 root   root   4096 Nov 28 14:23 WebGL
-drwxrwxrwx 2 root   root   4096 Nov 28 14:23 nhat_ky
+drwxrwxrwx 4 root   root   4096 Nov 28 14:28 .
+drwxr-xr-x 7 runner runner 4096 Nov 28 14:28 ..
+drwxrwxrwx 3 root   root   4096 Nov 28 14:28 WebGL
+drwxrwxrwx 2 root   root   4096 Nov 28 14:28 nhat_ky
 
 build/WebGL:
 total 12
-drwxrwxrwx 3 root root 4096 Nov 28 14:23 .
-drwxrwxrwx 4 root root 4096 Nov 28 14:23 ..
-drwxrwxrwx 2 root root 4096 Nov 28 14:23 GiongPhaThanh
+drwxrwxrwx 3 root root 4096 Nov 28 14:28 .
+drwxrwxrwx 4 root root 4096 Nov 28 14:28 ..
+drwxrwxrwx 2 root root 4096 Nov 28 14:28 GiongPhaThanh
 
 build/WebGL/GiongPhaThanh:
 total 8
-drwxrwxrwx 2 root root 4096 Nov 28 14:23 .
-drwxrwxrwx 3 root root 4096 Nov 28 14:23 ..
+drwxrwxrwx 2 root root 4096 Nov 28 14:28 .
+drwxrwxrwx 3 root root 4096 Nov 28 14:28 ..
 
 build/nhat_ky:
-total 28
-drwxrwxrwx 2 root root 4096 Nov 28 14:23 .
-drwxrwxrwx 4 root root 4096 Nov 28 14:23 ..
--rw-rw-rw- 1 root root 2240 Nov 28 14:23 loi_gon.txt
--rw-rw-rw- 1 root root 2162 Nov 28 14:23 tra_giay_phep.log
--rw-rw-rw- 1 root root 3961 Nov 28 14:23 unity_1.log
--rw-rw-rw- 1 root root 3693 Nov 28 14:23 unity_2.log
--rw-rw-rw- 1 root root 3693 Nov 28 14:23 unity_cuoi.log
+total 32
+drwxrwxrwx 2 root root 4096 Nov 28 14:28 .
+drwxrwxrwx 4 root root 4096 Nov 28 14:28 ..
+-rw-rw-rw- 1 root root 3739 Nov 28 14:28 kich_hoat.log
+-rw-rw-rw- 1 root root 2871 Nov 28 14:28 loi_gon.txt
+-rw-rw-rw- 1 root root 2160 Nov 28 14:28 tra_giay_phep.log
+-rw-rw-rw- 1 root root 3687 Nov 28 14:28 unity_1.log
+-rw-rw-rw- 1 root root 3740 Nov 28 14:28 unity_2.log
+-rw-rw-rw- 1 root root 3740 Nov 28 14:28 unity_cuoi.log

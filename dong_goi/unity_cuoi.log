@@ -22,27 +22,31 @@ Branch:                  trunk
 Build type:              Release
 Batch mode:              YES
 System name:             Linux
-Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
-Kernel version:          7.0.0-1020-azure
+Distro version:          #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026
+Kernel version:          7.0.0-1018-aws
 Architecture:            x86_64
-Available memory:        15982 MB
+Available memory:        15700 MB
+User toannguyen210579@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Connection attempt to the License Client on channel: "LicenseClient-root" failed because channel doesn't exist; code: "0x80000002"
-[Licensing::Module] Successfully launched the LicensingClient (PId: 90)
-[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2026-11-28T14:23:28.375557Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 144)
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-root" at "2026-11-28T14:28:42.35676Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.16.0-alpha.1+3676804
-  Session Id:              c508468e726d425e9b5c94ace53ddcf8
-  Correlation Id:          7b2d99bd4b16214698d72dd0d636f0cc
-  External correlation Id: 1074485162211699676
+  Session Id:              da9963f6e6a34409ab31dda8488f4a1d
+  Correlation Id:          90b174597ce6ecbef7500aa86f00664b
+  External correlation Id: 5684289875842051751
   Machine Id:              D7nTUnjNAmtsUMcnoyrqkgIbYdM=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.05s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2026-11-28T14:23:28.428217Z"
-[Licensing::Module] Connected to LicensingClient (PId: 90, launch time: 0.00, total connection time: 0.43s)
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
-[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-root-notifications" at "2026-11-28T14:28:42.395991Z"
+[Licensing::Module] Connected to LicensingClient (PId: 144, launch time: 0.00, total connection time: 0.41s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token 6zkKulgtiR...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully activated the entitlement license
+[Licensing::Module] Serial number empty for ULF activation; ignoring
 [Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
 [Licensing::Module] Error: 'com.unity.editor.headless' was not found.
 Pro License: NO

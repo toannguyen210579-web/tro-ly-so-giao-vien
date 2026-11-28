@@ -1,19 +1,29 @@
-##### unity_1.log
-33:[Licensing::Module] Successfully launched the LicensingClient (PId: 33)
-42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.57s, validation: 0.05s, handshake: 0.00s)
+##### kich_hoat.log
+33:[Licensing::Module] Successfully launched the LicensingClient (PId: 32)
+42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.03s, handshake: 0.00s)
 45:[Licensing::Client] Successfully updated the access token
-46:[Licensing::Module] Successfully updated the access token RRoG_YC8OW...
-47:[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,No license activation found for this computer. Entitlement license file deleted.)
-48:[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,No license activation found for this computer. Entitlement license file deleted.)
-49:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
-50:[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
-53:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
-##### unity_2.log
-31:[Licensing::Module] Successfully launched the LicensingClient (PId: 90)
-40:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.05s, handshake: 0.00s)
+46:[Licensing::Module] Successfully updated the access token VOvkqEy2gi...
+47:[Licensing::Client] Successfully processed license management request
+48:[Licensing::Module] Successfully activated the entitlement license
+50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+51:[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
+54:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+##### unity_1.log
+31:[Licensing::Module] Successfully launched the LicensingClient (PId: 89)
+40:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
 43:[Licensing::Module] Error: Access token is unavailable; failed to update
 44:[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
 45:[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
 46:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
 47:[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
 50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+##### unity_2.log
+33:[Licensing::Module] Successfully launched the LicensingClient (PId: 144)
+42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
+45:[Licensing::Client] Successfully updated the access token
+46:[Licensing::Module] Successfully updated the access token 6zkKulgtiR...
+47:[Licensing::Client] Successfully processed license management request
+48:[Licensing::Module] Successfully activated the entitlement license
+50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+51:[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
+54:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
