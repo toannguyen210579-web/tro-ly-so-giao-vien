@@ -7,11 +7,13 @@ R=/w/build/nhat_ky
 OUT=/w/build/WebGL/GiongPhaThanh
 mkdir -p "$R" "$OUT" /root/.local/share/unity3d/Unity /root/.cache/unity3d /root/.config/unity3d
 
-# Giấy phép Hub mới là dạng UnityEntitlementLicense.xml (thẻ <root><License><Entitlements>...<Signature>):
-# đặt đúng chỗ của giấy phép theo tài khoản trên Linux.
-mkdir -p /root/.config/unity3d/Unity/licenses
-printf '%s' "$UNITY_LICENSE" > /root/.config/unity3d/Unity/licenses/UnityEntitlementLicense.xml
-chmod 600 /root/.config/unity3d/Unity/licenses/UnityEntitlementLicense.xml
+# Unity 6 Personal là giấy phép theo tài khoản (named user). Theo tài liệu Unity: kích hoạt bằng dòng lệnh
+# với "-serial" KHÔNG kèm giá trị + -username + -password (GameCI truyền "-serial x" nên báo "serial invalid").
+echo "=== kich hoat giay phep Personal ==="
+unity-editor -batchmode -nographics -quit -logFile /dev/stdout \
+  -serial -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /w/du-an 2>&1 | tee "$R/kich_hoat.log"
+echo "=== ma thoat kich hoat: ${PIPESTATUS[0]} ==="
+ls -la /root/.config/unity3d/Unity/licenses /root/.local/share/unity3d/Unity 2>/dev/null | sed 's/^/  /' || true
 
 dung() {
   local lan="$1"; shift
@@ -22,12 +24,12 @@ dung() {
 }
 
 ma=1
-echo "=== lan 1: tep giay phep + dang nhap ==="
-dung 1 -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"; ma=$?
+echo "=== lan 1: dong goi ==="
+dung 1; ma=$?
 echo "=== ma thoat Unity: $ma ==="
-if ! { [ "$ma" -eq 0 ] && [ -f "$OUT/index.html" ]; } && grep -qiE "No ULF license|No license activation|0 entitlement groups|no valid Unity Editor license" "$R/unity_1.log"; then
-  echo "=== lan 2: chi tep giay phep, khong dang nhap ==="
-  dung 2; ma=$?
+if ! { [ "$ma" -eq 0 ] && [ -f "$OUT/index.html" ]; } && grep -qiE "No ULF license|No license activation|0 entitlement groups|no valid Unity Editor license|headless' was not found" "$R/unity_1.log"; then
+  echo "=== lan 2: dong goi kem dang nhap ==="
+  dung 2 -serial -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"; ma=$?
   echo "=== ma thoat Unity: $ma ==="
 fi
 
@@ -36,7 +38,7 @@ unity-editor -batchmode -nographics -quit -logFile /dev/stdout -returnlicense \
   -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" > "$R/tra_giay_phep.log" 2>&1 || true
 
 # gom lỗi gọn để đọc
-for f in "$R"/unity_*.log; do echo "##### $(basename "$f")"; grep -nE "error CS|Shader error|Error building|BuildFailedException|Exception:|\[Licensing::(Client|Module)\].*(Error|fail|activated|Successfully)|Build (succeeded|completed|failed)|ThanhCoBuild|Build Finished|Result:" "$f" | head -150; done > "$R/loi_gon.txt" 2>/dev/null || true
+for f in "$R"/kich_hoat.log "$R"/unity_*.log; do echo "##### $(basename "$f")"; grep -nE "error CS|Shader error|Error building|BuildFailedException|Exception:|\[Licensing::(Client|Module)\].*(Error|fail|activated|Successfully)|Build (succeeded|completed|failed)|ThanhCoBuild|Build Finished|Result:" "$f" | head -150; done > "$R/loi_gon.txt" 2>/dev/null || true
 cuoi=$(ls -t "$R"/unity_*.log 2>/dev/null | head -1); [ -n "$cuoi" ] && tail -n 400 "$cuoi" > "$R/unity_cuoi.log"
 chmod -R a+rwX /w/build /w/du-an/Library 2>/dev/null || true
 exit "$ma"
