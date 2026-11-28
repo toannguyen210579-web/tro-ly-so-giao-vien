@@ -37,6 +37,12 @@ jobs:
           ee=$(printf '%s' "$E" | grep -cE '^[^@ ]+@[^@ ]+\.[^@ ]+$' || true)
           dang="KEY dai ${#K} (khoa 64 hex: $([ -n "$kk" ] && echo co || echo khong)); LICENSE dai ${#L} (the License: $ll); EMAIL dai ${#E} (dang email: $ee); PASSWORD dai ${#P}"
           echo "$dang"
+          # cấu trúc tệp giấy phép (chỉ tên thẻ, số lượng; không in nội dung)
+          printf '%s' "$L" > /tmp/l.ulf
+          echo "giay phep: dong=$(wc -l < /tmp/l.ulf) CR=$(grep -c $'\r' /tmp/l.ulf) BOM=$(head -c3 /tmp/l.ulf | od -An -tx1 | tr -d ' ') dau=$(head -c 40 /tmp/l.ulf | tr -cd '<>?a-zA-Z =.\"0-9')"
+          echo "the: $(grep -oE '<[A-Za-z]+' /tmp/l.ulf | sort | uniq -c | tr '\n' ' ' | tr -s ' ')"
+          echo "Signature=$(grep -c '<Signature' /tmp/l.ulf) DeveloperData=$(grep -c '<DeveloperData' /tmp/l.ulf) cuoi=$(tail -c 30 /tmp/l.ulf | tr -cd '<>/a-zA-Z')"
+          rm -f /tmp/l.ulf
           echo "dang=$dang" >> "$GITHUB_OUTPUT"
           mkdir -p /tmp/ra
           echo "$(date -u +%FT%TZ) thieu bi mat:${thieu:- khong}" > /tmp/ra/trang_thai.txt
