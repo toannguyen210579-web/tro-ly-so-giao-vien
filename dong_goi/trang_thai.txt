@@ -1,3 +1,29 @@
-2026-11-28T13:56:53Z thieu bi mat: khong
+2026-11-28T14:13:25Z thieu bi mat: khong
 dang bi mat: KEY dai 65 (khoa 64 hex: co); LICENSE dai 5714 (the License: 1); EMAIL dai 26 (dang email: 1); PASSWORD dai 11
-2026-11-28T14:09:36Z ket qua dong goi: failure
+2026-11-28T14:16:56Z ket qua dong goi: failure
+build:
+total 16
+drwxrwxrwx 4 root   root   4096 Nov 28 14:16 .
+drwxr-xr-x 7 runner runner 4096 Nov 28 14:16 ..
+drwxrwxrwx 3 root   root   4096 Nov 28 14:16 WebGL
+drwxrwxrwx 2 root   root   4096 Nov 28 14:16 nhat_ky
+
+build/WebGL:
+total 12
+drwxrwxrwx 3 root root 4096 Nov 28 14:16 .
+drwxrwxrwx 4 root root 4096 Nov 28 14:16 ..
+drwxrwxrwx 2 root root 4096 Nov 28 14:16 GiongPhaThanh
+
+build/WebGL/GiongPhaThanh:
+total 8
+drwxrwxrwx 2 root root 4096 Nov 28 14:16 .
+drwxrwxrwx 3 root root 4096 Nov 28 14:16 ..
+
+build/nhat_ky:
+total 24
+drwxrwxrwx 2 root root 4096 Nov 28 14:16 .
+drwxrwxrwx 4 root root 4096 Nov 28 14:16 ..
+-rw-rw-rw- 1 root root 1462 Nov 28 14:16 loi_gon.txt
+-rw-rw-rw- 1 root root 2162 Nov 28 14:16 tra_giay_phep.log
+-rw-rw-rw- 1 root root 3893 Nov 28 14:16 unity_1.log
+-rw-rw-rw- 1 root root 3987 Nov 28 14:16 unity_2.log
