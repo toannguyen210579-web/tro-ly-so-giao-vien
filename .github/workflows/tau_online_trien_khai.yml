@@ -26,3 +26,8 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Thu 3 nguoi choi gia trong 15 giay (khong ghi bang xep hang)
+        working-directory: tau-online/online
+        run: |
+          npm install --no-save ws@8.18.0 >/dev/null 2>&1
+          node thu/may_khach.mjs https://sea-patrol-online.toannguyen210579.workers.dev 3 15
