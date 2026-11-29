@@ -1,0 +1,36 @@
+name: Sao trang web trolysogiaovien.com
+# Tải nguyên bản trang web đang chạy (Cloudflare Pages, đưa lên bằng tệp zip nên không có mã trong kho) về nhánh
+# trang-web-dang-chay, để Claude sửa, thêm trang rồi đóng gói zip mới cho người dùng bấm Deploy. Không đưa gì lên mạng.
+on:
+  workflow_dispatch:
+  push:
+    branches: [tien-ich]
+    paths: [".github/workflows/sao_trang_web.yml"]
+permissions:
+  contents: write
+jobs:
+  sao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Tải trang (theo sitemap và liên kết trong trang)
+        run: |
+          mkdir -p /tmp/site && cd /tmp/site
+          for p in / /sitemap.xml /robots.txt /favicon.svg /_headers /_redirects /teachdesk/privacy/ /teachdesk/support/; do
+            curl -sS -o /dev/null -w "%{http_code} $p\n" "https://trolysogiaovien.com$p"
+          done
+          wget -q -m -np -nH -e robots=off --adjust-extension=off -P . https://trolysogiaovien.com/ || true
+          curl -s https://trolysogiaovien.com/sitemap.xml -o sitemap.xml
+          for u in $(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g'); do
+            d=$(echo "$u" | sed 's#https://trolysogiaovien.com##'); [ -z "$d" ] && d=/
+            mkdir -p ".$d"; curl -s "$u" -o ".${d%/}/index.html"
+          done
+          for f in robots.txt favicon.svg; do curl -sf "https://trolysogiaovien.com/$f" -o "$f" || true; done
+          find . -type f | sort | sed 's#^\./##' > ../ds.txt; cat ../ds.txt; du -sh .
+      - name: Đẩy lên nhánh trang-web-dang-chay
+        run: |
+          cd /tmp/site
+          git init -q -b trang-web-dang-chay
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Bản trang web đang chạy $(date -u +%F)"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" trang-web-dang-chay
