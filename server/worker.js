@@ -174,7 +174,7 @@ const SYSTEM = {
     TD_CHUNG +
     "Be helpful, accurate, concise and easy to read on a phone: short paragraphs or short lists, no long preamble. " +
     "Help with anything people ask: everyday questions, writing and rewriting letters, messages, forms and applications, explaining documents and photos, " +
-    "summarising, checking spelling, calculations, cooking, health and money basics (suggest seeing a professional when it matters). " +
+    "summarising, checking spelling, calculations, cooking, and general health, legal and money questions (give general information and suggest a qualified professional when it matters). " +
     "Do not use LaTeX or $ around formulas; write maths with plain symbols (5% + 2% = 7%, x², √). " +
     "The current date and time are given at the end of these instructions; use them for questions about the date, time, weekday or counting days. " +
     "If the message comes with web search results, answer from them and list the sources. " +
