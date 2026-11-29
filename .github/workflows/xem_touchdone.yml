@@ -39,6 +39,14 @@ jobs:
         env:
           TIEN_ICH: "true"
       - run: flutter pub get
+      # Kho Maven đôi khi báo quá tải (429): đóng gói trước, tối đa 3 lần, để lúc chạy trên máy giả lập đã có sẵn thư viện
+      - name: Đóng gói trước (thử lại khi kho thư viện quá tải)
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --debug --dart-define=TIEN_ICH=true && exit 0
+            echo "Đóng gói lỗi lần $i, chờ rồi thử lại"; sleep $((i * 60))
+          done
+          exit 1
       - name: Cỡ màn hình
         id: co
         run: |
@@ -67,9 +75,11 @@ jobs:
         run: |
           mkdir -p /tmp/anh
           cp anh_chay_thu/td_*.png /tmp/anh/ 2>/dev/null || true
+          ls /tmp/anh/td_*.png >/dev/null 2>&1 || { echo "::error::Không chụp được ảnh nào"; KHONG_CO=1; }
           grep -E "KQ|All tests passed|Some tests failed|EXCEPTION" ket_qua.txt > /tmp/anh/ket_qua.txt 2>/dev/null || true
           cd /tmp/anh
           git init -q -b anh-touchdone-${{ matrix.tieng }}-${{ matrix.may }}
           git add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Ảnh TouchDone ${{ matrix.tieng }} ${{ matrix.may }} (${GITHUB_SHA::7})"
+          [ -n "${KHONG_CO:-}" ] && exit 1
           git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" anh-touchdone-${{ matrix.tieng }}-${{ matrix.may }}
