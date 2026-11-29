@@ -34,9 +34,11 @@ function conn(room, pid, name, jet = 'viper') {
   const c = rid(); r = await J('/score', { pid: c, name: 'fuck you', mission: 1, gain: 10 }); r = await J('/top?b=all&n=100&pid=' + c); ok(r.j.rows.find(x => x.me).n === 'Pilot', 'tên tục bị thay bằng Pilot');
   // ---- phòng riêng, chơi cùng phe ----
   r = await J('/create', { mode: 'coop' }); const code = r.j.room; ok(/^[A-Z0-9]{4}$/.test(code) && r.j.mode === 'coop', 'tạo phòng ' + code);
-  const p1 = conn(code, a, 'Anh Toàn', 'falcon'), p2 = conn(code, b, 'Bạn 2', 'viper');
-  ok(await p1.open && await p2.open, 'hai người nối được');
+  // người 1 vào trước (vào cùng lúc thì ai tới máy chủ trước người đó làm chủ phòng)
+  const p1 = conn(code, a, 'Anh Toàn', 'falcon');
   let m = await p1.wait(x => x.t === 'hi'); ok(m && m.host === a && m.mode === 'coop' && m.ph === 'wait', 'người 1 là chủ phòng');
+  const p2 = conn(code, b, 'Bạn 2', 'viper');
+  ok(await p1.open && await p2.open, 'hai người nối được');
   m = await p1.wait(x => x.t === 'join' && x.pid === b); ok(!!m, 'người 1 thấy người 2 vào');
   m = await p2.wait(x => x.t === 'hi'); ok(m && m.list.length === 1 && m.list[0].pid === a, 'người 2 thấy danh sách có người 1');
   p2.send({ t: 'start' }); await sleep(300); ok(!p1.box.some(x => x.t === 'go'), 'người không phải chủ phòng không bắt đầu được');
