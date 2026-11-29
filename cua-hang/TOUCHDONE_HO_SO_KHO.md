@@ -168,6 +168,7 @@ TouchDone is a free everyday assistant: Ask AI, Translate, Scan to PDF, ID photo
 | Trang chính sách, hỗ trợ | Claude (máy chủ tro-ly-gv) | Xong 29/11 |
 | Lập app trên App Store Connect (Apple không cho lập qua API) | Claude trên trình duyệt đã đăng nhập Apple; cần cuộc trò chuyện nối được máy | Chưa |
 | Đóng gói iPhone, đẩy TestFlight | Claude (bấm chạy touchdone_ios.yml sau khi có app) | Chờ bước trên |
-| Ảnh chụp màn cho kho (iPhone 6,9 in, iPad 13 in; Play: điện thoại) | Claude | Chưa |
+| Điền hồ sơ App Store Connect (chữ Anh, Việt, ảnh, tuổi, giá miễn phí, phạm vi, ghi chú người duyệt) | Claude (bấm chạy `touchdone_ho_so.yml`, tool/tien_ich/ho_so_asc.py; không gửi duyệt) | Chờ có app |
+| Ảnh chụp màn cho kho (iPhone 6,9 in, iPad 13 in; Play: điện thoại, ảnh nổi bật 1024×500, biểu tượng 512) | Claude | Xong 29/11: `cua-hang/touchdone/anh/vi|en/`, 7 ảnh mỗi loại, chụp từ app chạy thật trên máy giả lập (câu trả lời AI thật, giấy mẫu tự dựng), kiểu A nền chuyển màu; chụp lại: `xem_touchdone.yml`, dựng lại: `tool/tien_ich/anh_kho.py` |
 | Lập app trên Google Play Console, thử nghiệm kín 12 người 14 ngày (tài khoản cá nhân) | Claude trên trình duyệt; người dùng mời người thật, không tạo tài khoản giả | Chưa |
 | Gửi duyệt | Chỉ khi người dùng nói "gửi duyệt" | Chưa |
