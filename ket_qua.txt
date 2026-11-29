@@ -1,0 +1,23 @@
+I/flutter ( 5160): KQ tieng: vi, laQuocTe: false
+I/flutter ( 5160): KQ chup 01_trang_chu: on
+I/flutter ( 5160): KQ hoi_chu: co tra loi
+I/flutter ( 5160): KQ chup 10_hoi_chu: on
+I/flutter ( 5160): KQ hoi_chu: xong
+I/flutter ( 5160): KQ chup 11_hoi_anh_truoc: on
+I/flutter ( 5160): KQ hoi_anh: co tra loi
+I/flutter ( 5160): KQ chup 13_hoi_anh_cuoi: on
+I/flutter ( 5160): KQ chup 12_hoi_anh: on
+I/flutter ( 5160): KQ hoi_anh: xong
+I/flutter ( 5160): KQ chup 20_dich_truoc: on
+I/flutter ( 5160): KQ dich: xong
+I/flutter ( 5160): KQ chup 21_dich_xong: on
+I/flutter ( 5160): KQ chup 22_dich_ket_qua: on
+I/flutter ( 5160): KQ dich: xong
+I/flutter ( 5160): KQ chup 30_sang_word: on
+I/flutter ( 5160): KQ sang_word: xong
+I/flutter ( 5160): KQ chup 40_quet: on
+I/flutter ( 5160): KQ quet: xong
+I/flutter ( 5160): KQ chup 50_doc_to: on
+I/flutter ( 5160): KQ doc_to: xong
+I/flutter ( 5160): 02:14 +2: All tests passed!
+All tests passed.
