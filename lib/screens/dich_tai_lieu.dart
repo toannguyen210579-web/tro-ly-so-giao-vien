@@ -8,6 +8,8 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../data/dich.dart';
 import '../main.dart';
+import '../quoc_te/ngon_ngu.dart' show tenTieng;
+import '../quoc_te/quoc_te.dart';
 import '../services/anh_trang.dart' show anhGuiAi, chonTrangTuTep;
 import '../services/chia_se.dart';
 import '../services/chon_tep.dart';
@@ -30,10 +32,21 @@ class DichTaiLieu extends StatefulWidget {
   State<DichTaiLieu> createState() => _DichTaiLieuState();
 }
 
+/// Ngôn ngữ đích của bản TouchDone tiếng nước ngoài: tiếng đang dùng trước, rồi các tiếng hay dịch.
+/// Tên viết bằng chính tiếng đó; máy chủ đọc được mọi tên.
+List<String> get _dsDichQT {
+  final ds = <String>[tenTieng[tieng.value] ?? 'English', 'English', 'Tiếng Việt', '中文', '日本語', '한국어', 'Français', 'Español', 'Deutsch'];
+  final kq = <String>[];
+  for (final n in ds) {
+    if (!kq.contains(n)) kq.add(n);
+  }
+  return kq;
+}
+
 class _DichTaiLieuState extends State<DichTaiLieu> {
   final _chu = TextEditingController();
   final _trang = <String>[]; // ảnh, trang PDF cần dịch (đường dẫn tệp ảnh)
-  String _den = 'Tiếng Việt';
+  String _den = laQuocTe ? _dsDichQT.first : 'Tiếng Việt';
   String _kieu = kieuSatNghia;
   bool _songNgu = false;
   bool _dangDich = false;
@@ -71,18 +84,18 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
         final tiep = await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
-            title: Text('Đã có ${_trang.length} trang'),
-            content: const Text('Chụp thêm trang tiếp theo?'),
+            title: Text(tx('Đã có ${_trang.length} trang', 'pagesCount', n: _trang.length)),
+            content: Text(tx('Chụp thêm trang tiếp theo?', 'nextPageQ')),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Xong')),
-              FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Chụp thêm trang')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tx('Xong', 'done'))),
+              FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tx('Chụp thêm trang', 'scanMore'))),
             ],
           ),
         );
         if (tiep != true) break;
       }
     } catch (_) {
-      _bao('Chưa mở được máy ảnh. Thầy cô cho app quyền dùng máy ảnh trong Cài đặt.');
+      _bao(tx('Chưa mở được máy ảnh. Thầy cô cho app quyền dùng máy ảnh trong Cài đặt.', 'errAccess'));
     }
   }
 
@@ -91,7 +104,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
       final ds = await ImagePicker().pickMultiImage(imageQuality: 90);
       if (ds.isNotEmpty && mounted) setState(() => _trang.addAll(ds.map((x) => x.path)));
     } catch (_) {
-      _bao('Chưa lấy được ảnh. Thầy cô cho app quyền dùng ảnh trong Cài đặt.');
+      _bao(tx('Chưa lấy được ảnh. Thầy cô cho app quyền dùng ảnh trong Cài đặt.', 'errAccess'));
     }
   }
 
@@ -104,13 +117,13 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
           children: [
             ListTile(
               leading: const Icon(Icons.description_outlined),
-              title: const Text('Tệp Word, văn bản (.docx, .doc, .txt)'),
+              title: Text(tx('Tệp Word, văn bản (.docx, .doc, .txt)', 'fileText')),
               onTap: () => Navigator.pop(c, 'chu'),
             ),
             ListTile(
               leading: const Icon(Icons.picture_as_pdf_outlined),
-              title: const Text('Tệp PDF hoặc ảnh (cả PDF quét)'),
-              subtitle: const Text('Mỗi trang PDF dịch thành một trang'),
+              title: Text(tx('Tệp PDF hoặc ảnh (cả PDF quét)', 'filePdf')),
+              subtitle: Text(tx('Mỗi trang PDF dịch thành một trang', 'filePdfNote')),
               onTap: () => Navigator.pop(c, 'trang'),
             ),
           ],
@@ -132,7 +145,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     } on FormatException catch (e) {
       _bao(e.message);
     } catch (_) {
-      _bao('Chưa mở được tệp, thầy cô thử lại.');
+      _bao(tx('Chưa mở được tệp, thầy cô thử lại.', 'errTry'));
     }
   }
 
@@ -140,7 +153,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     FocusManager.instance.primaryFocus?.unfocus();
     final chu = _chu.text.trim();
     if (chu.isEmpty && _trang.isEmpty) {
-      _bao('Thầy cô dán chữ, chụp ảnh hoặc chọn tệp cần dịch.');
+      _bao(tx('Thầy cô dán chữ, chụp ảnh hoặc chọn tệp cần dịch.', 'trNeed'));
       return;
     }
     final dau = dauYeuCauDich(_den, _kieu, _songNgu);
@@ -158,14 +171,14 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     String? loi;
     var xong = 0;
     for (final k in khoi) {
-      setState(() => _tienDo = 'Đang dịch trang ${xong + 1}/$tong…');
+      setState(() => _tienDo = tx('Đang dịch trang ${xong + 1}/$tong…', 'trProgress', n: xong + 1, m: tong));
       final kq = await TroLyApi.hoi('$dau\n---\n${k.join('\n\n')}', loai: 'dich');
       if (!mounted) return;
       if (kq.traLoi == null) {
         // Mất mạng ngay từ đầu: đoạn ngắn Anh ⇄ Việt dịch trên máy
-        final matMang = (kq.loi ?? '').startsWith('Không kết nối được');
+        final matMang = kq.matMang || (kq.loi ?? '').startsWith('Không kết nối được');
         if (matMang && xong == 0 && trang.isEmpty && khoi.length == 1 && DichTrenMay.dichDuoc(chu, _den)) {
-          setState(() => _tienDo = 'Mất mạng, đang dịch trên máy…');
+          setState(() => _tienDo = tx('Mất mạng, đang dịch trên máy…', 'trOffline'));
           final t = await DichTrenMay.dich(chu, _den);
           if (!mounted) return;
           if (t != null) {
@@ -174,9 +187,9 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
             xong++;
             break;
           }
-          loi = 'Mất mạng, và máy chưa có gói dịch Anh ⇄ Việt (cần mạng wifi để tải lần đầu).';
+          loi = tx('Mất mạng, và máy chưa có gói dịch Anh ⇄ Việt (cần mạng wifi để tải lần đầu).', 'aiErrNet');
         } else {
-          loi = kq.loi ?? 'Chưa dịch được, thầy cô thử lại.';
+          loi = kq.loi ?? tx('Chưa dịch được, thầy cô thử lại.', 'errTry');
         }
         break;
       }
@@ -185,18 +198,18 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     }
     if (loi == null) {
       for (final p in trang) {
-        setState(() => _tienDo = 'Đang dịch trang ${xong + 1}/$tong…');
+        setState(() => _tienDo = tx('Đang dịch trang ${xong + 1}/$tong…', 'trProgress', n: xong + 1, m: tong));
         final String anh;
         try {
           anh = await anhGuiAi(p);
         } on FormatException {
-          loi = 'Có trang ảnh không mở được, đã bỏ qua.';
+          loi = tx('Có trang ảnh không mở được, đã bỏ qua.', 'errSkipped', n: 1);
           continue;
         }
         final kq = await TroLyApi.hoi(dau, loai: 'dich', anh: [anh]);
         if (!mounted) return;
         if (kq.traLoi == null) {
-          loi = kq.loi ?? 'Chưa dịch được, thầy cô thử lại.';
+          loi = kq.loi ?? tx('Chưa dịch được, thầy cô thử lại.', 'errTry');
           break;
         }
         ket.add(_songNgu ? tachNguyenVanBanDich(kq.traLoi!) : ('', boDauMarkdownDich(kq.traLoi!)));
@@ -210,7 +223,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
       _ket = ket;
     });
     if (loi != null) {
-      _bao(xong == 0 ? loi : 'Đã dịch được $xong/$tong trang. $loi');
+      _bao(xong == 0 ? loi : '${tx('Đã dịch được $xong/$tong trang.', 'trPartial', n: xong, m: tong)} $loi');
     }
   }
 
@@ -223,24 +236,24 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     try {
       final thu = (await thuMucApp('xuat')).path;
       final ten = 'Ban_dich_${tenTep(_denKet)}_${dauThoiGian(DateTime.now())}';
-      final tieuDe = _ketSongNgu ? 'BẢN DỊCH SONG NGỮ' : 'BẢN DỊCH';
+      final tieuDe = _ketSongNgu ? tx('BẢN DỊCH SONG NGỮ', 'trTitleBi') : tx('BẢN DỊCH', 'trTitle');
       final ds = <File>[];
       final word = File('$thu/$ten.docx');
       if (_ketSongNgu) {
         await word.writeAsBytes(taoDocxBang(
           tieuDe: tieuDe,
-          phuDe: 'Dịch sang $_denKet',
+          phuDe: tx('Dịch sang $_denKet', 'trTo', m: _denKet),
           bang: [
-            ['Nguyên văn', 'Bản dịch'],
+            [tx('Nguyên văn', 'trOriginal'), tx('Bản dịch', 'trResult')],
             for (final (g, d) in _ket) [g.replaceAll('\n', ' '), d.replaceAll('\n', ' ')],
           ],
           doRong: const [500, 500],
-          dongCuoi: [if (_dichTrenMay) DichTrenMay.ghiNguon],
+          dongCuoi: [if (_dichTrenMay) tx(DichTrenMay.ghiNguon, 'trByGoogle')],
         ));
       } else {
         await word.writeAsBytes(taoDocx([
           for (final (_, d) in _ket) ...tachDoanDich(d),
-          if (_dichTrenMay) DichTrenMay.ghiNguon,
+          if (_dichTrenMay) tx(DichTrenMay.ghiNguon, 'trByGoogle'),
         ], tieuDe: tieuDe));
       }
       ds.add(word);
@@ -253,7 +266,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
           margin: const pw.EdgeInsets.fromLTRB(70, 50, 50, 50),
           build: (_) => [
             pw.Center(child: pw.Text(tieuDe, style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold))),
-            pw.Center(child: pw.Text('Dịch sang $_denKet', style: pw.TextStyle(fontSize: 11, fontStyle: pw.FontStyle.italic))),
+            pw.Center(child: pw.Text(tx('Dịch sang $_denKet', 'trTo', m: _denKet), style: pw.TextStyle(fontSize: 11, fontStyle: pw.FontStyle.italic))),
             pw.SizedBox(height: 14),
             for (final (g, d) in _ket) ...[
               if (_ketSongNgu && g.isNotEmpty)
@@ -265,7 +278,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
                 pw.Paragraph(text: dd, style: pw.TextStyle(fontSize: 12.5, lineSpacing: 3), textAlign: pw.TextAlign.justify),
               if (_ketSongNgu) pw.Divider(color: PdfColors.grey400, thickness: 0.5),
             ],
-            if (_dichTrenMay) pw.Paragraph(text: DichTrenMay.ghiNguon, style: pw.TextStyle(fontSize: 10, fontStyle: pw.FontStyle.italic)),
+            if (_dichTrenMay) pw.Paragraph(text: tx(DichTrenMay.ghiNguon, 'trByGoogle'), style: pw.TextStyle(fontSize: 10, fontStyle: pw.FontStyle.italic)),
           ],
         ));
         final pdf = File('$thu/$ten.pdf');
@@ -274,21 +287,28 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
       }
       if (!mounted) return;
       await baoDaLuu(context, ds,
-          tieuDe: cjk ? 'Đã lưu bản dịch (Word; có chữ Trung, Nhật, Hàn nên chưa xuất PDF)' : 'Đã lưu bản dịch (Word, PDF)');
+          tieuDe: cjk
+              ? tx('Đã lưu bản dịch (Word; có chữ Trung, Nhật, Hàn nên chưa xuất PDF)', 'trSavedWord')
+              : tx('Đã lưu bản dịch (Word, PDF)', 'trSaved'));
     } catch (_) {
-      _bao('Chưa lưu được tệp, thầy cô thử lại.');
+      _bao(tx('Chưa lưu được tệp, thầy cô thử lại.', 'errTry'));
     }
   }
 
   Future<void> _baoCao() async {
-    const lyDos = ['Dịch sai nghĩa', 'Bỏ sót nội dung', 'Nội dung không phù hợp', 'Khác'];
+    final lyDos = [
+      tx('Dịch sai nghĩa', 'rWrongTr'),
+      tx('Bỏ sót nội dung', 'rMissing'),
+      tx('Nội dung không phù hợp', 'rUnfit'),
+      tx('Khác', 'rOther'),
+    ];
     final lyDo = await showModalBottomSheet<String>(
       context: context,
       builder: (c) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(title: Text('Báo cáo bản dịch này', style: TextStyle(fontWeight: FontWeight.w800))),
+            ListTile(title: Text(tx('Báo cáo bản dịch này', 'reportTr'), style: const TextStyle(fontWeight: FontWeight.w800))),
             for (final l in lyDos) ListTile(title: Text(l), onTap: () => Navigator.pop(c, l)),
           ],
         ),
@@ -296,13 +316,13 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
     );
     if (lyDo == null) return;
     final ok = await TroLyApi.baoCao(cauHoi: _chu.text.trim(), traLoi: _chuKetQua, lyDo: lyDo, loai: 'dich');
-    _bao(ok ? 'Đã gửi báo cáo. Cảm ơn thầy cô.' : 'Chưa gửi được, thầy cô thử lại sau.');
+    _bao(ok ? tx('Đã gửi báo cáo. Cảm ơn thầy cô.', 'reportSent') : tx('Chưa gửi được, thầy cô thử lại sau.', 'reportFail'));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Dịch tài liệu')),
+      appBar: AppBar(title: Text(tx('Dịch tài liệu', 'translate'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
         children: [
@@ -311,10 +331,10 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
             controller: _chu,
             minLines: 5,
             maxLines: 12,
-            decoration: const InputDecoration(
-              labelText: 'Chữ cần dịch',
-              hintText: 'Dán hoặc gõ chữ cần dịch, hoặc chụp ảnh, chọn tệp ở dưới',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: tx('Chữ cần dịch', 'trInput'),
+              hintText: tx('Dán hoặc gõ chữ cần dịch, hoặc chụp ảnh, chọn tệp ở dưới', 'trInputHint'),
+              border: const OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
           ),
@@ -326,17 +346,17 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
               OutlinedButton.icon(
                 onPressed: _dangDich ? null : _chupAnh,
                 icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                label: const Text('Chụp ảnh'),
+                label: Text(tx('Chụp ảnh', 'takePhoto')),
               ),
               OutlinedButton.icon(
                 onPressed: _dangDich ? null : _chonAnh,
                 icon: const Icon(Icons.photo_library_outlined, size: 18),
-                label: const Text('Ảnh có sẵn'),
+                label: Text(tx('Ảnh có sẵn', 'pickPhotos')),
               ),
               OutlinedButton.icon(
                 onPressed: _dangDich ? null : _chonTep,
                 icon: const Icon(Icons.upload_file, size: 18),
-                label: const Text('Tệp PDF, Word'),
+                label: Text(tx('Tệp PDF, Word', 'pdfWord')),
               ),
             ],
           ),
@@ -347,46 +367,48 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
                 alignment: Alignment.centerLeft,
                 child: InputChip(
                   avatar: const Icon(Icons.image_outlined, size: 18),
-                  label: Text('${_trang.length} trang ảnh, PDF'),
+                  label: Text(tx('${_trang.length} trang ảnh, PDF', 'pagesCount', n: _trang.length)),
                   onDeleted: _dangDich ? null : () => setState(_trang.clear),
                 ),
               ),
             ),
           const SizedBox(height: 16),
-          const Text('Dịch sang', style: TextStyle(fontWeight: FontWeight.w800)),
+          Text(tx('Dịch sang', 'trToLabel'), style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 6,
             children: [
-              for (final n in dsNgonNguDich)
+              for (final n in laQuocTe ? _dsDichQT : dsNgonNguDich)
                 ChoiceChip(label: Text(n), selected: _den == n, onSelected: _dangDich ? null : (_) => setState(() => _den = n)),
             ],
           ),
           const SizedBox(height: 4),
-          const Text('Ngôn ngữ gốc app tự nhận.', style: TextStyle(fontSize: 12.5, color: MauApp.chuPhu)),
+          Text(tx('Ngôn ngữ gốc app tự nhận.', 'trAuto'), style: const TextStyle(fontSize: 12.5, color: MauApp.chuPhu)),
           const SizedBox(height: 14),
-          const Text('Kiểu dịch', style: TextStyle(fontWeight: FontWeight.w800)),
+          Text(tx('Kiểu dịch', 'trStyle'), style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
           SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: kieuSatNghia, label: Text('Sát nghĩa'), icon: Icon(Icons.gavel_outlined)),
-              ButtonSegment(value: kieuDeHieu, label: Text('Dễ hiểu'), icon: Icon(Icons.child_care_outlined)),
+            segments: [
+              ButtonSegment(value: kieuSatNghia, label: Text(tx('Sát nghĩa', 'trExact')), icon: const Icon(Icons.gavel_outlined)),
+              ButtonSegment(value: kieuDeHieu, label: Text(tx('Dễ hiểu', 'trSimple')), icon: const Icon(Icons.child_care_outlined)),
             ],
             selected: {_kieu},
             onSelectionChanged: _dangDich ? null : (s) => setState(() => _kieu = s.first),
           ),
           const SizedBox(height: 4),
           Text(
-            _kieu == kieuSatNghia ? 'Bám câu chữ, văn phong trang trọng: văn bản, tài liệu.' : 'Câu ngắn, từ đơn giản: đưa học sinh đọc.',
+            _kieu == kieuSatNghia
+                ? tx('Bám câu chữ, văn phong trang trọng: văn bản, tài liệu.', 'trExactNote')
+                : (tienIch ? tx('Câu ngắn, từ đơn giản, dễ đọc.', 'trSimpleNote') : 'Câu ngắn, từ đơn giản: đưa học sinh đọc.'),
             style: const TextStyle(fontSize: 12.5, color: MauApp.chuPhu),
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _songNgu,
             onChanged: _dangDich ? null : (v) => setState(() => _songNgu = v),
-            title: const Text('Song ngữ', style: TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: const Text('Bản gốc và bản dịch đặt cạnh nhau từng đoạn'),
+            title: Text(tx('Song ngữ', 'trBi'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Text(tx('Bản gốc và bản dịch đặt cạnh nhau từng đoạn', 'trBiNote')),
           ),
           const SizedBox(height: 8),
           FilledButton.icon(
@@ -394,12 +416,12 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
             icon: _dangDich
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                 : const Icon(Icons.translate_rounded),
-            label: Text(_dangDich ? _tienDo : 'Dịch'),
+            label: Text(_dangDich ? _tienDo : tx('Dịch', 'trGo')),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Mỗi trang chữ (khoảng 2.500 ký tự), mỗi ảnh hoặc trang PDF tính một lượt; mỗi ngày dịch được 20 trang.',
-            style: TextStyle(fontSize: 12, color: MauApp.chuPhu),
+          Text(
+            tx('Mỗi trang chữ (khoảng 2.500 ký tự), mỗi ảnh hoặc trang PDF tính một lượt; mỗi ngày dịch được 20 trang.', 'trQuota'),
+            style: const TextStyle(fontSize: 12, color: MauApp.chuPhu),
           ),
           if (_ket.isNotEmpty) ...[
             const SizedBox(height: 16),
@@ -409,7 +431,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Bản dịch (${_denKet.toLowerCase()})', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  Text(laQuocTe ? '${chu('trResult')} · $_denKet' : 'Bản dịch (${_denKet.toLowerCase()})', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 8),
                   for (final (g, d) in _ket) ...[
                     if (_ketSongNgu && g.isNotEmpty)
@@ -418,7 +440,9 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
                     const SizedBox(height: 10),
                   ],
                   Text(
-                    _dichTrenMay ? DichTrenMay.ghiNguon : 'AI có thể nhầm. Thầy cô đọc lại bản dịch trước khi dùng.',
+                    _dichTrenMay
+                        ? tx(DichTrenMay.ghiNguon, 'trByGoogle')
+                        : tx('AI có thể nhầm. Thầy cô đọc lại bản dịch trước khi dùng.', 'aiCheck'),
                     style: const TextStyle(fontSize: 11.5, color: MauApp.chuPhu),
                   ),
                   Wrap(
@@ -428,16 +452,16 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
                       TextButton.icon(
                         onPressed: () {
                           Clipboard.setData(ClipboardData(text: _chuKetQua));
-                          _bao('Đã chép bản dịch.');
+                          _bao(tx('Đã chép bản dịch.', 'copied'));
                         },
                         icon: const Icon(Icons.copy, size: 16),
-                        label: const Text('Chép'),
+                        label: Text(tx('Chép', 'copy')),
                       ),
                       if (!_dichTrenMay)
                         TextButton.icon(
                           onPressed: _baoCao,
                           icon: const Icon(Icons.flag_outlined, size: 16),
-                          label: const Text('Báo cáo'),
+                          label: Text(tx('Báo cáo', 'report')),
                         ),
                     ],
                   ),
@@ -448,7 +472,7 @@ class _DichTaiLieuState extends State<DichTaiLieu> {
             FilledButton.icon(
               onPressed: _luuTep,
               icon: const Icon(Icons.save_alt),
-              label: const Text('Lưu bản dịch (Word, PDF)'),
+              label: Text(tx('Lưu bản dịch (Word, PDF)', 'trSave')),
             ),
           ],
         ],

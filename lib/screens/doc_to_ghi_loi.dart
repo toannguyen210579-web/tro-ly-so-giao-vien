@@ -14,6 +14,7 @@ import '../services/chon_tep.dart';
 import '../services/giong_may.dart';
 import '../services/tro_ly_api.dart';
 import '../main.dart';
+import '../quoc_te/quoc_te.dart';
 import 'cau_giup_viec.dart';
 import '../services/chia_se.dart';
 
@@ -43,6 +44,14 @@ List<String> tachCau(String s, {int toiDa = 300}) {
   return kq;
 }
 
+/// Mã giọng đọc, nhận giọng theo tiếng đang dùng của bản TouchDone tiếng nước ngoài.
+const _maGiong = {
+  'en': 'en-US', 'es': 'es-ES', 'pt': 'pt-BR', 'fr': 'fr-FR', 'de': 'de-DE', 'ru': 'ru-RU', 'pl': 'pl-PL', 'tr': 'tr-TR',
+  'id': 'id-ID', 'th': 'th-TH', 'ja': 'ja-JP', 'it': 'it-IT', 'uk': 'uk-UA', 'cs': 'cs-CZ', 'ro': 'ro-RO', 'hu': 'hu-HU',
+  'ms': 'ms-MY', 'km': 'km-KH', 'lo': 'lo-LA', 'my': 'my-MM', 'vi': 'vi-VN',
+};
+String get maGiongHienTai => laQuocTe ? (_maGiong[tieng.value] ?? 'en-US') : 'vi-VN';
+
 /// Hai chiều: Đọc to (chữ thành tiếng) và Ghi lời nói (tiếng thành chữ).
 /// Dùng bộ đọc và bộ nhận giọng có sẵn của điện thoại (Google trên Android, Apple trên iPhone).
 class DocToGhiLoi extends StatelessWidget {
@@ -53,16 +62,16 @@ class DocToGhiLoi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (chiGhiDeTraVe) {
-      return Scaffold(appBar: AppBar(title: const Text('Nói để ghi')), body: const _GhiLoiNoi(traVe: true));
+      return Scaffold(appBar: AppBar(title: Text(tx('Nói để ghi', 'sttTitle'))), body: const _GhiLoiNoi(traVe: true));
     }
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Giọng nói ⇄ Văn bản'),
-          bottom: const TabBar(tabs: [
-            Tab(icon: Icon(Icons.volume_up_outlined), text: 'Văn bản → Giọng nói'),
-            Tab(icon: Icon(Icons.mic_none), text: 'Giọng nói → Văn bản'),
+          title: Text(tx('Giọng nói ⇄ Văn bản', 'voiceTitle')),
+          bottom: TabBar(tabs: [
+            Tab(icon: const Icon(Icons.volume_up_outlined), text: tx('Văn bản → Giọng nói', 'ttsTab')),
+            Tab(icon: const Icon(Icons.mic_none), text: tx('Giọng nói → Văn bản', 'sttTab')),
           ]),
         ),
         body: const Column(
@@ -126,12 +135,15 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
     try {
       await _datLoaIos();
       await _tts.awaitSpeakCompletion(true);
-      final co = await _tts.isLanguageAvailable('vi-VN');
-      await _tts.setLanguage('vi-VN');
-      if (co != true) _quaMang = true;
+      final ma = maGiongHienTai;
+      final co = await _tts.isLanguageAvailable(ma);
+      await _tts.setLanguage(ma);
+      // Giọng đọc qua mạng, giọng cài sẵn của app chỉ có tiếng Việt: tiếng khác dùng giọng máy
+      if (co != true && !laQuocTe) _quaMang = true;
     } catch (_) {
-      _quaMang = true;
+      if (!laQuocTe) _quaMang = true;
     }
+    if (laQuocTe) return;
     // Máy không có giọng tiếng Việt: tải sẵn giọng cài sẵn ngay, để lúc bấm Đọc to là đọc được, không cần mạng
     if (_quaMang && !await GiongMay.sanSang()) unawaited(_taiGiong().then((_) {}, onError: (_) {}));
   }
@@ -149,7 +161,7 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
     FocusManager.instance.primaryFocus?.unfocus(); // hạ bàn phím để thấy nút Dừng, tiến độ đọc
     final ds = tachCau(_chu.text);
     if (ds.isEmpty) {
-      _bao('Thầy cô dán hoặc gõ văn bản cần đọc vào ô trên.');
+      _bao(tx('Thầy cô dán hoặc gõ văn bản cần đọc vào ô trên.', 'ttsNeed'));
       return;
     }
     setState(() {
@@ -171,6 +183,17 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
     var chuyen = false;
     Future<void> chuyenQuaMang() async {
       if (chuyen || daPhat || _dungLai || luot != _luotDoc || !mounted) return;
+      if (laQuocTe) {
+        // Tiếng nước ngoài: không có giọng dự phòng, báo để người dùng cài giọng đọc của máy
+        chuyen = true;
+        _luotDoc++;
+        await _tts.stop();
+        if (mounted) setState(() {
+          _dangDoc = false;
+          _canhBao = chu('ttsNoVoice');
+        });
+        return;
+      }
       chuyen = true;
       _quaMang = true;
       _luotDoc++; // dừng vòng đọc bằng giọng máy
@@ -238,7 +261,7 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
       try {
         return (await GiongMay.tao(chu, toc: toc, duongRa: '$duong.wav'), 1.0, null);
       } catch (_) {
-        return (null, 1.0, 'Chưa đọc được đoạn này, thầy cô bấm Đọc to lại.');
+        return (null, 1.0, tx('Chưa đọc được đoạn này, thầy cô bấm Đọc to lại.', 'errTry'));
       }
     }
 
@@ -252,7 +275,7 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
       return (f, duoi == 'wav' ? toc : 1.0, null);
     }
     if (!await tai) {
-      return (null, 1.0, 'Chưa tải được giọng đọc. Thầy cô bật mạng (nên dùng wifi) rồi bấm Đọc to lại, chỉ cần tải một lần.');
+      return (null, 1.0, xung('Chưa tải được giọng đọc. Thầy cô bật mạng (nên dùng wifi) rồi bấm Đọc to lại, chỉ cần tải một lần.'));
     }
     return docMay();
   }
@@ -307,7 +330,7 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
     } on FormatException catch (e) {
       _bao(e.message);
     } catch (_) {
-      _bao('Chưa mở được tệp, thầy cô thử lại.');
+      _bao(tx('Chưa mở được tệp, thầy cô thử lại.', 'errTry'));
     }
   }
 
@@ -337,24 +360,24 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
             ? FilledButton.icon(
                 onPressed: _dung,
                 icon: const Icon(Icons.stop),
-                label: Text('Dừng (đoạn $_doanDangDoc/$_tongDoan)'),
+                label: Text(tx('Dừng (đoạn $_doanDangDoc/$_tongDoan)', 'ttsStop', n: _doanDangDoc, m: _tongDoan)),
               )
-            : FilledButton.icon(onPressed: _doc, icon: const Icon(Icons.play_arrow), label: const Text('Đọc to')),
+            : FilledButton.icon(onPressed: _doc, icon: const Icon(Icons.play_arrow), label: Text(tx('Đọc to', 'ttsRead'))),
         const SizedBox(height: 12),
         TextField(
           controller: _chu,
           minLines: 8,
           maxLines: 20,
           decoration: InputDecoration(
-            labelText: 'Văn bản cần đọc',
-            hintText: 'Dán công văn, bài đọc, đề bài… vào đây',
+            labelText: tx('Văn bản cần đọc', 'ttsInput'),
+            hintText: tienIch ? tx('Dán văn bản, bài báo, thư… vào đây', 'ttsHint') : 'Dán công văn, bài đọc, đề bài… vào đây',
             border: const OutlineInputBorder(),
             alignLabelWithHint: true,
             suffixIcon: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(tooltip: 'Dán', icon: const Icon(Icons.content_paste), onPressed: _dan),
-                IconButton(tooltip: 'Mở tệp Word', icon: const Icon(Icons.upload_file), onPressed: _moTep),
+                IconButton(tooltip: tx('Dán', 'paste'), icon: const Icon(Icons.content_paste), onPressed: _dan),
+                IconButton(tooltip: tx('Mở tệp Word', 'openWord'), icon: const Icon(Icons.upload_file), onPressed: _moTep),
               ],
             ),
           ),
@@ -362,25 +385,25 @@ class _DocToState extends State<_DocTo> with AutomaticKeepAliveClientMixin {
         const SizedBox(height: 12),
         Row(
           children: [
-            const Text('Tốc độ'),
+            Text(tx('Tốc độ', 'speed')),
             Expanded(
               child: Slider(
                 value: _tocDo,
                 min: 0.25,
                 max: 0.8,
                 divisions: 11,
-                label: _tocDo < 0.45 ? 'Chậm' : (_tocDo > 0.55 ? 'Nhanh' : 'Vừa'),
+                label: _tocDo < 0.45 ? tx('Chậm', 'slow') : (_tocDo > 0.55 ? tx('Nhanh', 'fast') : tx('Vừa', 'normal')),
                 onChanged: (v) => setState(() => _tocDo = v),
               ),
             ),
           ],
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Dán hoặc gõ chữ vào ô trên rồi bấm Đọc to. '
-          'Dùng giọng đọc có sẵn của điện thoại, đọc được cả khi không có mạng và khi máy đang để chế độ im lặng. '
-          'Máy chưa có giọng tiếng Việt thì app tự dùng giọng đọc cài sẵn (tải về một lần, sau đó không cần mạng).',
-          style: TextStyle(fontSize: 12, color: MauApp.chuPhu),
+        Text(
+          tx('Dán hoặc gõ chữ vào ô trên rồi bấm Đọc to. '
+              'Dùng giọng đọc có sẵn của điện thoại, đọc được cả khi không có mạng và khi máy đang để chế độ im lặng. '
+              'Máy chưa có giọng tiếng Việt thì app tự dùng giọng đọc cài sẵn (tải về một lần, sau đó không cần mạng).', 'ttsNote'),
+          style: const TextStyle(fontSize: 12, color: MauApp.chuPhu),
         ),
       ],
     );
@@ -416,7 +439,7 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
   void _loiNghe(SpeechRecognitionError e) {
     if (!mounted) return;
     if (e.errorMsg.contains('permission')) {
-      setState(() => _canhBao = 'App chưa được dùng micro. Thầy cô cấp quyền micro trong Cài đặt.');
+      setState(() => _canhBao = tx('App chưa được dùng micro. Thầy cô cấp quyền micro trong Cài đặt.', 'micDenied'));
     }
   }
 
@@ -424,22 +447,24 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
     try {
       final ok = await _stt.initialize(onStatus: _trangThai, onError: _loiNghe);
       if (!ok) {
-        if (mounted) setState(() => _canhBao = 'Máy này chưa nhận giọng nói được (thiếu micro hoặc bộ nhận giọng).');
+        if (mounted) setState(() => _canhBao = tx('Máy này chưa nhận giọng nói được (thiếu micro hoặc bộ nhận giọng).', 'sttNone'));
         return;
       }
       final ds = await _stt.locales();
-      final vi = ds.where((l) => l.localeId.toLowerCase().startsWith('vi')).toList();
+      // Nhận giọng theo tiếng đang dùng (bản Việt: tiếng Việt)
+      final dau = maGiongHienTai.substring(0, 2).toLowerCase();
+      final vi = ds.where((l) => l.localeId.toLowerCase().startsWith(dau)).toList();
       _maNgonNgu = vi.isNotEmpty ? vi.first.localeId : null;
       if (mounted) {
         setState(() {
           _sanSang = true;
           if (_maNgonNgu == null) {
-            _canhBao = 'Máy chưa có gói nhận giọng tiếng Việt, app sẽ thử nhận bằng ngôn ngữ mặc định của máy.';
+            _canhBao = tx('Máy chưa có gói nhận giọng tiếng Việt, app sẽ thử nhận bằng ngôn ngữ mặc định của máy.', 'sttNoLang');
           }
         });
       }
     } catch (_) {
-      if (mounted) setState(() => _canhBao = 'Máy này chưa nhận giọng nói được.');
+      if (mounted) setState(() => _canhBao = tx('Máy này chưa nhận giọng nói được.', 'sttNone'));
     }
   }
 
@@ -483,7 +508,7 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
 
   Future<void> _bamMic() async {
     if (!_sanSang) {
-      _bao(_canhBao ?? 'Đang chuẩn bị micro, thầy cô chờ một chút.');
+      _bao(_canhBao ?? tx('Đang chuẩn bị micro, thầy cô chờ một chút.', 'micWait'));
       return;
     }
     if (_muonNghe) {
@@ -537,7 +562,7 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
         const SizedBox(height: 8),
         Center(
           child: Text(
-            _muonNghe ? 'Đang nghe… bấm để dừng' : 'Bấm micro rồi nói',
+            _muonNghe ? tx('Đang nghe… bấm để dừng', 'listening') : tx('Bấm micro rồi nói', 'tapMic'),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
@@ -551,9 +576,9 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
           controller: _chu,
           minLines: 8,
           maxLines: 20,
-          decoration: const InputDecoration(
-            labelText: 'Chữ đã ghi (sửa trực tiếp được)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: tx('Chữ đã ghi (sửa trực tiếp được)', 'sttResult'),
+            border: const OutlineInputBorder(),
             alignLabelWithHint: true,
           ),
         ),
@@ -571,10 +596,10 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
                 child: OutlinedButton.icon(
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: _chu.text));
-                    _bao('Đã chép.');
+                    _bao(tx('Đã chép.', 'copied'));
                   },
                   icon: const Icon(Icons.copy),
-                  label: const Text('Chép'),
+                  label: Text(tx('Chép', 'copy')),
                 ),
               ),
               const SizedBox(width: 8),
@@ -582,22 +607,22 @@ class _GhiLoiNoiState extends State<_GhiLoiNoi> with AutomaticKeepAliveClientMix
                 child: FilledButton.icon(
                   onPressed: () {
                     if (_chu.text.trim().isEmpty) {
-                      _bao('Chưa có chữ nào để gửi.');
+                      _bao(tx('Chưa có chữ nào để gửi.', 'nothingToSend'));
                     } else {
                       guiChu(_chu.text, context: context);
                     }
                   },
                   icon: const Icon(Icons.send),
-                  label: const Text('Gửi đi'),
+                  label: Text(tx('Gửi đi', 'share')),
                 ),
               ),
             ],
           ),
         const SizedBox(height: 10),
-        const Text(
-          'Dùng bộ nhận giọng của điện thoại. Nhiều máy cần có mạng để nhận tiếng Việt chính xác. '
-          'Nói rõ, cách micro khoảng một gang tay; mỗi lần ngừng nói, app tự thêm dấu chấm.',
-          style: TextStyle(fontSize: 12, color: MauApp.chuPhu),
+        Text(
+          tx('Dùng bộ nhận giọng của điện thoại. Nhiều máy cần có mạng để nhận tiếng Việt chính xác. '
+              'Nói rõ, cách micro khoảng một gang tay; mỗi lần ngừng nói, app tự thêm dấu chấm.', 'sttNote'),
+          style: const TextStyle(fontSize: 12, color: MauApp.chuPhu),
         ),
       ],
     );

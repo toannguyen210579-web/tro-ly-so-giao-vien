@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../quoc_te/quoc_te.dart';
+
 /// Địa chỉ máy chủ trung gian (Cloudflare Worker).
 /// Để trống thì app chạy chế độ thử: trả lời giả lập, không gọi AI thật.
 /// Khóa API Claude KHÔNG bao giờ đặt trong app, chỉ đặt trên máy chủ.
@@ -31,11 +33,27 @@ const _cheDo = {
   'trinh_chieu': 'trinhchieu', // Tạo bài trình chiếu: dựng dàn trang chiếu từ giáo án
 };
 
+/// TouchDone (app phổ thông): Hỏi AI và Dịch dùng chế độ riêng trên máy chủ, hướng dẫn cho mọi người, không riêng giáo viên.
+const _cheDoTI = {'hoi': 'td', 'dich': 'tddich'};
+String? _cheDoCua(String loai) => tienIch ? (_cheDoTI[loai] ?? _cheDo[loai]) : _cheDo[loai];
+
+/// Lỗi máy chủ theo mã: TouchDone đổi sang chữ của app theo tiếng đang dùng (lời của máy chủ viết cho thầy cô).
+String _loiTheoMa(String? ma, String? loiMayChu) {
+  if (!tienIch) return loiMayChu ?? 'Có lỗi, thầy cô thử lại.';
+  if (ma == 'het_luot' || ma == 'het_luot_chung') {
+    return tx('Hôm nay bạn đã dùng hết lượt miễn phí, mai dùng tiếp nhé.', 'aiErrLimit');
+  }
+  if (laQuocTe) return chu('errTry');
+  return xung(loiMayChu ?? 'Có lỗi, bạn thử lại.');
+}
+
 class KetQuaTroLy {
   final String? traLoi;
   final String? loi;
   final int? conLai;
-  const KetQuaTroLy({this.traLoi, this.loi, this.conLai});
+  /// Không kết nối được máy chủ (mất mạng): Dịch tài liệu dùng để chuyển sang dịch trên máy.
+  final bool matMang;
+  const KetQuaTroLy({this.traLoi, this.loi, this.conLai, this.matMang = false});
 }
 
 /// Số lượt còn lại hôm nay, lấy từ máy chủ.
@@ -90,7 +108,7 @@ class TroLyApi {
       await Future.delayed(const Duration(milliseconds: 600));
       return const KetQuaTroLy(traLoi: '(Chế độ thử) Đây là câu trả lời mẫu.', conLai: 4);
     }
-    final cheDo = _cheDo[loai];
+    final cheDo = _cheDoCua(loai);
     if (cheDo == null) {
       return const KetQuaTroLy(loi: 'Tiện ích này chưa dùng được AI.');
     }
@@ -102,6 +120,7 @@ class TroLyApi {
         {
           'device_id': ma,
           'mode': cheDo,
+          if (tienIch) 'lang': tieng.value,
           'input': noiDung,
           if (anh.isNotEmpty) 'images': anh,
           if (pdf.isNotEmpty) 'pdfs': pdf,
@@ -129,11 +148,11 @@ class TroLyApi {
         return KetQuaTroLy(traLoi: j['text'] as String?, conLai: con == null ? null : con + thuong);
       }
       if (j['error'] == 'het_luot') await _ghiLuot(cheDo, 0);
-      return KetQuaTroLy(loi: (j['message'] as String?) ?? 'Có lỗi, thầy cô thử lại.');
+      return KetQuaTroLy(loi: _loiTheoMa(j['error'] as String?, j['message'] as String?));
     } on TimeoutException {
-      return const KetQuaTroLy(loi: 'AI trả lời lâu quá. Thầy cô bấm Gửi lại hoặc hỏi ngắn hơn.');
+      return KetQuaTroLy(loi: tx('AI trả lời lâu quá. Thầy cô bấm Gửi lại hoặc hỏi ngắn hơn.', 'aiErrSlow'));
     } catch (_) {
-      return const KetQuaTroLy(loi: 'Không kết nối được. Thầy cô kiểm tra mạng rồi thử lại.');
+      return KetQuaTroLy(loi: tx('Không kết nối được. Thầy cô kiểm tra mạng rồi thử lại.', 'aiErrNet'), matMang: true);
     }
   }
 
@@ -213,7 +232,7 @@ class TroLyApi {
     try {
       final j = await _post('/v1/report', {
         'device_id': await maMay(),
-        'mode': _cheDo[loai] ?? loai,
+        'mode': _cheDoCua(loai) ?? loai,
         'input': cauHoi,
         'output': traLoi,
         'reason': lyDo,

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'quoc_te/quoc_te.dart';
 import 'quoc_te/trang_chu_qt.dart';
 import 'screens/trang_chu.dart';
+import 'tien_ich/trang_chu_ti.dart';
 import 'services/giong_may.dart';
 
 void main() {
@@ -16,10 +17,14 @@ void main() {
     yield LicenseEntryWithLineBreaks(
         ['Be Vietnam Pro (phông chữ PDF bài trình chiếu)'], await rootBundle.loadString('assets/fonts/LICENSE_BeVietnamPro_OFL.txt'));
   });
-  if (quocTe) {
-    // Bản quốc tế: chọn tiếng theo máy (hoặc lần chọn trước) rồi mới vẽ; không tải giọng tiếng Việt.
+  if (quocTe || tienIch) {
+    // Bản quốc tế, TouchDone: chọn tiếng theo máy (hoặc lần chọn trước) rồi mới vẽ.
     WidgetsFlutterBinding.ensureInitialized();
-    taiTieng().whenComplete(() => runApp(const TroLyApp()));
+    taiTieng().whenComplete(() {
+      runApp(const TroLyApp());
+      // TouchDone tiếng Việt: máy thiếu giọng Việt thì tải sẵn giọng cài sẵn như bản giáo viên
+      if (tienIch && !laQuocTe) unawaited(GiongMay.taiSanNeuCan());
+    });
     return;
   }
   runApp(const TroLyApp());
@@ -45,7 +50,7 @@ class TroLyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: quocTe ? tenAppQuocTe : 'Trợ lý số GV',
+      title: tienIch ? tenAppTienIch : (quocTe ? tenAppQuocTe : 'Trợ lý số GV'),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -147,7 +152,12 @@ class TroLyApp extends StatelessWidget {
         child: KhungManRong(child: child!),
       ),
       // Bản quốc tế: đổi tiếng thì dựng lại trang chủ bằng tiếng mới.
-      home: quocTe
+      home: tienIch
+          ? ValueListenableBuilder<String>(
+              valueListenable: tieng,
+              builder: (_, ma, __) => TrangChuTI(key: ValueKey('ti_$ma')),
+            )
+          : quocTe
           ? ValueListenableBuilder<String>(
               valueListenable: tieng,
               builder: (_, ma, __) => TrangChuQT(key: ValueKey('qt_$ma')),

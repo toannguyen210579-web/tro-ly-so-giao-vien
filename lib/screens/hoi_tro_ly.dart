@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../main.dart';
+import '../quoc_te/quoc_te.dart';
 import '../data/tin_kenh.dart';
 import 'tin_kenh.dart' show ManXemClip;
 import '../services/an_danh.dart';
@@ -76,17 +77,17 @@ class _HoiTroLyState extends State<HoiTroLy> {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Chụp ảnh'),
+              title: Text(tx('Chụp ảnh', 'takePhoto')),
               onTap: () => Navigator.pop(ctx, ImageSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Chọn ảnh có sẵn'),
+              title: Text(tx('Chọn ảnh có sẵn', 'pickPhoto')),
               onTap: () => Navigator.pop(ctx, ImageSource.gallery),
             ),
             ListTile(
               leading: const Icon(Icons.upload_file),
-              title: const Text('Tải tệp lên (PDF, Word, ảnh)'),
+              title: Text(tx('Tải tệp lên (PDF, Word, ảnh)', 'uploadFile')),
               onTap: () => Navigator.pop(ctx, 'tep'),
             ),
           ],
@@ -110,7 +111,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
         if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
       } catch (_) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chưa mở được tệp, thầy cô thử lại.')));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx('Chưa mở được tệp, thầy cô thử lại.', 'errTry'))));
         }
       }
       return;
@@ -127,7 +128,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Chưa lấy được ảnh. Thầy cô cho app quyền dùng máy ảnh, ảnh trong Cài đặt.')),
+        SnackBar(content: Text(tx('Chưa lấy được ảnh. Thầy cô cho app quyền dùng máy ảnh, ảnh trong Cài đặt.', 'errAccess'))),
       );
     }
   }
@@ -155,7 +156,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
     if ((c.isEmpty && anh == null && tep == null) || _dangCho) return;
     _o.clear();
     setState(() {
-      _ds.add(_TinNhan(true, [if (tep != null) '📎 ${tep.ten}', if (c.isNotEmpty) c else if (anh != null) '(Ảnh)'].join('\n'), anh: anh?.path));
+      _ds.add(_TinNhan(true, [if (tep != null) '📎 ${tep.ten}', if (c.isNotEmpty) c else if (anh != null) tx('(Ảnh)', 'photoTag')].join('\n'), anh: anh?.path));
       _anh = null;
       _tep = null;
       _dangCho = true;
@@ -178,7 +179,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
         if (!mounted) return;
         setState(() {
           _dangCho = false;
-          _ds.add(const _TinNhan(false, 'Ảnh này không mở được. Thầy cô chụp lại hoặc chọn ảnh khác.', loi: true));
+          _ds.add(_TinNhan(false, tx('Ảnh này không mở được. Thầy cô chụp lại hoặc chọn ảnh khác.', 'imgBad'), loi: true));
         });
         _cuonXuong();
         return;
@@ -188,8 +189,10 @@ class _HoiTroLyState extends State<HoiTroLy> {
     // Hỏi về kênh Việt Nam Tiêu Điểm, clip, tin mới: gửi kèm danh sách clip của kênh để AI trả lời đúng
     var guiDi = sach.noiDung;
     var tinKenh = <TinKenh>[];
-    if (RegExp(r'ti[eê]u\s*đi[eể]m|vntđ|vntd|(clip|cip|video|tin|kênh)\s+(của|trong|trên)\s+app', caseSensitive: false)
-        .hasMatch(c)) {
+    // TouchDone không đi cùng kênh Việt Nam Tiêu Điểm: không gửi kèm danh sách clip
+    if (!tienIch &&
+        RegExp(r'ti[eê]u\s*đi[eể]m|vntđ|vntd|(clip|cip|video|tin|kênh)\s+(của|trong|trên)\s+app', caseSensitive: false)
+            .hasMatch(c)) {
       try {
         final tin = (await NguonTin.tai()).where((t) => !t.laTinBao).toList();
         if (tin.isNotEmpty) {
@@ -210,7 +213,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
       _dangCho = false;
       _ds.add(_TinNhan(
         false,
-        kq.traLoi == null ? (kq.loi ?? 'Có lỗi, thầy cô thử lại.') : traTen(kq.traLoi!, _ma),
+        kq.traLoi == null ? (kq.loi ?? tx('Có lỗi, thầy cô thử lại.', 'errTry')) : traTen(kq.traLoi!, _ma),
         cauHoi: sach.noiDung,
         loi: kq.traLoi == null,
         cauGoc: c,
@@ -231,14 +234,19 @@ class _HoiTroLyState extends State<HoiTroLy> {
   }
 
   Future<void> _baoCao(_TinNhan t) async {
-    const lyDos = ['Sai thông tin', 'Nội dung không phù hợp', 'Xúc phạm, độc hại', 'Khác'];
+    final lyDos = [
+      tx('Sai thông tin', 'rWrong'),
+      tx('Nội dung không phù hợp', 'rUnfit'),
+      tx('Xúc phạm, độc hại', 'rHarm'),
+      tx('Khác', 'rOther'),
+    ];
     final lyDo = await showModalBottomSheet<String>(
       context: context,
       builder: (ctx) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(title: Text('Báo cáo câu trả lời này', style: TextStyle(fontWeight: FontWeight.w800))),
+            ListTile(title: Text(tx('Báo cáo câu trả lời này', 'reportAnswer'), style: const TextStyle(fontWeight: FontWeight.w800))),
             for (final l in lyDos) ListTile(title: Text(l), onTap: () => Navigator.pop(ctx, l)),
           ],
         ),
@@ -248,7 +256,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
     final ok = await TroLyApi.baoCao(cauHoi: t.cauHoi ?? '', traLoi: t.traLoiGoc ?? t.noiDung, lyDo: lyDo, loai: 'hoi');
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Đã gửi báo cáo. Cảm ơn thầy cô.' : 'Chưa gửi được, thầy cô thử lại sau.')),
+      SnackBar(content: Text(ok ? tx('Đã gửi báo cáo. Cảm ơn thầy cô.', 'reportSent') : tx('Chưa gửi được, thầy cô thử lại sau.', 'reportFail'))),
     );
   }
 
@@ -257,16 +265,18 @@ class _HoiTroLyState extends State<HoiTroLy> {
     final dangTroChuyen = _ds.isNotEmpty || _dangCho;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hỏi Trợ lý'),
+        title: Text(tienIch ? tx('Hỏi AI', 'askAi') : 'Hỏi Trợ lý'),
         actions: [
           // Cuộc hỏi mới: xóa các câu đã hỏi trên màn, câu sau không mang theo ngữ cảnh cũ
           if (_ds.isNotEmpty && !_dangCho)
             IconButton(
               key: const Key('nut_hoi_moi'),
-              tooltip: 'Cuộc hỏi mới',
+              tooltip: tx('Cuộc hỏi mới', 'newChat'),
               onPressed: _hoiMoi,
               icon: const Icon(Icons.add_comment_outlined, color: MauApp.xanhTroi),
             ),
+          // Hướng dẫn viết cho thầy cô: TouchDone không hiện
+          if (!tienIch)
           IconButton(
             key: const Key('nut_huong_dan'),
             tooltip: 'Hướng dẫn, điểm mạnh của Trợ lý',
@@ -307,14 +317,14 @@ class _HoiTroLyState extends State<HoiTroLy> {
         padding: EdgeInsets.fromLTRB(16, c.maxHeight * 0.16, 16, 24),
         child: Column(
           children: [
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                BieuTuongNoi(ma: 'hoi', icon: Icons.chat_rounded, size: 40),
-                SizedBox(width: 12),
+                const BieuTuongNoi(ma: 'hoi', icon: Icons.chat_rounded, size: 40),
+                const SizedBox(width: 12),
                 Flexible(
-                  child: Text('Trợ lý số GV',
-                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MauApp.xanhDam)),
+                  child: Text(tienIch ? tenAppHienTai : 'Trợ lý số GV',
+                      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: MauApp.xanhDam)),
                 ),
               ],
             ),
@@ -364,7 +374,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
                     top: 0,
                     child: IconButton.filledTonal(
                       visualDensity: VisualDensity.compact,
-                      tooltip: 'Bỏ ảnh',
+                      tooltip: tx('Bỏ ảnh', 'removePhoto'),
                       onPressed: () => setState(() => _anh = null),
                       icon: const Icon(Icons.close, size: 16),
                     ),
@@ -379,9 +389,9 @@ class _HoiTroLyState extends State<HoiTroLy> {
             textInputAction: TextInputAction.send,
             onSubmitted: (_) => _gui(),
             style: const TextStyle(fontSize: 16.5),
-            decoration: const InputDecoration(
-              hintText: 'Hỏi AI…',
-              hintStyle: TextStyle(fontSize: 16.5, color: MauApp.chuPhu),
+            decoration: InputDecoration(
+              hintText: tx('Hỏi AI…', 'askHint'),
+              hintStyle: const TextStyle(fontSize: 16.5, color: MauApp.chuPhu),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
@@ -391,7 +401,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
           Row(
             children: [
               IconButton(
-                tooltip: 'Chụp ảnh, chọn ảnh, tải tệp lên',
+                tooltip: tx('Chụp ảnh, chọn ảnh, tải tệp lên', 'attachHint'),
                 onPressed: _dangCho ? null : _chonAnh,
                 // Nút + nhạt (thầy cô báo nút tròn đen đặc nặng mắt, 26/11/2026)
                 icon: Container(
@@ -459,7 +469,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
                     child: TextButton.icon(
                       onPressed: _dangCho ? null : () => _gui(t.cauGoc),
                       icon: const Icon(Icons.refresh, size: 16),
-                      label: const Text('Gửi lại'),
+                      label: Text(tx('Gửi lại', 'resend')),
                     ),
                   ),
                 if (!t.laNguoiDung && !t.loi && t.goiY.isNotEmpty) ...[
@@ -474,7 +484,7 @@ class _HoiTroLyState extends State<HoiTroLy> {
                         label: Text('Xem clip: ${t.tinKenh[i].tit}', maxLines: 2, overflow: TextOverflow.ellipsis),
                       ),
                     ),
-                  if (trangKenhFacebook.isNotEmpty)
+                  if (trangKenhFacebook.isNotEmpty && !tienIch)
                     TextButton.icon(
                       onPressed: () => launchUrl(Uri.parse(trangKenhFacebook), mode: LaunchMode.externalApplication),
                       icon: const Icon(Icons.open_in_new, size: 18),
@@ -483,16 +493,16 @@ class _HoiTroLyState extends State<HoiTroLy> {
                 ],
                 if (!t.laNguoiDung && !t.loi) ...[
                   const SizedBox(height: 4),
-                  const Text(
-                    'AI có thể nhầm. Thầy cô kiểm tra lại thông tin quan trọng trước khi dùng.',
-                    style: TextStyle(fontSize: 11.5, color: MauApp.chuPhu),
+                  Text(
+                    tx('AI có thể nhầm. Thầy cô kiểm tra lại thông tin quan trọng trước khi dùng.', 'aiCheck'),
+                    style: const TextStyle(fontSize: 11.5, color: MauApp.chuPhu),
                   ),
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: () => _baoCao(t),
                       icon: const Icon(Icons.flag_outlined, size: 16),
-                      label: const Text('Báo cáo'),
+                      label: Text(tx('Báo cáo', 'report')),
                     ),
                   ),
                 ],

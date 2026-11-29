@@ -13,6 +13,16 @@ const bool quocTe = bool.fromEnvironment('QUOC_TE');
 /// Tên bản quốc tế: người dùng chọn 28/11/2026 ("bàn làm việc của giáo viên"); chưa giữ tên trên kho.
 const tenAppQuocTe = 'TeachDesk';
 
+/// App phổ thông TouchDone (chốt tên 29/11/2026): đóng gói với `--dart-define=TIEN_ICH=true`.
+/// Một app, hai tên: máy tiếng Việt hiện "Tiện ích số Một chạm", máy khác hiện "TouchDone".
+/// Tiếng Việt dùng nguyên các màn bản Việt (đổi cách xưng "thầy cô" thành "bạn"); tiếng khác dùng bảng chữ bản quốc tế.
+const bool tienIch = bool.fromEnvironment('TIEN_ICH');
+const tenAppTienIch = 'TouchDone';
+const tenAppTienIchVi = 'Tiện ích số Một chạm';
+
+/// Tên app theo tiếng đang dùng.
+String get tenAppHienTai => tienIch ? (tieng.value == 'vi' ? tenAppTienIchVi : tenAppTienIch) : tenAppQuocTe;
+
 /// Thứ tiếng đang dùng. Đổi giá trị là các màn bản quốc tế vẽ lại.
 final ValueNotifier<String> tieng = ValueNotifier<String>('en');
 
@@ -32,10 +42,13 @@ Future<void> taiTieng() async {
   tieng.value = (da != null && bangChu.containsKey(da))
       ? da
       : tiengTheoMay(WidgetsBinding.instance.platformDispatcher.locales);
+  if (tienIch) laQuocTe = tieng.value != 'vi';
 }
 
 Future<void> datTieng(String ma) async {
   if (!bangChu.containsKey(ma)) return;
+  // TouchDone: tiếng Việt chạy các màn bản Việt, tiếng khác chạy chữ bản quốc tế (đặt trước khi vẽ lại)
+  if (tienIch) laQuocTe = ma != 'vi';
   tieng.value = ma;
   final p = await SharedPreferences.getInstance();
   await p.setString('qt_tieng', ma);
@@ -53,7 +66,16 @@ String chu(String khoa, {Object? n, Object? m, String? ma}) {
 bool laQuocTe = quocTe;
 
 /// Chữ dùng chung cho hai bản: bản Việt giữ nguyên câu [vi], bản quốc tế lấy theo [khoa].
-String tx(String vi, String khoa, {Object? n, Object? m}) => laQuocTe ? chu(khoa, n: n, m: m) : vi;
+/// TouchDone tiếng Việt: câu bản Việt, đổi cách xưng cho người dùng phổ thông.
+String tx(String vi, String khoa, {Object? n, Object? m}) => laQuocTe ? chu(khoa, n: n, m: m) : xung(vi);
+
+/// TouchDone dành cho mọi người, không chỉ giáo viên: "thầy cô" thành "bạn". Bản giáo viên giữ nguyên.
+String xung(String s) => (!tienIch || !s.contains('hầy cô'))
+    ? s
+    : s
+        .replaceAll('Thầy cô', 'Bạn')
+        .replaceAll('thầy cô', 'bạn')
+        .replaceAll('THẦY CÔ', 'BẠN');
 
 /// Gói của bản quốc tế. Bản miễn phí có giới hạn; gói trả phí (chưa có mua trong app) bỏ giới hạn.
 class GoiQT {
@@ -68,7 +90,8 @@ class GoiQT {
   /// Trả về true nếu được làm tiếp. Bản Việt và gói trả phí luôn được.
   /// Chạm giới hạn của bản miễn phí thì hiện hộp nói rõ giới hạn rồi trả về false.
   static Future<bool> duocPhep(BuildContext context, {required bool trongGioiHan, required String cau}) async {
-    if (!laQuocTe || laPro || trongGioiHan) return true;
+    // TouchDone miễn phí, chưa có gói trả phí: không giới hạn
+    if (!laQuocTe || tienIch || laPro || trongGioiHan) return true;
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
