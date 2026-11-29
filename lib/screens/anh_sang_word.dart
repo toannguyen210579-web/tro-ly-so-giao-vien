@@ -7,6 +7,7 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 import 'package:image_picker/image_picker.dart';
 
 import '../main.dart';
+import '../quoc_te/quoc_te.dart';
 import '../services/tep_pdf.dart';
 import '../services/tep_word.dart';
 import 'cau_giup_viec.dart';
@@ -39,7 +40,7 @@ class _AnhSangWordState extends State<AnhSangWord> {
       if (ds == null || ds.isEmpty) return;
       await _nhan(ds);
     } catch (_) {
-      _bao('Chưa mở được máy ảnh. Thầy cô cho app quyền dùng máy ảnh, hoặc bấm Chọn ảnh.');
+      _bao(tx('Chưa mở được máy ảnh. Thầy cô cho app quyền dùng máy ảnh, hoặc bấm Chọn ảnh.', 'errAccess'));
     }
   }
 
@@ -49,12 +50,13 @@ class _AnhSangWordState extends State<AnhSangWord> {
       if (ds.isEmpty) return;
       await _nhan(ds.map((x) => x.path).toList());
     } catch (_) {
-      _bao('Chưa lấy được ảnh.');
+      _bao(tx('Chưa lấy được ảnh.', 'errAccess'));
     }
   }
 
   Future<void> _nhan(List<String> duongDan) async {
     setState(() => _dangNhan = true);
+    // Bộ nhận chữ trên máy chỉ đọc chữ Latin (tiếng Việt, Anh, Pháp, Đức...); chữ Thái, Nhật... cần gói khác
     final may = TextRecognizer(script: TextRecognitionScript.latin);
     final ketQua = <String>[];
     try {
@@ -65,7 +67,7 @@ class _AnhSangWordState extends State<AnhSangWord> {
         ketQua.add(doan.join('\n\n'));
       }
     } catch (_) {
-      _bao('Máy này chưa nhận chữ được. Thầy cô thử ảnh rõ hơn.');
+      _bao(tx('Máy này chưa nhận chữ được. Thầy cô thử ảnh rõ hơn.', 'ocrFail'));
     } finally {
       await may.close();
     }
@@ -76,20 +78,20 @@ class _AnhSangWordState extends State<AnhSangWord> {
       final moi = ketQua.where((t) => t.trim().isNotEmpty).join('\n\n');
       _chu.text = _chu.text.trim().isEmpty ? moi : '${_chu.text.trim()}\n\n$moi';
     });
-    if (ketQua.every((t) => t.trim().isEmpty)) _bao('Không thấy chữ trong ảnh. Thầy cô chụp gần, đủ sáng, giấy phẳng.');
+    if (ketQua.every((t) => t.trim().isEmpty)) _bao(tx('Không thấy chữ trong ảnh. Thầy cô chụp gần, đủ sáng, giấy phẳng.', 'ocrNone'));
   }
 
   Future<void> _xuatWord() async {
     final doan = tachDoan(_chu.text);
     if (doan.isEmpty) {
-      _bao('Chưa có chữ nào để xuất.');
+      _bao(tx('Chưa có chữ nào để xuất.', 'nothingToSend'));
       return;
     }
-    final ten = 'Van_ban_${tenTep(_tieuDe.text.trim().isEmpty ? 'tu_anh' : _tieuDe.text.trim())}_${dauThoiGian(DateTime.now())}.docx';
+    final ten = '${laQuocTe ? 'Text' : 'Van_ban'}_${tenTep(_tieuDe.text.trim().isEmpty ? 'tu_anh' : _tieuDe.text.trim())}_${dauThoiGian(DateTime.now())}.docx';
     final f = File('${(await thuMucApp('xuat')).path}/$ten');
     await f.writeAsBytes(taoDocx(doan, tieuDe: _tieuDe.text));
     if (!mounted) return;
-    await baoDaLuuTep(context, f, tieuDe: 'Đã lưu tệp Word');
+    await baoDaLuuTep(context, f, tieuDe: tx('Đã lưu tệp Word', 'fileSaved'));
   }
 
   void _bao(String s) {
@@ -99,7 +101,7 @@ class _AnhSangWordState extends State<AnhSangWord> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ảnh sang Word')),
+      appBar: AppBar(title: Text(tx('Ảnh sang Word', 'toWord'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
@@ -109,7 +111,7 @@ class _AnhSangWordState extends State<AnhSangWord> {
               child: FilledButton.icon(
                 onPressed: _dangNhan ? null : _chup,
                 icon: const Icon(Icons.document_scanner_outlined),
-                label: const Text('Chụp văn bản'),
+                label: Text(tx('Chụp văn bản', 'scanText')),
               ),
             ),
             const SizedBox(width: 10),
@@ -117,14 +119,14 @@ class _AnhSangWordState extends State<AnhSangWord> {
               child: OutlinedButton.icon(
                 onPressed: _dangNhan ? null : _chon,
                 icon: const Icon(Icons.photo_library_outlined),
-                label: const Text('Chọn ảnh'),
+                label: Text(tx('Chọn ảnh', 'pickPhotos')),
               ),
             ),
           ]),
           const SizedBox(height: 6),
-          const Text(
-            'Nhận chữ ngay trên máy, không gửi ảnh đi đâu. Chữ có dấu đôi chỗ có thể sai, thầy cô đọc lại và sửa trước khi xuất.',
-            style: TextStyle(fontSize: 12, color: MauApp.chuPhu),
+          Text(
+            tx('Nhận chữ ngay trên máy, không gửi ảnh đi đâu. Chữ có dấu đôi chỗ có thể sai, thầy cô đọc lại và sửa trước khi xuất.', 'ocrNote'),
+            style: const TextStyle(fontSize: 12, color: MauApp.chuPhu),
           ),
           if (_dangNhan) const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),
           if (_anh.isNotEmpty) ...[
@@ -143,17 +145,17 @@ class _AnhSangWordState extends State<AnhSangWord> {
           const SizedBox(height: 12),
           TextField(
             controller: _tieuDe,
-            decoration: const InputDecoration(labelText: 'Tiêu đề văn bản (không bắt buộc)', border: OutlineInputBorder()),
+            decoration: InputDecoration(labelText: tx('Tiêu đề văn bản (không bắt buộc)', 'docTitle'), border: const OutlineInputBorder()),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _chu,
             minLines: 10,
             maxLines: 40,
-            decoration: const InputDecoration(
-              labelText: 'Chữ nhận được (sửa trực tiếp được)',
-              hintText: 'Mỗi đoạn cách nhau một dòng trống',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: tx('Chữ nhận được (sửa trực tiếp được)', 'ocrResult'),
+              hintText: tx('Mỗi đoạn cách nhau một dòng trống', 'ocrHint'),
+              border: const OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
           ),
@@ -163,10 +165,10 @@ class _AnhSangWordState extends State<AnhSangWord> {
               child: OutlinedButton.icon(
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _chu.text));
-                  _bao('Đã chép chữ.');
+                  _bao(tx('Đã chép chữ.', 'copied'));
                 },
                 icon: const Icon(Icons.copy),
-                label: const Text('Chép'),
+                label: Text(tx('Chép', 'copy')),
               ),
             ),
             const SizedBox(width: 8),
@@ -174,7 +176,7 @@ class _AnhSangWordState extends State<AnhSangWord> {
               child: FilledButton.icon(
                 onPressed: _xuatWord,
                 icon: const Icon(Icons.description_outlined),
-                label: const Text('Xuất Word'),
+                label: Text(tx('Xuất Word', 'exportWord')),
               ),
             ),
           ]),

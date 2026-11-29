@@ -3,16 +3,17 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../main.dart';
+import '../quoc_te/quoc_te.dart';
 import '../services/tep_pdf.dart';
 import '../services/chia_se.dart';
 import 'thanh_duoi.dart';
 
 /// Các thư mục app lưu tệp đã tạo, kèm tên hiển thị.
-const _thuMucTep = {
-  'xuat': 'Biên bản, sổ minh chứng, bảng điểm',
-  'quet_pdf': 'Quét PDF',
-  'anh_the': 'Ảnh thẻ',
-};
+Map<String, String> get _thuMucTep => {
+      'xuat': tienIch ? tx('Word, bản dịch', 'grpDocs') : 'Biên bản, sổ minh chứng, bảng điểm',
+      'quet_pdf': tx('Quét PDF', 'scan'),
+      'anh_the': tx('Ảnh thẻ', 'idPhoto'),
+    };
 
 class _Tep {
   final File tep;
@@ -55,11 +56,11 @@ class _TepCuaToiState extends State<TepCuaToi> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Xóa tệp này?'),
-        content: Text('${t.ten} sẽ bị xóa khỏi máy, không lấy lại được.'),
+        title: Text(tx('Xóa tệp này?', 'deleteX', m: t.ten)),
+        content: Text(tx('${t.ten} sẽ bị xóa khỏi máy, không lấy lại được.', 'delNote', m: t.ten)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Thôi')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Xóa')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tx('Thôi', 'cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tx('Xóa', 'delete'))),
         ],
       ),
     );
@@ -80,8 +81,9 @@ class _TepCuaToiState extends State<TepCuaToi> {
   Widget build(BuildContext context) {
     final ds = _ds;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tệp của tôi')),
-      bottomNavigationBar: const ThanhDuoi(chon: nutTep),
+      appBar: AppBar(title: Text(tx('Tệp của tôi', 'myFiles'))),
+      // TouchDone không có thanh dưới của app giáo viên
+      bottomNavigationBar: tienIch ? null : const ThanhDuoi(chon: nutTep),
       body: ds == null
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -89,15 +91,17 @@ class _TepCuaToiState extends State<TepCuaToi> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 children: [
-                  const Text(
-                    'Tệp PDF, ảnh thẻ, bảng điểm app đã tạo đều nằm ở đây. Bấm vào tệp để gửi qua Zalo, email.',
-                    style: TextStyle(fontSize: 12.5, color: MauApp.chuPhu),
+                  Text(
+                    tienIch
+                        ? tx('Tệp PDF, ảnh thẻ, Word app đã tạo đều nằm ở đây. Bấm vào tệp để gửi qua Zalo, email.', 'filesNote')
+                        : 'Tệp PDF, ảnh thẻ, bảng điểm app đã tạo đều nằm ở đây. Bấm vào tệp để gửi qua Zalo, email.',
+                    style: const TextStyle(fontSize: 12.5, color: MauApp.chuPhu),
                   ),
                   const SizedBox(height: 12),
                   if (ds.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 40),
-                      child: Center(child: Text('Chưa có tệp nào.')),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 40),
+                      child: Center(child: Text(tx('Chưa có tệp nào.', 'noFiles'))),
                     ),
                   for (final t in ds)
                     Card(
@@ -105,10 +109,10 @@ class _TepCuaToiState extends State<TepCuaToi> {
                       child: ListTile(
                         leading: Icon(_bieuTuong(t.ten), color: MauApp.xanhDam),
                         title: Text(t.ten, maxLines: 2, overflow: TextOverflow.ellipsis),
-                        subtitle: Text('${t.nhom} · ${ngayVN(t.sua)}'),
+                        subtitle: Text('${t.nhom} · ${laQuocTe ? '${t.sua.day}/${t.sua.month}/${t.sua.year}' : ngayVN(t.sua)}'),
                         onTap: () => guiTep([t.tep.path], context: context),
                         trailing: IconButton(
-                          tooltip: 'Xóa',
+                          tooltip: tx('Xóa', 'delete'),
                           icon: const Icon(Icons.delete_outline),
                           onPressed: () => _xoa(t),
                         ),

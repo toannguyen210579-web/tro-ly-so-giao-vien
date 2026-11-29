@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/huong_dan.dart';
 import '../data/tien_ich.dart';
 import '../main.dart';
+import '../quoc_te/quoc_te.dart' show tienIch;
 
 /// Dải ngắn ở đầu mỗi tiện ích: tiện ích làm hộ việc gì, kèm nút "Hướng dẫn sử dụng".
 class CauGiupViec extends StatelessWidget {
@@ -12,6 +13,8 @@ class CauGiupViec extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // TouchDone: lời giới thiệu, hướng dẫn viết cho thầy cô nên không hiện (như bản quốc tế)
+    if (tienIch) return const SizedBox(height: 12);
     final cau = ma == 'hoi' ? giupGiHoiTroLy : timTheoMa(ma).giupGi;
     final coHuongDan = huongDan.containsKey(ma);
     return Container(

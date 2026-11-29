@@ -200,6 +200,10 @@ fi
 if [ "${QUOC_TE:-}" = "true" ]; then
   /usr/bin/env python3 tool/quoc_te/cau_hinh_goi.py
 fi
+# App phổ thông TouchDone (TIEN_ICH=true): tên TouchDone / "Tiện ích số", mã gói vn.vietnamtieudiem.touchdone.
+if [ "${TIEN_ICH:-}" = "true" ]; then
+  /usr/bin/env python3 tool/tien_ich/cau_hinh_goi.py
+fi
 echo "Da chuan bi xong."
 
 # ML Kit nhận chữ: chỉ dùng bộ chữ Latin, báo R8 bỏ qua các bộ chữ không cài.

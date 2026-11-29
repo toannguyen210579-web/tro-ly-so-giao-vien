@@ -1,0 +1,72 @@
+name: TouchDone (app pho thong)
+
+# App phổ thông TouchDone / "Tiện ích số Một chạm" (nhánh tien-ich, cờ TIEN_ICH=true): kiểm tra mã, phép thử,
+# chụp ảnh màn, đóng gói bản dùng thử Android. Không tải lên kho ứng dụng nào.
+on:
+  push:
+    branches: [tien-ich]
+    paths-ignore: ["server/**", "cua-hang/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kiem_tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Chuẩn bị thư mục android, ios với cấu hình TouchDone
+        run: bash tool/chuan_bi.sh
+        env:
+          TIEN_ICH: "true"
+      - run: flutter pub get
+      - name: Bảng chữ khớp với tệp gốc
+        run: python3 tool/quoc_te/tao_ngon_ngu.py && git diff --exit-code lib/quoc_te/ngon_ngu.dart
+      - run: flutter analyze --no-fatal-infos
+      - name: Phép thử TouchDone
+        run: flutter test --dart-define=TIEN_ICH=true test/tien_ich_test.dart
+      - name: Phép thử bản quốc tế TeachDesk vẫn chạy
+        if: always()
+        run: flutter test test/quoc_te_test.dart
+      - name: Phép thử của app giáo viên vẫn chạy (không làm hỏng bản đang dùng)
+        if: always()
+        run: flutter test
+      - name: Đẩy ảnh chụp màn TouchDone lên nhánh anh-tien-ich (để xem lại)
+        if: always()
+        run: |
+          [ -d build/anh_ti ] || exit 0
+          cd build/anh_ti && ls -la && git init -q -b anh-tien-ich && git add . \
+            && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Ảnh TouchDone (${GITHUB_SHA::7})" \
+            && git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" anh-tien-ich || true
+      - name: Biểu tượng TouchDone
+        run: dart run flutter_launcher_icons
+      - name: Đóng gói bản dùng thử Android (chưa ký phát hành)
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --debug --dart-define=TIEN_ICH=true && exit 0
+            echo "Đóng gói lỗi lần $i, chờ rồi thử lại"; sleep $((i * 60))
+          done
+          exit 1
+      - name: Kiểm tra tên, mã gói, câu xin quyền của TouchDone
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | sort -V | tail -1)
+          $AAPT dump badging build/app/outputs/flutter-apk/app-debug.apk | grep -E "^package:|application-label" | tee /tmp/goi.txt
+          grep -q "name='vn.vietnamtieudiem.touchdone'" /tmp/goi.txt
+          grep -q "application-label:'TouchDone'" /tmp/goi.txt
+          grep -q "application-label-vi:'Tiện ích số'" /tmp/goi.txt
+          grep -c "scan documents" ios/Runner/Info.plist
+          grep -q "Tiện ích số" ios/Runner/vi.lproj/InfoPlist.strings
+      - uses: actions/upload-artifact@v4
+        with:
+          name: touchdone-android-dung-thu
+          path: build/app/outputs/flutter-apk/app-debug.apk
