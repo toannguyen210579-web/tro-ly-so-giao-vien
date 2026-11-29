@@ -26,14 +26,15 @@ const MAX_INPUT = 2000;      // ký tự tối đa mỗi lần gửi
 const MAX_TOKENS = 800;      // độ dài câu trả lời tối đa
 // Riêng từng chế độ (chế độ không có ở đây dùng mức chung ở trên)
 // trinhchieu: giáo án dài (cả tệp Word) gửi một lần để AI dựng đủ các hoạt động
-const MAX_IN = { qt: 8000, bienban: 12000, detuongtu: 4000, dich: 6000, danhgia: 4000, trinhchieu: 30000 };
-const MAX_OUT = { qt: 3500, hoi: 2000, nhanxet: 2000, tinnhan: 1200, giaide: 4000, detuongtu: 3000, bienban: 3000, chep_chu: 4000, dich: 4000, danhgia: 1200, trinhchieu: 7000 };
+const MAX_IN = { td: 4000, tddich: 6000, qt: 8000, bienban: 12000, detuongtu: 4000, dich: 6000, danhgia: 4000, trinhchieu: 30000 };
+const MAX_OUT = { td: 2000, tddich: 4000, qt: 3500, hoi: 2000, nhanxet: 2000, tinnhan: 1200, giaide: 4000, detuongtu: 3000, bienban: 3000, chep_chu: 4000, dich: 4000, danhgia: 1200, trinhchieu: 7000 };
 // chế độ được gửi ảnh (tối đa 4 ảnh), tệp PDF. chep_chu: Biên bản lấy ghi chép từ ảnh, PDF; dich: Dịch tài liệu (26/11/2026);
 // trinhchieu: Tạo bài trình chiếu từ giáo án chụp ảnh hoặc tệp PDF (26/11/2026)
-const IMG_MODES = ["giaide", "detuongtu", "hoi", "chep_chu", "dich", "trinhchieu"];
+// td, tddich: app TouchDone (Tiện ích số Một chạm) cho mọi người, 29/11/2026
+const IMG_MODES = ["td", "tddich", "giaide", "detuongtu", "hoi", "chep_chu", "dich", "trinhchieu"];
 // Chế độ chạy bằng Gemini (gói miễn phí) khi câu hỏi không có thông tin cá nhân; lỗi hoặc hết hạn mức thì dùng Claude.
 // Nhận xét học sinh, tin nhắn phụ huynh, biên bản họp luôn dùng Claude.
-const GEMINI_MODES = ["hoi", "giaide", "detuongtu"];
+const GEMINI_MODES = ["hoi", "td", "giaide", "detuongtu"];
 // Thử lần lượt; gói miễn phí đôi lúc báo quá tải (503/429). "gemini-flash-latest" quá tải thường xuyên nên không dùng.
 const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
 
@@ -42,8 +43,8 @@ const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
 const LIMITS = {
   // dich: mỗi lượt là một trang (app chia chữ thành đoạn khoảng 2.500 ký tự, mỗi ảnh hoặc trang PDF là một lượt)
   // trinhchieu: mỗi lượt là cả một bài trình chiếu (câu trả lời dài)
-  free: { qt: 5, hoi: 100, nhanxet: 100, tinnhan: 100, giaide: 10, detuongtu: 10, bienban: 20, chep_chu: 30, dich: 20, danhgia: 20, trinhchieu: 5 },
-  pro: { qt: 50, hoi: 100, nhanxet: 100, tinnhan: 100, giaide: 50, detuongtu: 50, bienban: 100, chep_chu: 100, dich: 100, danhgia: 50, trinhchieu: 30 },
+  free: { td: 30, tddich: 20, qt: 5, hoi: 100, nhanxet: 100, tinnhan: 100, giaide: 10, detuongtu: 10, bienban: 20, chep_chu: 30, dich: 20, danhgia: 20, trinhchieu: 5 },
+  pro: { td: 100, tddich: 100, qt: 50, hoi: 100, nhanxet: 100, tinnhan: 100, giaide: 50, detuongtu: 50, bienban: 100, chep_chu: 100, dich: 100, danhgia: 50, trinhchieu: 30 },
 };
 const IP_LIMIT = 1000;       // trần mỗi địa chỉ mạng mỗi ngày (cả trường dùng chung wifi)
 const BONUS_PER_AD = 5;      // xem một quảng cáo nhận thưởng được thêm 5 lượt
@@ -138,6 +139,26 @@ function sysQT(tool, lang) {
   return QT_CHUNG + QT_TOOLS[tool] + " Write the whole answer in " + tieng + ".";
 }
 
+// ---- App TouchDone (Tiện ích số Một chạm), bản cho mọi người (29/11/2026) ----
+// Cùng máy chủ, chế độ riêng: td (Hỏi AI), tddich (Dịch tài liệu). Không kèm kiến thức ngành giáo dục, không soạn giáo án.
+const TD_CHUNG =
+  "You are the AI assistant inside TouchDone (Vietnamese name: Tiện ích số Một chạm), an everyday app for everyone: " +
+  "scan documents, make ID photos, turn a photo into a Word file, read text aloud and type by voice, translate documents, and ask AI. " +
+  "Always reply in the same language as the user's latest message; if the message is too short to tell, use the app language given in the note. " +
+  "In Vietnamese call the user 'bạn' and yourself 'tôi'. Never call the user 'thầy cô'. ";
+const TD_NGON_NGU = {
+  en: "English", vi: "Vietnamese", es: "Spanish", pt: "Portuguese", fr: "French", de: "German", ru: "Russian", pl: "Polish",
+  tr: "Turkish", id: "Indonesian", th: "Thai", ja: "Japanese", it: "Italian", uk: "Ukrainian", cs: "Czech", ro: "Romanian",
+  hu: "Hungarian", ms: "Malay", km: "Khmer", lo: "Lao", my: "Burmese", zh: "Chinese", ko: "Korean",
+};
+// Ghi chú ngôn ngữ app gửi kèm câu hỏi (chỉ mã có trong bảng, để không ai chèn lời dặn khác vào)
+function ghiChuTieng(mode, lang, input) {
+  if ((mode !== "td" && mode !== "tddich") || !input) return input;
+  const ten = TD_NGON_NGU[String(lang || "").toLowerCase()];
+  if (!ten) return input;
+  return input + "\n\n(Note: the app is set to " + ten + ". Reply in the language of the message above; if unclear, reply in " + ten + ".)";
+}
+
 const SYSTEM = {
   qt: QT_CHUNG,
   hoi:
@@ -149,6 +170,30 @@ const SYSTEM = {
     "Câu hỏi có kèm kết quả tìm trên mạng thì trả lời dựa vào đó và ghi nguồn. " +
     "Không có kết quả tìm kèm theo thì bạn không có dữ liệu thời gian thực: hỏi giá cả, tỷ giá, thời tiết, tin tức hôm nay " +
     "thì nói rõ là không có số liệu mới và gợi ý nơi tra cứu, không đoán số.",
+  td:
+    TD_CHUNG +
+    "Be helpful, accurate, concise and easy to read on a phone: short paragraphs or short lists, no long preamble. " +
+    "Help with anything people ask: everyday questions, writing and rewriting letters, messages, forms and applications, explaining documents and photos, " +
+    "summarising, checking spelling, calculations, cooking, health and money basics (suggest seeing a professional when it matters). " +
+    "Do not use LaTeX or $ around formulas; write maths with plain symbols (5% + 2% = 7%, x², √). " +
+    "The current date and time are given at the end of these instructions; use them for questions about the date, time, weekday or counting days. " +
+    "If the message comes with web search results, answer from them and list the sources. " +
+    "Without search results you have no real-time data: for prices, exchange rates, weather or today's news, say you have no fresh figures and suggest where to check; never guess numbers. " +
+    "Do not invent facts, figures, laws or document numbers; when unsure, say it should be checked against the original source. " +
+    "If a message is short or unclear, answer the most likely meaning and add one short follow-up question if needed. " +
+    "People often type in a hurry on a phone, with typos, missing accents and abbreviations; read past them. " +
+    "Questions about the app: it needs no account, files are kept on the phone under My files, and each tool is on the home screen.",
+  tddich:
+    TD_CHUNG +
+    "Task: translate the document. The first line of the request gives the target language, the style and whether to make it bilingual; " +
+    "the part after the line '---' (or the attached photo or file) is the content to translate. " +
+    "Translate everything faithfully: do not skip, summarise or add comments; keep numbers, names, formulas and document numbers unchanged. " +
+    "Style 'Sát nghĩa' or 'Faithful': stay close to the original wording, formal tone. Style 'Dễ hiểu' or 'Easy': short sentences and simple words, still complete. " +
+    "Keep the layout: each source paragraph becomes exactly one translated paragraph, separated by one blank line, keeping order, numbering and bullets. " +
+    "Content already in the target language is copied as it is. " +
+    "For photos and PDF files: if bilingual is asked, return two parts, a line 'NGUYÊN VĂN:' then the exact text in the photo, a line 'BẢN DỊCH:' then the translation " +
+    "(use 'ORIGINAL:' and 'TRANSLATION:' when the target language is not Vietnamese); otherwise return only the translation. Write [unclear] for text that cannot be read. " +
+    "No markdown (no **, no #), no explanations, return only the content.",
   nhanxet:
     CHUNG +
     " Nhiệm vụ: viết nhận xét học sinh cho giáo viên từ các ý giáo viên đưa vào. " +
@@ -239,6 +284,8 @@ const SYSTEM = {
 
 // Câu mặc định gửi kèm ảnh, tệp khi thầy cô không gõ gì
 const CAU_MAC_DINH = {
+  td: "Explain what is in this photo or file.",
+  tddich: "Dịch sang: Tiếng Việt. Kiểu: Sát nghĩa. Song ngữ: không.",
   hoi: "Giải thích nội dung trong tệp.",
   chep_chu: "Chép lại chữ trong ảnh, tệp.",
   dich: "Dịch sang: Tiếng Việt. Kiểu: Sát nghĩa. Song ngữ: không.",
@@ -402,7 +449,7 @@ function laCauCheDo(input, hist) {
 }
 
 function historyOf(body, mode) {
-  if (mode !== "hoi" || !Array.isArray(body.history)) return [];
+  if ((mode !== "hoi" && mode !== "td") || !Array.isArray(body.history)) return [];
   return body.history
     .filter((t) => t && typeof t.q === "string" && typeof t.a === "string" && t.q.trim() && t.a.trim())
     .slice(-4)
@@ -989,7 +1036,8 @@ export default {
       return err("sai_du_lieu", "Dữ liệu gửi lên không đúng định dạng.", 400);
     }
     const mode = String(body.mode || "");
-    const input = kemTinKenh(mode, String(body.input || "").trim());
+    const cauGoc = kemTinKenh(mode, String(body.input || "").trim());
+    const input = ghiChuTieng(mode, body.lang, cauGoc); // td, tddich: kèm ngôn ngữ app
     const device = String(body.device_id || "").slice(0, 64);
     if (!SYSTEM[mode]) return err("sai_che_do", "Chế độ không hợp lệ.", 400);
     if (!okDevice(device)) return err("sai_ma_may", "Mã máy không hợp lệ.", 400);
@@ -1016,7 +1064,7 @@ export default {
     const content = imgs.length || pdfs.length
       ? [...pdfs.map((a) => ({ type: "document", source: { type: "base64", media_type: "application/pdf", data: a } })),
         ...imgs.map((a) => ({ type: "image", source: { type: "base64", media_type: loaiAnh(a), data: a } })),
-        { type: "text", text: input || CAU_MAC_DINH[mode] || "Giải đề trong tệp." }]
+        { type: "text", text: input || ghiChuTieng(mode, body.lang, CAU_MAC_DINH[mode]) || "Giải đề trong tệp." }]
       : input;
     if (await getFlag(db, "block:" + device)) {
       return err("bi_chan", "Máy này đã bị tạm dừng dùng AI. Thầy cô liên hệ hỗ trợ trong app.", 403);
@@ -1058,8 +1106,8 @@ export default {
     const cheDo = mode === "hoi" && laCauCheDo(input, hist);
     // Câu cần thông tin mới (giá cả, tin tức, lịch, văn bản mới...): tìm trên mạng qua các cổng miễn phí
     let tim = null;
-    if (mode === "hoi" && !laGA && !imgs.length && !pdfs.length && env.GEMINI && canTim(input) && !input.includes("Các clip gần đây")) {
-      try { tim = await timTrenMang(env, input); } catch {}
+    if ((mode === "hoi" || mode === "td") && !laGA && !imgs.length && !pdfs.length && env.GEMINI && canTim(cauGoc) && !cauGoc.includes("Các clip gần đây")) {
+      try { tim = await timTrenMang(env, cauGoc); } catch {}
     }
     const vao = kemKetQua(input, tim, gioVN());
     const noiDung = imgs.length || pdfs.length ? content : vao;
