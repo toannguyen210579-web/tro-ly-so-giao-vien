@@ -26,6 +26,10 @@ jobs:
             mkdir -p ".$d"; curl -s "$u" -o ".${d%/}/index.html"
           done
           for f in robots.txt favicon.svg; do curl -sf "https://trolysogiaovien.com/$f" -o "$f" || true; done
+          # Tiêu đề trả về và các lối chuyển hướng (_headers, _redirects không tải được, ghi lại để dựng lại)
+          for p in / /classroom-tools /cong-cu-tren-lop /tinh-luong-giao-vien/ /khong-co-trang-nay; do
+            echo "== $p"; curl -sSI "https://trolysogiaovien.com$p" | grep -viE "^(date|cf-ray|report-to|nel|server-timing|alt-svc|server):"
+          done > ../tieu_de.txt; mv ../tieu_de.txt ./_tieu_de_tra_ve.txt
           find . -type f | sort | sed 's#^\./##' > ../ds.txt; cat ../ds.txt; du -sh .
       - name: Đẩy lên nhánh trang-web-dang-chay
         run: |
