@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính điểm trung bình môn THCS, THPT theo Thông tư 22</title>
+<meta name="description" content="Tính điểm trung bình môn học kỳ và cả năm theo Thông tư 22/2021/TT-BGDĐT, biết bài cuối kỳ II cần bao nhiêu điểm để đạt mục tiêu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bitter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: một cột đọc rộng tối đa 1080px; công cụ chia hai cột (nhập bên trái, kết quả ghim bên phải), xuống một cột ở điện thoại. */
+:root{
+  --nen:#f6f9fc; --mat:#ffffff; --chu:#14263b; --chu-nhat:#55677d; --vien:#d9e3ee;
+  --chinh:#1565c0; --chinh-nhat:#e3f0fd; --troi:#29a3f2;
+  --xs:#0b7a53; --xs-nen:#dff5ea; --tot:#1565c0; --tot-nen:#e3f0fd;
+  --ht:#9a6200; --ht-nen:#fdf0d2; --kht:#b3261e; --kht-nen:#fde4e1;
+  --f-de:"Bitter","Be Vietnam Pro",Georgia,serif;
+  --f-chu:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --nen:#0e1722; --mat:#162230; --chu:#e8eef5; --chu-nhat:#9fb0c3; --vien:#2a3a4d;
+    --chinh:#6db6ff; --chinh-nhat:#17304b; --troi:#4fb4f5;
+    --xs:#5fd3a4; --xs-nen:#12372b; --tot:#6db6ff; --tot-nen:#17304b;
+    --ht:#f0b959; --ht-nen:#3b2c0c; --kht:#ff8a80; --kht-nen:#43191a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --nen:#0e1722; --mat:#162230; --chu:#e8eef5; --chu-nhat:#9fb0c3; --vien:#2a3a4d;
+  --chinh:#6db6ff; --chinh-nhat:#17304b; --troi:#4fb4f5;
+  --xs:#5fd3a4; --xs-nen:#12372b; --tot:#6db6ff; --tot-nen:#17304b;
+  --ht:#f0b959; --ht-nen:#3b2c0c; --kht:#ff8a80; --kht-nen:#43191a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--f-chu);font-size:16px;line-height:1.6}
+a{color:var(--chinh)}
+:focus-visible{outline:3px solid var(--troi);outline-offset:2px;border-radius:4px}
+.khung{max-width:1080px;margin:0 auto;padding:0 20px}
+header.dau{background:var(--mat);border-bottom:1px solid var(--vien);position:sticky;top:0;z-index:5}
+.dau .khung{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.ten{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--chu)}
+.bieu{width:34px;height:34px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--chu-nhat);font-weight:500;font-size:15px}
+nav a:hover,nav a[aria-current=page]{background:var(--chinh-nhat);color:var(--chinh)}
+nav a[aria-current=page]{font-weight:700}
+.trang[hidden]{display:none}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px}
+.luoi label,.truong{display:flex;flex-direction:column;gap:4px;font-size:14.5px;font-weight:600}
+.luoi label small,.truong small{font-weight:400;color:var(--chu-nhat);line-height:1.4}
+.luoi input[type=number],.luoi select,.truong select{width:100%;text-align:left}
+select{padding:8px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font:inherit;font-weight:500;max-width:100%}
+.ghi{color:var(--chu-nhat);font-size:14.5px;margin:10px 0 0}
+table.bang{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.bang td{padding:7px 0;border-top:1px solid var(--vien);font-size:15px}
+.bang td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.bang tr.tong td{font-weight:700;border-top:2px solid var(--chu)}
+.bang tr.tru td:last-child{color:var(--kht)}
+.so-vua{font-family:var(--f-de);font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.so-vua span{font-size:18px;color:var(--chu-nhat);font-family:var(--f-chu);font-weight:500}
+.tx{display:flex;gap:8px;flex-wrap:wrap}
+.tx input{width:64px;text-align:center}
+.mo{padding:36px 0 20px}
+h1{font-family:var(--f-de);font-size:clamp(28px,4.4vw,42px);line-height:1.2;margin:0 0 12px;text-wrap:balance;max-width:20ch}
+h2{font-family:var(--f-de);font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+.dan{color:var(--chu-nhat);max-width:65ch;margin:0 0 14px}
+.the{display:flex;gap:8px;flex-wrap:wrap}
+.nhan{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--chinh-nhat);color:var(--chinh);font-size:13.5px;font-weight:600}
+section{padding:26px 0}
+.o{background:var(--mat);border:1px solid var(--vien);border-radius:14px;padding:20px}
+.hai{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.cot{display:flex;flex-direction:column;gap:16px}
+.phan-dau{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.phan-dau b{font-variant-numeric:tabular-nums}
+.tc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--vien)}
+.tc:first-of-type{border-top:0}
+.tc label{font-weight:600}
+.tc small{display:block;color:var(--chu-nhat);font-weight:400;font-size:14px;line-height:1.45}
+.diem{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+input[type=number]{width:74px;padding:8px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font:inherit;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+input[type=number].nho{width:58px;padding:5px 6px;font-weight:500}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--chinh);margin:0}
+.toi-da{color:var(--chu-nhat);font-size:14px;white-space:nowrap}
+.ket{position:sticky;top:76px}
+.so-lon{font-family:var(--f-de);font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.so-lon span{font-size:22px;color:var(--chu-nhat);font-family:var(--f-chu);font-weight:500}
+.muc{display:inline-block;margin:12px 0 4px;padding:7px 14px;border-radius:999px;font-weight:700}
+.muc.xs{background:var(--xs-nen);color:var(--xs)} .muc.tot{background:var(--tot-nen);color:var(--tot)}
+.muc.ht{background:var(--ht-nen);color:var(--ht)} .muc.kht{background:var(--kht-nen);color:var(--kht)}
+.muc.kxl{background:var(--vien);color:var(--chu)}
+.thang{position:relative;height:14px;border-radius:999px;margin:18px 0 26px;
+  background:linear-gradient(90deg,var(--kht-nen) 0 50%,var(--ht-nen) 50% 70%,var(--tot-nen) 70% 90%,var(--xs-nen) 90% 100%);border:1px solid var(--vien)}
+.kim{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--chu);transform:translateX(-2px);transition:left .25s}
+.moc{position:absolute;top:18px;font-size:12.5px;color:var(--chu-nhat);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.tach{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tach div{flex:1 1 120px;background:var(--nen);border-radius:10px;padding:8px 12px}
+.tach b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tach small{color:var(--chu-nhat)}
+.loi{color:var(--kht);font-weight:600;font-size:14.5px;margin:6px 0 0}
+.chon{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.chon label{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chon input{margin-top:5px;accent-color:var(--chinh);flex:none}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid #1565c0;background:#1565c0;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.nut.phu{background:transparent;color:var(--chinh);border-color:var(--chinh)}
+.nut:hover{filter:brightness(1.08)}
+.hang-nut{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.che-do{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.che-do button{padding:6px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--mat);color:var(--chu);font:inherit;font-size:14.5px;cursor:pointer}
+.che-do button[aria-pressed=true]{background:var(--chinh-nhat);border-color:var(--chinh);color:var(--chinh);font-weight:600}
+.ky{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ky label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--chu-nhat);font-weight:500}
+.ky input{width:100%;text-align:center}
+.nam-kq{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.nam-kq div{background:var(--nen);border-radius:10px;padding:12px 14px}
+.nam-kq b{font-size:22px;font-variant-numeric:tabular-nums}
+.nam-kq small{display:block;color:var(--chu-nhat)}
+.hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.hd p{margin:0;color:var(--chu-nhat)}
+.hd .can-cu{display:block;margin-top:6px;font-size:13.5px;color:var(--chinh);font-weight:600}
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cc .o{display:flex;flex-direction:column;gap:6px}
+.cc p{margin:0;color:var(--chu-nhat);font-size:15px}
+.tt{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tt.co{background:var(--xs-nen);color:var(--xs)} .tt.cho{background:var(--ht-nen);color:var(--ht)}
+.app{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;
+  background:linear-gradient(135deg,#29a3f2,#0d47a1);color:#fff;border-radius:16px;padding:26px}
+.app h2{color:#fff}.app p{margin:0 0 6px;max-width:56ch}
+.app ul{margin:0;padding-left:18px}
+.app .nut{background:#fff;color:#0d47a1;border-color:#fff}
+footer{padding:26px 0 40px;color:var(--chu-nhat);font-size:14.5px;border-top:1px solid var(--vien);margin-top:20px}
+footer p{max-width:75ch;margin:0 0 8px}
+@media (max-width:820px){
+  .hai,.app{grid-template-columns:1fr}
+  .ket{position:static}
+  nav{margin-left:0}
+  .so-lon{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kim{transition:none}}
+@media print{header.dau,nav,.hang-nut,.app,#cong-cu,footer .an-in{display:none}body{background:#fff}.o{border-color:#999}.ket{position:static}}
+</style>
+<link rel="canonical" href="https://trolysogiaovien.com/diem-trung-binh-mon/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tính điểm trung bình môn THCS, THPT theo Thông tư 22">
+<meta property="og:description" content="Tính điểm trung bình môn học kỳ và cả năm theo Thông tư 22/2021/TT-BGDĐT, biết bài cuối kỳ II cần bao nhiêu điểm để đạt mục tiêu.">
+<meta property="og:url" content="https://trolysogiaovien.com/diem-trung-binh-mon/">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Công thức tính điểm trung bình môn học kỳ?", "acceptedAnswer": {"@type": "Answer", "text": "Lấy tổng điểm đánh giá thường xuyên, cộng 2 lần điểm giữa kỳ, cộng 3 lần điểm cuối kỳ, rồi chia cho số điểm thường xuyên cộng 5. Căn cứ: Điểm b khoản 1 Điều 9 Thông tư 22/2021/TT-BGDĐT."}}, {"@type": "Question", "name": "Điểm trung bình môn cả năm tính sao?", "acceptedAnswer": {"@type": "Answer", "text": "Lấy điểm trung bình môn học kỳ I cộng 2 lần điểm trung bình môn học kỳ II, rồi chia cho 3. Học kỳ II vì thế nặng gấp đôi học kỳ I. Căn cứ: Điểm b khoản 1 Điều 9 Thông tư 22/2021/TT-BGDĐT."}}, {"@type": "Question", "name": "Mỗi học kỳ có mấy điểm thường xuyên?", "acceptedAnswer": {"@type": "Answer", "text": "Môn có 35 tiết một năm: 2 điểm. Môn trên 35 đến 70 tiết: 3 điểm. Môn trên 70 tiết: 4 điểm. Căn cứ: Điểm b khoản 2 Điều 6 Thông tư 22/2021/TT-BGDĐT."}}, {"@type": "Question", "name": "Thông tư 89/2026 có đổi cách tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Thông tư 89/2026/TT-BGDĐT có hiệu lực từ ngày 01/12/2026, sửa một số điều về kiểm tra, đánh giá, nhưng không sửa công thức tính điểm trung bình môn học kỳ và cả năm. Căn cứ: Thông tư 89/2026/TT-BGDĐT, Chương II."}}]}</script>
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <a class="ten" href="/">
+      <svg class="bieu" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29a3f2"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs><path d="M8 4h17l8 8v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="url(#g)"/><path d="M13 21l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Trợ lý số Giáo viên
+    </a>
+    <nav aria-label="Mục trên trang">
+      <a href="/xep-loai-vien-chuc/">Xếp loại viên chức</a>
+      <a href="/tinh-luong-giao-vien/">Tính lương</a>
+      <a href="/diem-trung-binh-mon/" aria-current="page">Điểm trung bình môn</a>
+      <a href="#ung-dung">Ứng dụng</a>
+    </nav>
+  </div>
+</header>
+
+<main id="dau">
+<div class="trang" id="tr-diem-tb">
+<div class="khung mo">
+  <h1>Tính điểm trung bình môn THCS, THPT</h1>
+  <p class="dan">Nhập điểm thường xuyên, giữa kỳ, cuối kỳ của một môn. Trang tính điểm trung bình môn học kỳ, cả năm và cho biết bài cuối kỳ II cần đạt bao nhiêu để tới mức mong muốn.</p>
+  <div class="the"><span class="nhan">Thông tư 22/2021/TT-BGDĐT</span><span class="nhan">Cập nhật 27/11/2026</span></div>
+</div>
+<section><div class="khung"><div class="hai">
+  <div class="cot">
+    <div class="o">
+      <div class="phan-dau"><h2>Học kỳ I</h2><b>Trung bình: <span id="d1_tb">chưa đủ điểm</span></b></div>
+      <div class="truong"><span id="d1_n">Điểm đánh giá thường xuyên (hệ số 1)</span><div class="tx" role="group" aria-labelledby="d1_n"><input type="number" id="d1_tx0" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 1 học kỳ I"><input type="number" id="d1_tx1" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 2 học kỳ I"><input type="number" id="d1_tx2" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 3 học kỳ I"><input type="number" id="d1_tx3" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 4 học kỳ I"></div></div>
+      <div class="luoi" style="margin-top:12px">
+        <label for="d1_gk">Giữa kỳ (hệ số 2)<input type="number" id="d1_gk" min="0" max="10" step="0.1" inputmode="decimal"></label>
+        <label for="d1_ck">Cuối kỳ (hệ số 3)<input type="number" id="d1_ck" min="0" max="10" step="0.1" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="o">
+      <div class="phan-dau"><h2>Học kỳ II</h2><b>Trung bình: <span id="d2_tb">chưa đủ điểm</span></b></div>
+      <div class="truong"><span id="d2_n">Điểm đánh giá thường xuyên (hệ số 1)</span><div class="tx" role="group" aria-labelledby="d2_n"><input type="number" id="d2_tx0" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 1 học kỳ II"><input type="number" id="d2_tx1" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 2 học kỳ II"><input type="number" id="d2_tx2" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 3 học kỳ II"><input type="number" id="d2_tx3" min="0" max="10" step="0.1" inputmode="decimal" aria-label="Điểm thường xuyên 4 học kỳ II"></div></div>
+      <div class="luoi" style="margin-top:12px">
+        <label for="d2_gk">Giữa kỳ (hệ số 2)<input type="number" id="d2_gk" min="0" max="10" step="0.1" inputmode="decimal"></label>
+        <label for="d2_ck">Cuối kỳ (hệ số 3)<input type="number" id="d2_ck" min="0" max="10" step="0.1" inputmode="decimal"><small>Để trống nếu chưa kiểm tra.</small></label>
+      </div>
+    </div>
+  </div>
+  <aside class="o ket" aria-live="polite">
+    <h3>Trung bình môn cả năm</h3>
+    <div class="so-lon"><b id="d_cn">?</b></div>
+    <p class="ghi" id="d_giai"></p>
+    <div class="tach"><div><small>Học kỳ I</small><b id="d_k1">?</b></div><div><small>Học kỳ II</small><b id="d_k2">?</b></div></div>
+    <div class="truong" style="margin-top:16px"><label for="d_mt">Muốn cả năm đạt từ</label>
+      <select id="d_mt"><option value="5">5,0 điểm</option><option value="6.5">6,5 điểm</option><option value="8" selected>8,0 điểm</option><option value="9">9,0 điểm</option></select></div>
+    <p class="ghi" id="d_can" style="font-weight:600;color:var(--chu)"></p>
+    <div class="hang-nut"><button class="nut phu" type="button" id="d_lai">Nhập lại từ đầu</button></div>
+  </aside>
+</div></div></section>
+<section><div class="khung">
+  <h2>Hỏi đáp về điểm trung bình môn</h2>
+  <p class="dan">Áp dụng cho các môn đánh giá bằng nhận xét kết hợp điểm số ở THCS, THPT.</p>
+  <div class="hd">
+    <div class="o"><h3>Công thức tính điểm trung bình môn học kỳ?</h3><p>Lấy tổng điểm đánh giá thường xuyên, cộng 2 lần điểm giữa kỳ, cộng 3 lần điểm cuối kỳ, rồi chia cho số điểm thường xuyên cộng 5.<span class="can-cu">Điểm b khoản 1 Điều 9 Thông tư 22/2021/TT-BGDĐT</span></p></div>
+    <div class="o"><h3>Điểm trung bình môn cả năm tính sao?</h3><p>Lấy điểm trung bình môn học kỳ I cộng 2 lần điểm trung bình môn học kỳ II, rồi chia cho 3. Học kỳ II vì thế nặng gấp đôi học kỳ I.<span class="can-cu">Điểm b khoản 1 Điều 9 Thông tư 22/2021/TT-BGDĐT</span></p></div>
+    <div class="o"><h3>Mỗi học kỳ có mấy điểm thường xuyên?</h3><p>Môn có 35 tiết một năm: 2 điểm. Môn trên 35 đến 70 tiết: 3 điểm. Môn trên 70 tiết: 4 điểm.<span class="can-cu">Điểm b khoản 2 Điều 6 Thông tư 22/2021/TT-BGDĐT</span></p></div>
+    <div class="o"><h3>Thông tư 89/2026 có đổi cách tính không?</h3><p>Thông tư 89/2026/TT-BGDĐT có hiệu lực từ ngày 01/12/2026, sửa một số điều về kiểm tra, đánh giá, nhưng không sửa công thức tính điểm trung bình môn học kỳ và cả năm.<span class="can-cu">Thông tư 89/2026/TT-BGDĐT, Chương II</span></p></div>
+  </div>
+</div></section>
+</div><!-- hết trang điểm -->
+<section id="cong-cu"><div class="khung">
+  <h2>Các công cụ cho thầy cô</h2>
+  <p class="dan">Mỗi công cụ ghi rõ văn bản làm căn cứ và ngày cập nhật.</p>
+  <div class="cc">
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/xep-loai-vien-chuc/">Tự chấm xếp loại viên chức</a></h3><p>Chấm từng kỳ, tính bình quân cả năm theo Nghị định 233/2026/NĐ-CP.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/tinh-luong-giao-vien/">Tính lương, phụ cấp thầy cô</a></h3><p>Nhập hạng, bậc, năm vào nghề; ra lương, phụ cấp, thực nhận và ngày nâng bậc.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/diem-trung-binh-mon/">Điểm trung bình môn</a></h3><p>Tính điểm trung bình môn học kỳ, cả năm theo Thông tư 22/2021/TT-BGDĐT.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/classroom-tools/vi/">Công cụ chiếu trên lớp</a></h3><p>Đồng hồ, gọi tên ngẫu nhiên, chia nhóm, đo tiếng ồn, bảng điểm đội.</p></div>
+  </div>
+</div></section>
+
+<section id="ung-dung"><div class="khung">
+  <div class="app">
+    <div>
+      <h2>Trên điện thoại còn làm được nhiều hơn</h2>
+      <p>Ứng dụng Trợ lý số Giáo viên chấm theo từng việc được giao, lấy việc từ lịch nhắc hạn, nhờ AI gợi ý ưu điểm, hạn chế và xuất Phiếu xếp loại chất lượng viên chức đúng mẫu Phụ lục II ra Word, PDF.</p>
+      <ul><li>Quét PDF, biên bản họp, sổ minh chứng</li><li>Nhận xét học sinh, chấm trắc nghiệm, giơ thẻ</li><li>Dữ liệu lưu ngay trên máy, không cần tài khoản</li></ul>
+    </div>
+    <div><a class="nut" href="https://testflight.apple.com/join/UnTKx4hh" rel="noopener">Dùng thử trên iPhone</a>
+      <p style="margin-top:10px;font-size:14.5px">Bản dùng thử qua TestFlight của Apple. Bản chính thức trên App Store đang chờ duyệt.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="khung">
+  <p><b>Lưu ý.</b> Trang này do nhóm làm ứng dụng Trợ lý số Giáo viên thực hiện, không thuộc và không đại diện cho cơ quan nhà nước nào. Kết quả chỉ để thầy cô tham khảo, tự theo dõi; mức xếp loại chính thức do cấp có thẩm quyền quyết định theo quy chế của đơn vị.</p>
+  <p><b>Căn cứ.</b> Xếp loại: Nghị định số 233/2026/NĐ-CP ngày 26/6/2026 của Chính phủ (bản gốc trên <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/233-ndcp.signed.pdf" rel="noopener">Cổng Thông tin điện tử Chính phủ</a>). Lương: Nghị định số 161/2026/NĐ-CP về mức lương cơ sở; Nghị định số 204/2004/NĐ-CP về chế độ tiền lương; Thông tư số 08/2013/TT-BNV về nâng bậc lương, sửa đổi bởi Thông tư số 03/2021/TT-BNV; Thông tư số 31/2026/TT-BGDĐT về mã số, bổ nhiệm chức danh và xếp lương nhà giáo, sửa đổi bởi Thông tư số 93/2026/TT-BGDĐT; Nghị định số 182/2026/NĐ-CP về phụ cấp ưu đãi theo nghề; Nghị định số 77/2021/NĐ-CP về phụ cấp thâm niên nhà giáo. Điểm trung bình môn: Thông tư số 22/2021/TT-BGDĐT, sửa đổi bởi Thông tư số 89/2026/TT-BGDĐT.</p>
+  <p class="an-in">Điểm thầy cô nhập chỉ lưu trên trình duyệt của máy này, không gửi đi đâu.</p>
+  <p class="an-in"><a href="/quyen-rieng-tu/">Quyền riêng tư</a></p>
+</div></footer>
+<script>
+"use strict";
+function $(i){return document.getElementById(i)}
+function gioi(v,min,max){v=parseFloat(String(v).replace(",","."));if(isNaN(v))v=0;return Math.min(max,Math.max(min,v))}
+function tron1(x){return Math.round(x*10+1e-9)/10}
+// tx: mảng điểm thường xuyên đã nhập; trả null nếu thiếu điểm.
+function tbHocKy(tx,gk,ck){if(!tx.length||gk===null||ck===null)return null;
+  return tron1((tx.reduce(function(s,x){return s+x},0)+2*gk+3*ck)/(tx.length+5))}
+function tbCaNam(k1,k2){if(k1===null||k2===null)return null;return tron1((k1+2*k2)/3)}
+// Điểm cuối kỳ II thấp nhất (bước 0,1) để cả năm đạt mục tiêu; null nếu không thể.
+function canCuoiKy(k1,tx2,gk2,mt){if(k1===null||!tx2.length||gk2===null)return null;
+  for(var i=0;i<=100;i++){var c=i/10;if(tbCaNam(k1,tbHocKy(tx2,gk2,c))>=mt)return c}return -1}
+var KHOA_D="tlgv-diem",D={k:[{tx:["8","7","9",""],gk:"7.5",ck:"8"},{tx:["8","8.5","9",""],gk:"8",ck:""}],mt:8}; // ví dụ mẫu khi mở lần đầu
+try{var dd=JSON.parse(localStorage.getItem(KHOA_D)||"null");if(dd&&dd.k&&dd.k.length===2)D=dd}catch(e){}
+function doc(v){if(v===""||v===null||v===undefined)return null;return gioi(v,0,10)}
+function pd(x){return x===null?"?":x.toFixed(1).replace(".",",")}
+function capNhatDiem(tuO){var kq=[];
+  D.k.forEach(function(k,i){var p="d"+(i+1)+"_";
+    k.tx.forEach(function(v,j){if(tuO!==$(p+"tx"+j))$(p+"tx"+j).value=v});
+    if(tuO!==$(p+"gk"))$(p+"gk").value=k.gk; if(tuO!==$(p+"ck"))$(p+"ck").value=k.ck;
+    var tx=k.tx.map(doc).filter(function(x){return x!==null});
+    var tb=tbHocKy(tx,doc(k.gk),doc(k.ck));kq.push({tx:tx,gk:doc(k.gk),tb:tb});
+    $(p+"tb").textContent=tb===null?"chưa đủ điểm":pd(tb)});
+  var cn=tbCaNam(kq[0].tb,kq[1].tb);
+  $("d_k1").textContent=pd(kq[0].tb);$("d_k2").textContent=pd(kq[1].tb);$("d_cn").textContent=pd(cn);$("d_mt").value=String(D.mt);
+  $("d_giai").textContent=cn===null?"Nhập đủ điểm thường xuyên, giữa kỳ, cuối kỳ của hai học kỳ để có điểm cả năm.":"Bằng (học kỳ I + 2 × học kỳ II) : 3, làm tròn đến một chữ số thập phân.";
+  var c=canCuoiKy(kq[0].tb,kq[1].tx,kq[1].gk,D.mt),o=$("d_can"),mt=String(D.mt.toFixed(1)).replace(".",",");
+  if(c===null)o.textContent="Nhập xong học kỳ I và điểm thường xuyên, giữa kỳ của học kỳ II để biết bài cuối kỳ II cần bao nhiêu điểm.";
+  else if(c<0)o.textContent="Dù bài cuối kỳ II đạt 10 điểm, cả năm cũng chưa tới "+mt+".";
+  else if(c===0)o.textContent="Đã chắc đạt "+mt+" cả năm, bài cuối kỳ II bao nhiêu điểm cũng đủ.";
+  else o.textContent="Bài cuối kỳ II cần ít nhất "+c.toFixed(1).replace(".",",")+" điểm để cả năm đạt "+mt+".";
+  try{localStorage.setItem(KHOA_D,JSON.stringify(D))}catch(e){}}
+(function(){capNhatDiem();
+  $("tr-diem-tb").addEventListener("input",function(e){var o=e.target,m=/^d([12])_(tx(\d)|gk|ck)$/.exec(o.id);
+    if(m){var k=D.k[+m[1]-1];if(m[3]!==undefined)k.tx[+m[3]]=o.value;else k[m[2]]=o.value;capNhatDiem(o)}
+    else if(o.id==="d_mt"){D.mt=+o.value;capNhatDiem()}});
+  $("d_lai").addEventListener("click",function(){D={k:[{tx:["","","",""],gk:"",ck:""},{tx:["","","",""],gk:"",ck:""}],mt:8};capNhatDiem()})})();
+
+</script>
+</body>
+</html>

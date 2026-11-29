@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính lương giáo viên 2026: lương, phụ cấp, thực nhận</title>
+<meta name="description" content="Tính lương giáo viên công lập theo lương cơ sở 2.530.000 đồng: hệ số theo hạng, phụ cấp ưu đãi, thâm niên, trừ bảo hiểm, thực nhận và tháng nâng bậc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bitter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: một cột đọc rộng tối đa 1080px; công cụ chia hai cột (nhập bên trái, kết quả ghim bên phải), xuống một cột ở điện thoại. */
+:root{
+  --nen:#f6f9fc; --mat:#ffffff; --chu:#14263b; --chu-nhat:#55677d; --vien:#d9e3ee;
+  --chinh:#1565c0; --chinh-nhat:#e3f0fd; --troi:#29a3f2;
+  --xs:#0b7a53; --xs-nen:#dff5ea; --tot:#1565c0; --tot-nen:#e3f0fd;
+  --ht:#9a6200; --ht-nen:#fdf0d2; --kht:#b3261e; --kht-nen:#fde4e1;
+  --f-de:"Bitter","Be Vietnam Pro",Georgia,serif;
+  --f-chu:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --nen:#0e1722; --mat:#162230; --chu:#e8eef5; --chu-nhat:#9fb0c3; --vien:#2a3a4d;
+    --chinh:#6db6ff; --chinh-nhat:#17304b; --troi:#4fb4f5;
+    --xs:#5fd3a4; --xs-nen:#12372b; --tot:#6db6ff; --tot-nen:#17304b;
+    --ht:#f0b959; --ht-nen:#3b2c0c; --kht:#ff8a80; --kht-nen:#43191a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --nen:#0e1722; --mat:#162230; --chu:#e8eef5; --chu-nhat:#9fb0c3; --vien:#2a3a4d;
+  --chinh:#6db6ff; --chinh-nhat:#17304b; --troi:#4fb4f5;
+  --xs:#5fd3a4; --xs-nen:#12372b; --tot:#6db6ff; --tot-nen:#17304b;
+  --ht:#f0b959; --ht-nen:#3b2c0c; --kht:#ff8a80; --kht-nen:#43191a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--f-chu);font-size:16px;line-height:1.6}
+a{color:var(--chinh)}
+:focus-visible{outline:3px solid var(--troi);outline-offset:2px;border-radius:4px}
+.khung{max-width:1080px;margin:0 auto;padding:0 20px}
+header.dau{background:var(--mat);border-bottom:1px solid var(--vien);position:sticky;top:0;z-index:5}
+.dau .khung{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.ten{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--chu)}
+.bieu{width:34px;height:34px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--chu-nhat);font-weight:500;font-size:15px}
+nav a:hover,nav a[aria-current=page]{background:var(--chinh-nhat);color:var(--chinh)}
+nav a[aria-current=page]{font-weight:700}
+.trang[hidden]{display:none}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px}
+.luoi label,.truong{display:flex;flex-direction:column;gap:4px;font-size:14.5px;font-weight:600}
+.luoi label small,.truong small{font-weight:400;color:var(--chu-nhat);line-height:1.4}
+.luoi input[type=number],.luoi select,.truong select{width:100%;text-align:left}
+select{padding:8px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font:inherit;font-weight:500;max-width:100%}
+.ghi{color:var(--chu-nhat);font-size:14.5px;margin:10px 0 0}
+table.bang{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+.bang td{padding:7px 0;border-top:1px solid var(--vien);font-size:15px}
+.bang td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.bang tr.tong td{font-weight:700;border-top:2px solid var(--chu)}
+.bang tr.tru td:last-child{color:var(--kht)}
+.so-vua{font-family:var(--f-de);font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.so-vua span{font-size:18px;color:var(--chu-nhat);font-family:var(--f-chu);font-weight:500}
+.tx{display:flex;gap:8px;flex-wrap:wrap}
+.tx input{width:64px;text-align:center}
+.mo{padding:36px 0 20px}
+h1{font-family:var(--f-de);font-size:clamp(28px,4.4vw,42px);line-height:1.2;margin:0 0 12px;text-wrap:balance;max-width:20ch}
+h2{font-family:var(--f-de);font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+.dan{color:var(--chu-nhat);max-width:65ch;margin:0 0 14px}
+.the{display:flex;gap:8px;flex-wrap:wrap}
+.nhan{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--chinh-nhat);color:var(--chinh);font-size:13.5px;font-weight:600}
+section{padding:26px 0}
+.o{background:var(--mat);border:1px solid var(--vien);border-radius:14px;padding:20px}
+.hai{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.cot{display:flex;flex-direction:column;gap:16px}
+.phan-dau{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.phan-dau b{font-variant-numeric:tabular-nums}
+.tc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--vien)}
+.tc:first-of-type{border-top:0}
+.tc label{font-weight:600}
+.tc small{display:block;color:var(--chu-nhat);font-weight:400;font-size:14px;line-height:1.45}
+.diem{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+input[type=number]{width:74px;padding:8px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font:inherit;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+input[type=number].nho{width:58px;padding:5px 6px;font-weight:500}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--chinh);margin:0}
+.toi-da{color:var(--chu-nhat);font-size:14px;white-space:nowrap}
+.ket{position:sticky;top:76px}
+.so-lon{font-family:var(--f-de);font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.so-lon span{font-size:22px;color:var(--chu-nhat);font-family:var(--f-chu);font-weight:500}
+.muc{display:inline-block;margin:12px 0 4px;padding:7px 14px;border-radius:999px;font-weight:700}
+.muc.xs{background:var(--xs-nen);color:var(--xs)} .muc.tot{background:var(--tot-nen);color:var(--tot)}
+.muc.ht{background:var(--ht-nen);color:var(--ht)} .muc.kht{background:var(--kht-nen);color:var(--kht)}
+.muc.kxl{background:var(--vien);color:var(--chu)}
+.thang{position:relative;height:14px;border-radius:999px;margin:18px 0 26px;
+  background:linear-gradient(90deg,var(--kht-nen) 0 50%,var(--ht-nen) 50% 70%,var(--tot-nen) 70% 90%,var(--xs-nen) 90% 100%);border:1px solid var(--vien)}
+.kim{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--chu);transform:translateX(-2px);transition:left .25s}
+.moc{position:absolute;top:18px;font-size:12.5px;color:var(--chu-nhat);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.tach{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tach div{flex:1 1 120px;background:var(--nen);border-radius:10px;padding:8px 12px}
+.tach b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tach small{color:var(--chu-nhat)}
+.loi{color:var(--kht);font-weight:600;font-size:14.5px;margin:6px 0 0}
+.chon{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.chon label{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chon input{margin-top:5px;accent-color:var(--chinh);flex:none}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid #1565c0;background:#1565c0;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.nut.phu{background:transparent;color:var(--chinh);border-color:var(--chinh)}
+.nut:hover{filter:brightness(1.08)}
+.hang-nut{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.che-do{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.che-do button{padding:6px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--mat);color:var(--chu);font:inherit;font-size:14.5px;cursor:pointer}
+.che-do button[aria-pressed=true]{background:var(--chinh-nhat);border-color:var(--chinh);color:var(--chinh);font-weight:600}
+.ky{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ky label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--chu-nhat);font-weight:500}
+.ky input{width:100%;text-align:center}
+.nam-kq{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.nam-kq div{background:var(--nen);border-radius:10px;padding:12px 14px}
+.nam-kq b{font-size:22px;font-variant-numeric:tabular-nums}
+.nam-kq small{display:block;color:var(--chu-nhat)}
+.hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.hd p{margin:0;color:var(--chu-nhat)}
+.hd .can-cu{display:block;margin-top:6px;font-size:13.5px;color:var(--chinh);font-weight:600}
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cc .o{display:flex;flex-direction:column;gap:6px}
+.cc p{margin:0;color:var(--chu-nhat);font-size:15px}
+.tt{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tt.co{background:var(--xs-nen);color:var(--xs)} .tt.cho{background:var(--ht-nen);color:var(--ht)}
+.app{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;
+  background:linear-gradient(135deg,#29a3f2,#0d47a1);color:#fff;border-radius:16px;padding:26px}
+.app h2{color:#fff}.app p{margin:0 0 6px;max-width:56ch}
+.app ul{margin:0;padding-left:18px}
+.app .nut{background:#fff;color:#0d47a1;border-color:#fff}
+footer{padding:26px 0 40px;color:var(--chu-nhat);font-size:14.5px;border-top:1px solid var(--vien);margin-top:20px}
+footer p{max-width:75ch;margin:0 0 8px}
+@media (max-width:820px){
+  .hai,.app{grid-template-columns:1fr}
+  .ket{position:static}
+  nav{margin-left:0}
+  .so-lon{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kim{transition:none}}
+@media print{header.dau,nav,.hang-nut,.app,#cong-cu,footer .an-in{display:none}body{background:#fff}.o{border-color:#999}.ket{position:static}}
+</style>
+<link rel="canonical" href="https://trolysogiaovien.com/tinh-luong-giao-vien/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tính lương giáo viên 2026: lương, phụ cấp, thực nhận">
+<meta property="og:description" content="Tính lương giáo viên công lập theo lương cơ sở 2.530.000 đồng: hệ số theo hạng, phụ cấp ưu đãi, thâm niên, trừ bảo hiểm, thực nhận và tháng nâng bậc.">
+<meta property="og:url" content="https://trolysogiaovien.com/tinh-luong-giao-vien/">
+<meta property="og:locale" content="vi_VN">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Lương cơ sở hiện nay là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Từ ngày 01/7/2026, mức lương cơ sở là 2.530.000 đồng một tháng. Lương theo hệ số bằng hệ số lương nhân với mức này. Căn cứ: Khoản 2 Điều 3 Nghị định 161/2026/NĐ-CP."}}, {"@type": "Question", "name": "Hạng nào hưởng hệ số lương nào?", "acceptedAnswer": {"@type": "Answer", "text": "Giáo viên tiểu học, THCS, THPT: hạng III hệ số từ 2,34 đến 4,98; hạng II từ 4,00 đến 6,38; hạng I từ 4,40 đến 6,78. Giáo viên mầm non: hạng III từ 2,10 đến 4,89; hạng II từ 2,34 đến 4,98; hạng I từ 4,00 đến 6,38. Căn cứ: Điều 6 đến Điều 9 Thông tư 31/2026/TT-BGDĐT, sửa đổi bởi Thông tư 93/2026/TT-BGDĐT."}}, {"@type": "Question", "name": "Phụ cấp ưu đãi mới áp dụng từ khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Nghị định có hiệu lực từ ngày 07/7/2026, các mức phụ cấp được thực hiện kể từ ngày 01/01/2026. Mức thường gặp: mầm non, tiểu học 45%; THCS, THPT 40%. Căn cứ: Điều 3 Nghị định 182/2026/NĐ-CP."}}, {"@type": "Question", "name": "Phụ cấp thâm niên tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Dạy có đóng bảo hiểm xã hội bắt buộc đủ 5 năm được 5%, từ năm thứ sáu mỗi năm thêm 1%. Tính trên lương theo hệ số cộng phụ cấp chức vụ và thâm niên vượt khung, nếu có. Căn cứ: Điều 4 Nghị định 77/2021/NĐ-CP."}}, {"@type": "Question", "name": "Bảo hiểm trừ trên những khoản nào?", "acceptedAnswer": {"@type": "Answer", "text": "Phần người lao động đóng là 10,5%, gồm bảo hiểm xã hội 8%, bảo hiểm y tế 1,5%, bảo hiểm thất nghiệp 1%. Tính trên lương theo hệ số, phụ cấp chức vụ, thâm niên vượt khung và phụ cấp thâm niên nghề. Phụ cấp ưu đãi và phụ cấp khu vực không tính đóng bảo hiểm. Căn cứ: Khoản 2 Điều 4 Nghị định 77/2021/NĐ-CP; pháp luật về bảo hiểm xã hội."}}, {"@type": "Question", "name": "Bao lâu được nâng một bậc lương?", "acceptedAnswer": {"@type": "Answer", "text": "Giáo viên xếp lương viên chức loại A0, A1, A2 được xét nâng một bậc sau đủ 36 tháng giữ bậc, nếu đạt tiêu chuẩn. Người lập thành tích xuất sắc trong thực hiện nhiệm vụ có thể được xét nâng trước thời hạn. Căn cứ: Điều 7 Nghị định 204/2004/NĐ-CP; Thông tư 08/2013/TT-BNV, sửa đổi bởi Thông tư 03/2021/TT-BNV."}}]}</script>
+</head>
+<body>
+<header class="dau">
+  <div class="khung">
+    <a class="ten" href="/">
+      <svg class="bieu" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29a3f2"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs><path d="M8 4h17l8 8v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="url(#g)"/><path d="M13 21l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Trợ lý số Giáo viên
+    </a>
+    <nav aria-label="Mục trên trang">
+      <a href="/xep-loai-vien-chuc/">Xếp loại viên chức</a>
+      <a href="/tinh-luong-giao-vien/" aria-current="page">Tính lương</a>
+      <a href="/diem-trung-binh-mon/">Điểm trung bình môn</a>
+      <a href="#ung-dung">Ứng dụng</a>
+    </nav>
+  </div>
+</header>
+
+<main id="dau">
+<div class="trang" id="tr-luong">
+<div class="khung mo">
+  <h1>Tính lương, phụ cấp giáo viên công lập</h1>
+  <p class="dan">Chọn cấp dạy, hạng, bậc và năm bắt đầu dạy. Trang tính lương theo hệ số, phụ cấp ưu đãi, phụ cấp thâm niên, tiền đóng bảo hiểm và số thực nhận mỗi tháng theo mức lương cơ sở 2.530.000 đồng áp dụng từ ngày 01/7/2026.</p>
+  <div class="the"><span class="nhan">Nghị định 161/2026/NĐ-CP</span><span class="nhan">Nghị định 182/2026/NĐ-CP</span><span class="nhan">Thông tư 31/2026/TT-BGDĐT</span><span class="nhan">Cập nhật 27/11/2026</span></div>
+</div>
+<section><div class="khung"><div class="hai">
+  <div class="cot">
+    <div class="o">
+      <h2>Hạng và bậc lương</h2>
+      <div class="luoi" style="margin-top:10px">
+        <label for="l_cap">Cấp dạy<select id="l_cap"><option>Mầm non</option><option>Tiểu học</option><option selected>THCS</option><option>THPT</option></select></label>
+        <label for="l_hang">Hạng chức danh<select id="l_hang"><option>Hạng I</option><option>Hạng II</option><option selected>Hạng III</option></select></label>
+        <label for="l_bac">Bậc<select id="l_bac"></select></label>
+        <label for="l_heso">Hệ số lương<input type="number" id="l_heso" min="1" max="10" step="0.01" inputmode="decimal"><small>Tự điền theo bậc, sửa được nếu khác.</small></label>
+      </div>
+      <p class="ghi" id="l_ngach"></p>
+    </div>
+    <div class="o">
+      <h2>Phụ cấp ưu đãi và thâm niên</h2>
+      <div class="truong" style="margin:10px 0 14px"><label for="l_ud">Mức phụ cấp ưu đãi theo nghề</label>
+        <select id="l_ud">
+          <option value="40">40%: THCS, THPT</option>
+          <option value="45">45%: mầm non, tiểu học; THCS, THPT ở xã khu vực I, II vùng dân tộc thiểu số và miền núi, xã đảo, xã biên giới</option>
+          <option value="60">60%: mầm non, tiểu học ở các xã nói trên; trường phổ thông dân tộc bán trú</option>
+          <option value="70">70%: vùng đặc biệt khó khăn, trường hợp không thuộc mức 80%</option>
+          <option value="80">80%: trường dân tộc nội trú, THPT chuyên, lớp cho người khuyết tật; giáo viên mầm non, phổ thông ở địa bàn đặc biệt khó khăn</option>
+        </select><small>Theo Điều 3 Nghị định 182/2026/NĐ-CP. Thầy cô chọn đúng mức đơn vị mình đang áp dụng.</small></div>
+      <div class="luoi">
+        <label for="l_tu_thang">Bắt đầu dạy từ tháng<select id="l_tu_thang"></select></label>
+        <label for="l_tu_nam">Năm<input type="number" id="l_tu_nam" min="1975" max="2026" step="1" inputmode="numeric"></label>
+        <label for="l_tn">Thâm niên nghề (%)<input type="number" id="l_tn" min="0" max="50" step="1" inputmode="numeric"><small>Tự tính theo năm dạy có đóng bảo hiểm xã hội, sửa được.</small></label>
+      </div>
+    </div>
+    <div class="o">
+      <h3>Khoản khác, nếu có</h3>
+      <div class="luoi" style="margin-top:8px">
+        <label for="l_cv">Phụ cấp chức vụ (hệ số)<input type="number" id="l_cv" min="0" max="2" step="0.05" inputmode="decimal"><small>Ví dụ tổ trưởng chuyên môn 0,2.</small></label>
+        <label for="l_kv">Phụ cấp khu vực (hệ số)<input type="number" id="l_kv" min="0" max="1" step="0.1" inputmode="decimal"></label>
+        <label for="l_vk">Thâm niên vượt khung (%)<input type="number" id="l_vk" min="0" max="30" step="1" inputmode="numeric"></label>
+        <label for="l_bl">Hệ số chênh lệch bảo lưu<input type="number" id="l_bl" min="0" max="3" step="0.01" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="o">
+      <h3>Bao giờ được nâng bậc?</h3>
+      <div class="luoi" style="margin-top:8px">
+        <label for="l_xb_thang">Xếp bậc hiện tại từ tháng<select id="l_xb_thang"></select></label>
+        <label for="l_xb_nam">Năm<input type="number" id="l_xb_nam" min="2000" max="2026" step="1" inputmode="numeric"></label>
+      </div>
+      <p class="ghi" id="l_nang"></p>
+    </div>
+  </div>
+  <aside class="o ket" aria-live="polite">
+    <h3>Thực nhận mỗi tháng</h3>
+    <div class="so-vua"><b id="l_thuc">0</b> <span>đồng</span></div>
+    <table class="bang"><tbody id="l_bang"></tbody></table>
+    <p class="ghi">Chưa tính thuế thu nhập cá nhân, đoàn phí, đảng phí và các khoản riêng của địa phương, của trường. Số thực lĩnh trên bảng lương của trường có thể khác.</p>
+    <div class="hang-nut"><button class="nut phu" type="button" id="l_in">In kết quả</button></div>
+  </aside>
+</div></div></section>
+<section><div class="khung">
+  <h2>Hỏi đáp về lương giáo viên</h2>
+  <p class="dan">Mỗi câu trả lời ghi văn bản làm căn cứ.</p>
+  <div class="hd">
+    <div class="o"><h3>Lương cơ sở hiện nay là bao nhiêu?</h3><p>Từ ngày 01/7/2026, mức lương cơ sở là 2.530.000 đồng một tháng. Lương theo hệ số bằng hệ số lương nhân với mức này.<span class="can-cu">Khoản 2 Điều 3 Nghị định 161/2026/NĐ-CP</span></p></div>
+    <div class="o"><h3>Hạng nào hưởng hệ số lương nào?</h3><p>Giáo viên tiểu học, THCS, THPT: hạng III hệ số từ 2,34 đến 4,98; hạng II từ 4,00 đến 6,38; hạng I từ 4,40 đến 6,78. Giáo viên mầm non: hạng III từ 2,10 đến 4,89; hạng II từ 2,34 đến 4,98; hạng I từ 4,00 đến 6,38.<span class="can-cu">Điều 6 đến Điều 9 Thông tư 31/2026/TT-BGDĐT, sửa đổi bởi Thông tư 93/2026/TT-BGDĐT</span></p></div>
+    <div class="o"><h3>Phụ cấp ưu đãi mới áp dụng từ khi nào?</h3><p>Nghị định có hiệu lực từ ngày 07/7/2026, các mức phụ cấp được thực hiện kể từ ngày 01/01/2026. Mức thường gặp: mầm non, tiểu học 45%; THCS, THPT 40%.<span class="can-cu">Điều 3 Nghị định 182/2026/NĐ-CP</span></p></div>
+    <div class="o"><h3>Phụ cấp thâm niên tính thế nào?</h3><p>Dạy có đóng bảo hiểm xã hội bắt buộc đủ 5 năm được 5%, từ năm thứ sáu mỗi năm thêm 1%. Tính trên lương theo hệ số cộng phụ cấp chức vụ và thâm niên vượt khung, nếu có.<span class="can-cu">Điều 4 Nghị định 77/2021/NĐ-CP</span></p></div>
+    <div class="o"><h3>Bảo hiểm trừ trên những khoản nào?</h3><p>Phần người lao động đóng là 10,5%, gồm bảo hiểm xã hội 8%, bảo hiểm y tế 1,5%, bảo hiểm thất nghiệp 1%. Tính trên lương theo hệ số, phụ cấp chức vụ, thâm niên vượt khung và phụ cấp thâm niên nghề. Phụ cấp ưu đãi và phụ cấp khu vực không tính đóng bảo hiểm.<span class="can-cu">Khoản 2 Điều 4 Nghị định 77/2021/NĐ-CP; pháp luật về bảo hiểm xã hội</span></p></div>
+    <div class="o"><h3>Bao lâu được nâng một bậc lương?</h3><p>Giáo viên xếp lương viên chức loại A0, A1, A2 được xét nâng một bậc sau đủ 36 tháng giữ bậc, nếu đạt tiêu chuẩn. Người lập thành tích xuất sắc trong thực hiện nhiệm vụ có thể được xét nâng trước thời hạn.<span class="can-cu">Điều 7 Nghị định 204/2004/NĐ-CP; Thông tư 08/2013/TT-BNV, sửa đổi bởi Thông tư 03/2021/TT-BNV</span></p></div>
+  </div>
+</div></section>
+</div><!-- hết trang lương -->
+<section id="cong-cu"><div class="khung">
+  <h2>Các công cụ cho thầy cô</h2>
+  <p class="dan">Mỗi công cụ ghi rõ văn bản làm căn cứ và ngày cập nhật.</p>
+  <div class="cc">
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/xep-loai-vien-chuc/">Tự chấm xếp loại viên chức</a></h3><p>Chấm từng kỳ, tính bình quân cả năm theo Nghị định 233/2026/NĐ-CP.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/tinh-luong-giao-vien/">Tính lương, phụ cấp thầy cô</a></h3><p>Nhập hạng, bậc, năm vào nghề; ra lương, phụ cấp, thực nhận và ngày nâng bậc.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/diem-trung-binh-mon/">Điểm trung bình môn</a></h3><p>Tính điểm trung bình môn học kỳ, cả năm theo Thông tư 22/2021/TT-BGDĐT.</p></div>
+    <div class="o"><span class="tt co">Dùng được</span><h3><a href="/classroom-tools/vi/">Công cụ chiếu trên lớp</a></h3><p>Đồng hồ, gọi tên ngẫu nhiên, chia nhóm, đo tiếng ồn, bảng điểm đội.</p></div>
+  </div>
+</div></section>
+
+<section id="ung-dung"><div class="khung">
+  <div class="app">
+    <div>
+      <h2>Trên điện thoại còn làm được nhiều hơn</h2>
+      <p>Ứng dụng Trợ lý số Giáo viên chấm theo từng việc được giao, lấy việc từ lịch nhắc hạn, nhờ AI gợi ý ưu điểm, hạn chế và xuất Phiếu xếp loại chất lượng viên chức đúng mẫu Phụ lục II ra Word, PDF.</p>
+      <ul><li>Quét PDF, biên bản họp, sổ minh chứng</li><li>Nhận xét học sinh, chấm trắc nghiệm, giơ thẻ</li><li>Dữ liệu lưu ngay trên máy, không cần tài khoản</li></ul>
+    </div>
+    <div><a class="nut" href="https://testflight.apple.com/join/UnTKx4hh" rel="noopener">Dùng thử trên iPhone</a>
+      <p style="margin-top:10px;font-size:14.5px">Bản dùng thử qua TestFlight của Apple. Bản chính thức trên App Store đang chờ duyệt.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="khung">
+  <p><b>Lưu ý.</b> Trang này do nhóm làm ứng dụng Trợ lý số Giáo viên thực hiện, không thuộc và không đại diện cho cơ quan nhà nước nào. Kết quả chỉ để thầy cô tham khảo, tự theo dõi; mức xếp loại chính thức do cấp có thẩm quyền quyết định theo quy chế của đơn vị.</p>
+  <p><b>Căn cứ.</b> Xếp loại: Nghị định số 233/2026/NĐ-CP ngày 26/6/2026 của Chính phủ (bản gốc trên <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/233-ndcp.signed.pdf" rel="noopener">Cổng Thông tin điện tử Chính phủ</a>). Lương: Nghị định số 161/2026/NĐ-CP về mức lương cơ sở; Nghị định số 204/2004/NĐ-CP về chế độ tiền lương; Thông tư số 08/2013/TT-BNV về nâng bậc lương, sửa đổi bởi Thông tư số 03/2021/TT-BNV; Thông tư số 31/2026/TT-BGDĐT về mã số, bổ nhiệm chức danh và xếp lương nhà giáo, sửa đổi bởi Thông tư số 93/2026/TT-BGDĐT; Nghị định số 182/2026/NĐ-CP về phụ cấp ưu đãi theo nghề; Nghị định số 77/2021/NĐ-CP về phụ cấp thâm niên nhà giáo. Điểm trung bình môn: Thông tư số 22/2021/TT-BGDĐT, sửa đổi bởi Thông tư số 89/2026/TT-BGDĐT.</p>
+  <p class="an-in">Điểm thầy cô nhập chỉ lưu trên trình duyệt của máy này, không gửi đi đâu.</p>
+  <p class="an-in"><a href="/quyen-rieng-tu/">Quyền riêng tư</a></p>
+</div></footer>
+<script>
+"use strict";
+function $(i){return document.getElementById(i)}
+function gioi(v,min,max){v=parseFloat(String(v).replace(",","."));if(isNaN(v))v=0;return Math.min(max,Math.max(min,v))}
+var LUONG_CO_SO=2530000;
+var NGACH={"A0":[2.10,0.31,10],"A1":[2.34,0.33,9],"A2.2":[4.00,0.34,8],"A2.1":[4.40,0.34,8]};
+function ngachCua(cap,hang){if(cap==="Mầm non")return hang==="Hạng I"?"A2.2":hang==="Hạng II"?"A1":"A0";
+  return hang==="Hạng I"?"A2.1":hang==="Hạng II"?"A2.2":"A1"}
+function heSoBac(ma,bac){var n=NGACH[ma];return Math.round((n[0]+n[1]*(bac-1))*100)/100}
+function soNamTron(tuThang,tuNam,denThang,denNam){var n=denNam-tuNam;if(denThang<tuThang)n--;return n<0?0:n}
+function phanTramThamNien(soNam){return soNam>=5?soNam:0}
+function tinhLuong(o){var cs=o.coSo||LUONG_CO_SO,luong=o.heSo*cs,chucVu=(o.heSoChucVu||0)*cs,baoLuu=(o.heSoBaoLuu||0)*cs,
+  vuotKhung=luong*(o.vuotKhung||0)/100,nen=luong+chucVu+baoLuu+vuotKhung,
+  uuDai=nen*o.uuDai/100,thamNien=nen*(o.thamNien||0)/100,baoHiem=(nen+thamNien)*10.5/100,khuVuc=(o.heSoKhuVuc||0)*cs;
+  var r={luong:Math.round(luong),chucVu:Math.round(chucVu),baoLuu:Math.round(baoLuu),vuotKhung:Math.round(vuotKhung),
+    uuDai:Math.round(uuDai),thamNien:Math.round(thamNien),khuVuc:Math.round(khuVuc),baoHiem:Math.round(baoHiem)};
+  r.tong=r.luong+r.chucVu+r.baoLuu+r.vuotKhung+r.uuDai+r.thamNien+r.khuVuc;r.thucNhan=r.tong-r.baoHiem;return r}
+function tien(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+
+var KHOA_L="tlgv-luong",HOM_NAY=new Date(),L={cap:"THCS",hang:"Hạng III",bac:3,heSo:null,ud:40,udTay:false,tuThang:9,tuNam:2014,tn:null,cv:0,kv:0,vk:0,bl:0,xbThang:9,xbNam:2024};
+try{var ll=JSON.parse(localStorage.getItem(KHOA_L)||"null");if(ll&&ll.cap)L=ll}catch(e){}
+function chonThang(id,v){var h="";for(var i=1;i<=12;i++)h+='<option value="'+i+'"'+(i===v?" selected":"")+'>Tháng '+i+'</option>';$(id).innerHTML=h}
+function veBac(){var ma=ngachCua(L.cap,L.hang),n=NGACH[ma][2],h="";if(L.bac>n)L.bac=n;
+  for(var i=1;i<=n;i++)h+='<option value="'+i+'"'+(i===L.bac?" selected":"")+'>Bậc '+i+' ('+String(heSoBac(ma,i).toFixed(2)).replace(".",",")+')</option>';
+  $("l_bac").innerHTML=h}
+function tnTuDong(){return phanTramThamNien(soNamTron(L.tuThang,L.tuNam,HOM_NAY.getMonth()+1,HOM_NAY.getFullYear()))}
+function capNhatLuong(tuO){var ma=ngachCua(L.cap,L.hang),n=NGACH[ma];
+  if(L.heSo===null)L.heSo=heSoBac(ma,L.bac); if(L.tn===null)L.tn=tnTuDong();
+  $("l_cap").value=L.cap;$("l_hang").value=L.hang;$("l_ud").value=String(L.ud);
+  [["l_heso","heSo"],["l_tu_nam","tuNam"],["l_tn","tn"],["l_cv","cv"],["l_kv","kv"],["l_vk","vk"],["l_bl","bl"],["l_xb_nam","xbNam"]].forEach(function(c){if(tuO!==$(c[0]))$(c[0]).value=L[c[1]]});
+  $("l_ngach").textContent="Viên chức loại "+ma+", hệ số từ "+n[0].toFixed(2).replace(".",",")+" đến "+heSoBac(ma,n[2]).toFixed(2).replace(".",",")+", mỗi bậc cách nhau "+n[1].toFixed(2).replace(".",",")+".";
+  var r=tinhLuong({heSo:L.heSo,heSoChucVu:L.cv,heSoBaoLuu:L.bl,heSoKhuVuc:L.kv,vuotKhung:L.vk,uuDai:L.ud,thamNien:L.tn});
+  var d=[["Lương theo hệ số "+String(L.heSo).replace(".",","),r.luong,1],["Phụ cấp chức vụ",r.chucVu],["Chênh lệch bảo lưu",r.baoLuu],["Thâm niên vượt khung "+L.vk+"%",r.vuotKhung],
+    ["Phụ cấp ưu đãi "+L.ud+"%",r.uuDai,1],["Phụ cấp thâm niên "+L.tn+"%",r.thamNien,1],["Phụ cấp khu vực",r.khuVuc]],h="";
+  d.forEach(function(x){if(x[2]||x[1]>0)h+="<tr><td>"+x[0]+"</td><td>"+tien(x[1])+"</td></tr>"});
+  h+='<tr class="tong"><td>Tổng thu nhập</td><td>'+tien(r.tong)+'</td></tr><tr class="tru"><td>Trừ bảo hiểm 10,5%</td><td>− '+tien(r.baoHiem)+'</td></tr><tr class="tong"><td>Thực nhận</td><td>'+tien(r.thucNhan)+'</td></tr>';
+  $("l_bang").innerHTML=h;$("l_thuc").textContent=tien(r.thucNhan);
+  var nb=$("l_nang");
+  if(L.bac>=n[2])nb.textContent="Thầy cô đang ở bậc cuối của ngạch. Sau đủ 3 năm ở bậc cuối được hưởng thâm niên vượt khung 5%, mỗi năm sau thêm 1%.";
+  else nb.textContent="Dự kiến được xét nâng lên bậc "+(L.bac+1)+" (hệ số "+heSoBac(ma,L.bac+1).toFixed(2).replace(".",",")+") từ tháng "+L.xbThang+"/"+(L.xbNam+3)+", nếu đủ tiêu chuẩn trong suốt thời gian giữ bậc.";
+  try{localStorage.setItem(KHOA_L,JSON.stringify(L))}catch(e){}}
+function soO(o,min,max){return gioi(o.value,min,max)}
+(function(){chonThang("l_tu_thang",L.tuThang);chonThang("l_xb_thang",L.xbThang);veBac();capNhatLuong();
+  $("tr-luong").addEventListener("input",function(e){var o=e.target;
+    switch(o.id){
+      case "l_cap":L.cap=o.value;if(!L.udTay)L.ud=(L.cap==="Mầm non"||L.cap==="Tiểu học")?45:40;veBac();L.heSo=null;break;
+      case "l_hang":L.hang=o.value;veBac();L.heSo=null;break;
+      case "l_bac":L.bac=+o.value;L.heSo=null;break;
+      case "l_heso":L.heSo=soO(o,0,10);break;
+      case "l_ud":L.ud=+o.value;L.udTay=true;break;
+      case "l_tu_thang":L.tuThang=+o.value;L.tn=null;break;
+      case "l_tu_nam":L.tuNam=Math.round(soO(o,1960,HOM_NAY.getFullYear()));L.tn=null;break;
+      case "l_tn":L.tn=Math.round(soO(o,0,60));break;
+      case "l_cv":L.cv=soO(o,0,3);break; case "l_kv":L.kv=soO(o,0,1);break;
+      case "l_vk":L.vk=Math.round(soO(o,0,40));break; case "l_bl":L.bl=soO(o,0,5);break;
+      case "l_xb_thang":L.xbThang=+o.value;break; case "l_xb_nam":L.xbNam=Math.round(soO(o,1990,HOM_NAY.getFullYear()));break;
+      default:return}
+    capNhatLuong(o)});
+  $("l_in").addEventListener("click",function(){window.print()})})();
+
+</script>
+</body>
+</html>

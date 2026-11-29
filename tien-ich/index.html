@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiện ích số Một chạm: công cụ giấy tờ miễn phí, có trợ lý AI</title>
+<meta name="description" content="Ghép ảnh thành PDF, làm ảnh thẻ, chuyển ảnh sang Word, đọc văn bản tiếng Việt miễn phí ngay trên trình duyệt. App Tiện ích số Một chạm có thêm Hỏi AI và dịch tài liệu bằng AI.">
+<link rel="canonical" href="https://trolysogiaovien.com/tien-ich/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Tiện ích số Một chạm: công cụ giấy tờ miễn phí, có trợ lý AI">
+<meta property="og:description" content="Ghép ảnh thành PDF, làm ảnh thẻ, chuyển ảnh sang Word, đọc văn bản tiếng Việt miễn phí ngay trên trình duyệt. App Tiện ích số Một chạm có thêm Hỏi AI và dịch tài liệu bằng AI."><meta property="og:url" content="https://trolysogiaovien.com/tien-ich/">
+<meta property="og:image" content="https://trolysogiaovien.com/tien-ich/anh-chia-se.png"><meta property="og:locale" content="vi_VN">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bitter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#f6f9fc;--mat:#fff;--chu:#14263b;--chu-nhat:#55677d;--vien:#d9e3ee;--chinh:#3b5bfd;--chinh-nhat:#e8edff;--troi:#14c8e0;--tim:#8e3bf6;
+--f-de:"Bitter","Be Vietnam Pro",Georgia,serif;--f-chu:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--nen:#0e1722;--mat:#162230;--chu:#e8eef5;--chu-nhat:#9fb0c3;--vien:#2a3a4d;--chinh:#8aa0ff;--chinh-nhat:#1d2850;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--f-chu);font-size:16px;line-height:1.6}
+a{color:var(--chinh)}:focus-visible{outline:3px solid var(--troi);outline-offset:2px;border-radius:4px}
+.khung{max-width:1080px;margin:0 auto;padding:0 20px}
+header.dau{background:var(--mat);border-bottom:1px solid var(--vien);position:sticky;top:0;z-index:5}
+.dau .khung{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.ten{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--chu)}
+.ten img{width:34px;height:34px;border-radius:9px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--chu-nhat);font-weight:500;font-size:15px}
+nav a:hover,nav a[aria-current=page]{background:var(--chinh-nhat);color:var(--chinh)}nav a[aria-current=page]{font-weight:700}
+.mo{padding-top:34px;padding-bottom:16px}h1{font-family:var(--f-de);font-size:clamp(27px,4.2vw,40px);line-height:1.2;margin:0 0 12px;text-wrap:balance;max-width:24ch}
+h2{font-family:var(--f-de);font-size:24px;line-height:1.25;margin:0 0 8px}h3{font-size:17px;margin:0 0 4px}
+.dan{color:var(--chu-nhat);max-width:66ch;margin:0 0 14px}.the{display:flex;gap:8px;flex-wrap:wrap}
+.nhan{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--chinh-nhat);color:var(--chinh);font-size:13.5px;font-weight:600}
+section{padding:18px 0}.o{background:var(--mat);border:1px solid var(--vien);border-radius:14px;padding:20px}
+.hai{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}.cot{display:flex;flex-direction:column;gap:14px}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;border:1px solid var(--chinh);background:var(--chinh);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.nut.phu{background:transparent;color:var(--chinh)}.nut:disabled{opacity:.5;cursor:not-allowed}.nut:hover:not(:disabled){filter:brightness(1.08)}
+.hang-nut{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chon{display:flex;gap:6px;flex-wrap:wrap}.chon button{padding:7px 13px;border-radius:999px;border:1px solid var(--vien);background:var(--mat);color:var(--chu);font:inherit;font-size:14.5px;cursor:pointer}
+.chon button[aria-pressed=true]{background:var(--chinh-nhat);border-color:var(--chinh);color:var(--chinh);font-weight:600}
+.tha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--vien);border-radius:14px;padding:26px;text-align:center;cursor:pointer;background:var(--nen)}
+.tha.dang{border-color:var(--chinh);background:var(--chinh-nhat)}.tha input{display:none}
+.ghi{color:var(--chu-nhat);font-size:14.5px;margin:8px 0 0}.loi{color:#b3261e;font-weight:600}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--vien);border-radius:10px;background:var(--nen);color:var(--chu);font:inherit;resize:vertical}
+input[type=range]{width:100%}label.dong{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14.5px}
+select{padding:8px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font:inherit;max-width:100%}
+.ds-anh{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.ds-anh figure{margin:0;background:var(--nen);border:1px solid var(--vien);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px}
+.ds-anh img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:6px}.ds-anh .nho{display:flex;gap:4px;justify-content:center}
+.ds-anh .nho button{border:1px solid var(--vien);background:var(--mat);color:var(--chu);border-radius:7px;padding:2px 8px;cursor:pointer;font:inherit}
+.tien-do{height:8px;border-radius:99px;background:var(--vien);overflow:hidden}.tien-do i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--troi),var(--chinh),var(--tim));transition:width .2s}
+canvas.xem{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--vien);background:#fff}
+.luoi-cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.luoi-cc a.o{text-decoration:none;color:var(--chu);display:flex;flex-direction:column;gap:6px}.luoi-cc a.o:hover{border-color:var(--chinh)}
+.app{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;color:#fff;border-radius:18px;padding:22px;background:linear-gradient(120deg,#14c8e0,#3b5bfd 55%,#8e3bf6)}
+.app img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}.app h2{color:#fff;margin:0 0 6px}.app p{margin:0 0 6px}
+.app ul{margin:6px 0 8px;padding-left:20px}.app .sap{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+details{background:var(--mat);border:1px solid var(--vien);border-radius:12px;padding:12px 16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
+footer{padding:24px 0 40px;color:var(--chu-nhat);font-size:14.5px;border-top:1px solid var(--vien);margin-top:20px}footer p{max-width:75ch;margin:0 0 8px}
+@media (max-width:820px){.hai,.app{grid-template-columns:1fr}header.dau{position:static}nav{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{white-space:nowrap}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Các công cụ này có mất tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Mọi công cụ trên trang đều miễn phí, không cần đăng ký tài khoản."}}, {"@type": "Question", "name": "Ảnh của tôi có bị tải lên mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Ảnh, tệp và chữ được xử lý ngay trên trình duyệt của máy bạn; đóng trang là xóa."}}, {"@type": "Question", "name": "App Tiện ích số Một chạm khác trang web ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "App có đủ các công cụ trên, thêm trợ lý Hỏi AI (chụp giấy tờ để AI giải thích, nhờ AI viết đơn, thư) và dịch tài liệu bằng AI, dùng được cả khi không mở trình duyệt."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Việc giấy tờ, một chạm là xong", "url": "https://trolysogiaovien.com/tien-ich/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
+</head>
+<body>
+<header class="dau"><div class="khung">
+<a class="ten" href="/tien-ich/"><img src="/tien-ich/bieu-tuong-192.png" alt="" width="34" height="34">Tiện ích số Một chạm</a>
+<nav aria-label="Các tiện ích"><a href="/tien-ich/" aria-current=page>Tiện ích</a>
+<a href="/tien-ich/ghep-anh-thanh-pdf/">Ghép ảnh PDF</a>
+<a href="/tien-ich/anh-the-online/">Ảnh thẻ</a>
+<a href="/tien-ich/anh-sang-word/">Ảnh sang Word</a>
+<a href="/tien-ich/doc-van-ban/">Đọc văn bản</a>
+<a href="/">Công cụ giáo viên</a></nav>
+</div></header>
+<main>
+<div class="khung mo"><h1>Việc giấy tờ, một chạm là xong</h1><p class="dan">Bốn công cụ miễn phí chạy ngay trên điện thoại, máy tính, không cần cài đặt, không cần tài khoản. Ảnh và chữ của bạn không gửi đi đâu.</p><div class="the"><span class="nhan">Miễn phí</span><span class="nhan">Không cần tài khoản</span><span class="nhan">Cập nhật 29/11/2026</span></div></div>
+<section><div class="khung"><div class="luoi-cc">
+<a class="o" href="/tien-ich/ghep-anh-thanh-pdf/"><h3>Ghép ảnh thành PDF</h3><span class="ghi">Chụp nhiều trang giấy tờ, gộp thành một tệp PDF gọn để gửi Zalo, email, nộp hồ sơ online.</span></a>
+<a class="o" href="/tien-ich/anh-the-online/"><h3>Làm ảnh thẻ online</h3><span class="ghi">Tự tách nền, đổi nền xanh hoặc trắng, cỡ 3 x 4, 4 x 6 cm, ra tờ in 10 x 15 cm.</span></a>
+<a class="o" href="/tien-ich/anh-sang-word/"><h3>Chuyển ảnh sang Word</h3><span class="ghi">Chụp trang chữ in, nhận chữ tiếng Việt có dấu, sửa rồi tải tệp Word.</span></a>
+<a class="o" href="/tien-ich/doc-van-ban/"><h3>Đọc văn bản, nói thành chữ</h3><span class="ghi">Nghe đoạn chữ bằng giọng tiếng Việt, hoặc nói vào micro để máy gõ giúp.</span></a>
+</div></div></section>
+<section><div class="khung"><div class="app" id="ung-dung">
+<img src="/tien-ich/bieu-tuong-192.png" alt="Biểu tượng app Tiện ích số Một chạm" width="84" height="84">
+<div><h2>App Tiện ích số Một chạm: có thêm trợ lý AI</h2>
+<p>Mọi công cụ trên trang này đều có trong app, kèm hai việc AI làm thay bạn:</p>
+<ul><li><b>Hỏi AI mọi điều:</b> chụp hóa đơn, tờ khai, thông báo, bài tập rồi hỏi nội dung là gì, cần làm gì; nhờ viết đơn, tin nhắn, thư.</li>
+<li><b>Dịch tài liệu bằng AI:</b> dịch ảnh chụp, tệp PDF, Word sang 21 thứ tiếng, có bản song ngữ.</li></ul>
+<p>Miễn phí, không cần tài khoản. Tên tiếng Anh: TouchDone.</p><span class="sap">Sắp có trên App Store và Google Play</span></div>
+</div></div></section>
+<section><div class="khung"><h2>Hỏi đáp</h2><details><summary>Các công cụ này có mất tiền không?</summary><p>Không. Mọi công cụ trên trang đều miễn phí, không cần đăng ký tài khoản.</p></details>
+<details><summary>Ảnh của tôi có bị tải lên mạng không?</summary><p>Không. Ảnh, tệp và chữ được xử lý ngay trên trình duyệt của máy bạn; đóng trang là xóa.</p></details>
+<details><summary>App Tiện ích số Một chạm khác trang web ở đâu?</summary><p>App có đủ các công cụ trên, thêm trợ lý Hỏi AI (chụp giấy tờ để AI giải thích, nhờ AI viết đơn, thư) và dịch tài liệu bằng AI, dùng được cả khi không mở trình duyệt.</p></details></div></section>
+</main>
+<footer><div class="khung">
+<p><b>Riêng tư.</b> Ảnh, tệp, chữ bạn đưa vào trang được xử lý ngay trên trình duyệt của máy này, không tải lên máy chủ nào. Đóng trang là mất, bạn nhớ tải tệp về.</p>
+<p>Trang do nhóm làm app Trợ lý số Giáo viên và Tiện ích số Một chạm thực hiện. <a href="/quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/">Công cụ cho giáo viên</a></p>
+</div></footer>
+
+<script>
+"use strict";
+function $(i){return document.getElementById(i)}
+function ngay(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+function taiVe(blob,ten){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ten;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function moAnh(file){return new Promise((ok,loi)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok(i);i.onerror=()=>loi(new Error("anh"));i.src=u})}
+function thaTep(vung,input,goi){vung.addEventListener("click",e=>{if(e.target!==input)input.click()});vung.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+input.addEventListener("change",()=>{if(input.files.length)goi([...input.files]);input.value=""});
+["dragenter","dragover"].forEach(k=>vung.addEventListener(k,e=>{e.preventDefault();vung.classList.add("dang")}));
+["dragleave","drop"].forEach(k=>vung.addEventListener(k,e=>{e.preventDefault();vung.classList.remove("dang")}));
+vung.addEventListener("drop",e=>{const f=[...e.dataTransfer.files].filter(x=>x.type.startsWith("image/"));if(f.length)goi(f)})}
+
+</script>
+</body>
+</html>

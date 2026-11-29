@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja" data-tieng="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>授業ツール</title>
+<meta name="description" content="授業ツール: タイマー, 名前くじ, グループ分け, 騒音メーター, スコアボード. 無料。アカウント不要。名前はこの端末にのみ保存されます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: ứng dụng một màn hình để chiếu lên lớp: thanh trên (tên, tiếng, danh sách lớp), hàng thẻ công cụ, sân khấu lớn ở giữa. */
+:root{
+  --nen:#f4f7fb; --mat:#ffffff; --chu:#12233a; --nhat:#5a6b80; --vien:#d7e0ea;
+  --chinh:#1565c0; --chinh-nen:#e2effd; --tot:#0b7a53; --tot-nen:#dff5ea; --xau:#b3261e; --xau-nen:#fde4e1;
+  --f:"Noto Sans","Noto Sans Thai","Noto Sans JP","Noto Sans Khmer","Noto Sans Lao","Noto Sans Myanmar",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --nen:#0d1622; --mat:#16222f; --chu:#eaf0f6; --nhat:#9eb0c3; --vien:#2a3a4c;
+  --chinh:#6db6ff; --chinh-nen:#17304b; --tot:#5fd3a4; --tot-nen:#12372b; --xau:#ff8a80; --xau-nen:#43191a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --nen:#0d1622; --mat:#16222f; --chu:#eaf0f6; --nhat:#9eb0c3; --vien:#2a3a4c;
+  --chinh:#6db6ff; --chinh-nen:#17304b; --tot:#5fd3a4; --tot-nen:#12372b; --xau:#ff8a80; --xau-nen:#43191a; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font-family:var(--f);font-size:16px;line-height:1.5;display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--chinh);outline-offset:2px;border-radius:6px}
+button,input,select,textarea{font:inherit;color:inherit}
+.thanh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--mat);border-bottom:1px solid var(--vien)}
+.thanh h1{font-size:18px;font-weight:800;margin:0;margin-right:auto;display:flex;align-items:center;gap:8px}
+.thanh svg{width:28px;height:28px;flex:none}
+select,.nho{padding:7px 10px;border:1px solid var(--vien);border-radius:9px;background:var(--nen);cursor:pointer}
+.the{display:flex;gap:6px;padding:10px 16px 0;overflow-x:auto}
+.the button{flex:none;padding:9px 16px;border:1px solid var(--vien);border-bottom:0;border-radius:12px 12px 0 0;background:transparent;color:var(--nhat);font-weight:600;cursor:pointer}
+.the button[aria-selected=true]{background:var(--mat);color:var(--chinh)}
+.san{flex:1;min-height:0;margin:0 16px 12px;background:var(--mat);border:1px solid var(--vien);border-radius:0 14px 14px 14px;padding:20px;overflow:auto;display:flex;flex-direction:column}
+.o[hidden]{display:none}
+.o{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.hang{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.nut{padding:11px 20px;border-radius:11px;border:1px solid #1565c0;background:#1565c0;color:#fff;font-weight:600;cursor:pointer}
+.nut.phu{background:transparent;color:var(--chinh);border-color:var(--chinh)}
+.nut.be{padding:7px 12px}
+.nut:hover{filter:brightness(1.08)}
+.to{font-weight:800;font-variant-numeric:tabular-nums;line-height:1;font-size:clamp(64px,19vw,220px)}
+.ten-lon{font-weight:800;line-height:1.1;font-size:clamp(40px,10vw,130px);text-wrap:balance;min-height:1.15em;overflow-wrap:anywhere}
+.mat-dh{position:relative;display:grid;place-items:center}
+.mat-dh .to{position:absolute;font-size:min(11vh,17vw,88px)}
+.vong{width:min(50vh,78vw,400px);height:auto;display:block}
+.vong .nen{stroke:var(--vien)} .vong .chay{stroke:var(--chinh);transition:stroke-dashoffset .3s linear}
+.het .to,.het .vong .chay{color:var(--xau);stroke:var(--xau)}
+.ghi{color:var(--nhat);font-size:15px;margin:0;max-width:60ch}
+label.chon{display:flex;gap:8px;align-items:center;color:var(--nhat)}
+input[type=number]{width:84px;padding:8px;border:1px solid var(--vien);border-radius:9px;background:var(--nen);text-align:center;font-weight:600}
+.nhom{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;width:100%;text-align:left}
+.nhom div{border:1px solid var(--vien);border-radius:12px;padding:12px;background:var(--nen)}
+.nhom b{display:block;color:var(--chinh);margin-bottom:4px}
+.do{width:min(100%,720px);height:46px;border-radius:999px;background:var(--nen);border:1px solid var(--vien);position:relative;overflow:hidden}
+.do i{position:absolute;inset:0 auto 0 0;width:0;background:var(--tot);transition:width .1s}
+.do.on i{background:var(--xau)}
+.do u{position:absolute;top:0;bottom:0;width:3px;background:var(--chu)}
+.trang-thai{font-size:clamp(28px,6vw,64px);font-weight:800}
+.trang-thai.on{color:var(--xau)} .trang-thai.yen{color:var(--tot)}
+.doi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;width:100%}
+.doi>div{border:1px solid var(--vien);border-radius:14px;padding:14px;background:var(--nen);display:flex;flex-direction:column;gap:8px;align-items:center}
+.doi input[type=text]{width:100%;text-align:center;border:0;background:transparent;font-weight:600;font-size:18px;border-bottom:1px dashed var(--vien);padding:2px}
+.doi .diem{font-size:clamp(48px,8vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+dialog{border:1px solid var(--vien);border-radius:14px;background:var(--mat);color:var(--chu);padding:20px;width:min(92vw,460px)}
+dialog::backdrop{background:rgba(8,16,28,.55)}
+textarea{width:100%;height:46vh;padding:10px;border:1px solid var(--vien);border-radius:10px;background:var(--nen);resize:vertical}
+.chan{padding:0 16px 10px;color:var(--nhat);font-size:13.5px;text-align:center}
+@media (max-width:520px){.san{margin:0 8px 8px;padding:14px}.the{padding:8px 8px 0}.thanh{padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.vong .chay,.do i{transition:none}}
+</style>
+<link rel="canonical" href="https://trolysogiaovien.com/classroom-tools/ja/">
+<link rel="alternate" hreflang="en" href="https://trolysogiaovien.com/classroom-tools/en/">
+<link rel="alternate" hreflang="vi" href="https://trolysogiaovien.com/classroom-tools/vi/">
+<link rel="alternate" hreflang="es" href="https://trolysogiaovien.com/classroom-tools/es/">
+<link rel="alternate" hreflang="pt" href="https://trolysogiaovien.com/classroom-tools/pt/">
+<link rel="alternate" hreflang="fr" href="https://trolysogiaovien.com/classroom-tools/fr/">
+<link rel="alternate" hreflang="de" href="https://trolysogiaovien.com/classroom-tools/de/">
+<link rel="alternate" hreflang="ru" href="https://trolysogiaovien.com/classroom-tools/ru/">
+<link rel="alternate" hreflang="pl" href="https://trolysogiaovien.com/classroom-tools/pl/">
+<link rel="alternate" hreflang="tr" href="https://trolysogiaovien.com/classroom-tools/tr/">
+<link rel="alternate" hreflang="id" href="https://trolysogiaovien.com/classroom-tools/id/">
+<link rel="alternate" hreflang="th" href="https://trolysogiaovien.com/classroom-tools/th/">
+<link rel="alternate" hreflang="ja" href="https://trolysogiaovien.com/classroom-tools/ja/">
+<link rel="alternate" hreflang="it" href="https://trolysogiaovien.com/classroom-tools/it/">
+<link rel="alternate" hreflang="uk" href="https://trolysogiaovien.com/classroom-tools/uk/">
+<link rel="alternate" hreflang="cs" href="https://trolysogiaovien.com/classroom-tools/cs/">
+<link rel="alternate" hreflang="ro" href="https://trolysogiaovien.com/classroom-tools/ro/">
+<link rel="alternate" hreflang="hu" href="https://trolysogiaovien.com/classroom-tools/hu/">
+<link rel="alternate" hreflang="ms" href="https://trolysogiaovien.com/classroom-tools/ms/">
+<link rel="alternate" hreflang="km" href="https://trolysogiaovien.com/classroom-tools/km/">
+<link rel="alternate" hreflang="lo" href="https://trolysogiaovien.com/classroom-tools/lo/">
+<link rel="alternate" hreflang="my" href="https://trolysogiaovien.com/classroom-tools/my/">
+<link rel="alternate" hreflang="x-default" href="https://trolysogiaovien.com/classroom-tools/en/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="thanh">
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29a3f2"/><stop offset="1" stop-color="#0d47a1"/></linearGradient></defs><path d="M8 4h17l8 8v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="url(#g)"/><path d="M13 21l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="title">授業ツール</span></h1>
+  <button class="nho" type="button" id="moDs" data-i="classList"></button>
+  <select id="tieng" aria-label="Language"></select>
+</header>
+<div class="the" role="tablist" id="the"></div>
+<main class="san">
+  <section class="o" id="o-timer" role="tabpanel">
+    <div class="mat-dh">
+    <svg class="vong" viewBox="0 0 120 120" aria-hidden="true"><circle class="nen" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="chay" id="vong" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.73" stroke-dashoffset="0"/></svg>
+    <div class="to" id="gio" aria-live="off">05:00</div>
+    </div>
+    <div class="trang-thai on" id="hetGio" hidden data-i="timeUp"></div>
+    <div class="hang" id="san"></div>
+    <div class="hang"><button class="nut" type="button" id="chay" data-i="start"></button><button class="nut phu" type="button" id="datLai" data-i="reset"></button>
+      <label class="chon"><input type="number" id="phut" min="1" max="180" step="1" value="5" inputmode="numeric"><span data-i="minutes"></span></label></div>
+  </section>
+  <section class="o" id="o-picker" role="tabpanel" hidden>
+    <div class="ten-lon" id="tenChon" aria-live="polite">?</div>
+    <p class="ghi" id="conLai"></p>
+    <div class="hang"><button class="nut" type="button" id="chon" data-i="pick"></button>
+      <label class="chon"><input type="checkbox" id="khongLap" checked><span data-i="noRepeat"></span></label></div>
+  </section>
+  <section class="o" id="o-groups" role="tabpanel" hidden>
+    <div class="hang"><label class="chon"><span data-i="groupCount"></span><input type="number" id="soNhom" min="2" max="12" step="1" value="4" inputmode="numeric"></label>
+      <button class="nut" type="button" id="chia" data-i="makeGroups"></button></div>
+    <div class="nhom" id="dsNhom"></div>
+  </section>
+  <section class="o" id="o-noise" role="tabpanel" hidden>
+    <div class="trang-thai" id="onTt">…</div>
+    <div class="do" id="thanhDo"><i id="muc"></i><u id="vach" style="left:60%"></u></div>
+    <div class="hang"><button class="nut" type="button" id="mic" data-i="micOn"></button>
+      <label class="chon"><span data-i="limit"></span><input type="range" id="nguong" min="10" max="95" value="60"></label></div>
+    <p class="ghi" data-i="micNote"></p>
+  </section>
+  <section class="o" id="o-score" role="tabpanel" hidden>
+    <div class="doi" id="dsDoi"></div>
+    <div class="hang"><button class="nut phu" type="button" id="themDoi" data-i="addTeam"></button><button class="nut phu" type="button" id="xoaDiem" data-i="resetScores"></button></div>
+  </section>
+</main>
+<p class="chan"><span data-i="privacy">無料。アカウント不要。名前はこの端末にのみ保存されます。</span></p>
+<dialog id="hop" aria-labelledby="hopTen">
+  <h2 id="hopTen" style="margin:0 0 4px;font-size:20px" data-i="classList"></h2>
+  <p class="ghi" style="margin-bottom:10px" data-i="listHint"></p>
+  <textarea id="dsTen" spellcheck="false" aria-labelledby="hopTen"></textarea>
+  <div class="hang" style="justify-content:flex-end;margin-top:12px"><button class="nut" type="button" id="xong" data-i="done"></button></div>
+</dialog>
+<script>
+"use strict";
+var TEN_TIENG={en:"English",vi:"Tiếng Việt",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",ru:"Русский",pl:"Polski",tr:"Türkçe",id:"Bahasa Indonesia",th:"ไทย",ja:"日本語",it:"Italiano",uk:"Українська",cs:"Čeština",ro:"Română",hu:"Magyar",ms:"Bahasa Melayu",km:"ខ្មែរ",lo:"ລາວ",my:"မြန်မာ"};
+var T={
+en:{title:"Classroom Tools",timer:"Timer",picker:"Name picker",groups:"Groups",noise:"Noise meter",score:"Scoreboard",start:"Start",pause:"Pause",reset:"Reset",minutes:"minutes",timeUp:"Time's up!",pick:"Pick a name",noRepeat:"No repeats until everyone is picked",left:"{n} left",groupCount:"Number of groups",makeGroups:"Make groups",group:"Group {n}",micOn:"Turn on microphone",micOff:"Turn off microphone",limit:"Limit",tooLoud:"Too loud!",quiet:"Good",micErr:"Microphone not available. Allow microphone access in your browser.",micNote:"Sound is measured on this device only. Nothing is recorded or sent.",addTeam:"Add team",team:"Team {n}",resetScores:"Reset scores",classList:"Class list",listHint:"One name per line.",done:"Done",student:"Student {n}",needNames:"Add at least 2 names to the class list.",privacy:"Free. No account. Names stay on this device."},
+vi:{title:"Công cụ trên lớp",timer:"Đồng hồ",picker:"Gọi tên",groups:"Chia nhóm",noise:"Đo tiếng ồn",score:"Bảng điểm đội",start:"Bắt đầu",pause:"Tạm dừng",reset:"Đặt lại",minutes:"phút",timeUp:"Hết giờ!",pick:"Gọi một bạn",noRepeat:"Không gọi lặp cho đến khi hết lớp",left:"Còn {n} bạn",groupCount:"Số nhóm",makeGroups:"Chia nhóm",group:"Nhóm {n}",micOn:"Bật micro",micOff:"Tắt micro",limit:"Ngưỡng",tooLoud:"Ồn quá!",quiet:"Tốt",micErr:"Không dùng được micro. Hãy cho phép trình duyệt dùng micro.",micNote:"Âm thanh chỉ được đo trên máy này, không ghi lại, không gửi đi đâu.",addTeam:"Thêm đội",team:"Đội {n}",resetScores:"Xóa điểm",classList:"Danh sách lớp",listHint:"Mỗi dòng một tên.",done:"Xong",student:"Học sinh {n}",needNames:"Hãy nhập ít nhất 2 tên vào danh sách lớp.",privacy:"Miễn phí. Không cần tài khoản. Tên học sinh chỉ lưu trên máy này."},
+es:{title:"Herramientas de clase",timer:"Temporizador",picker:"Sorteo de nombres",groups:"Grupos",noise:"Medidor de ruido",score:"Marcador",start:"Iniciar",pause:"Pausar",reset:"Reiniciar",minutes:"minutos",timeUp:"¡Se acabó el tiempo!",pick:"Elegir un nombre",noRepeat:"Sin repetir hasta que salgan todos",left:"Quedan {n}",groupCount:"Número de grupos",makeGroups:"Formar grupos",group:"Grupo {n}",micOn:"Activar micrófono",micOff:"Apagar micrófono",limit:"Límite",tooLoud:"¡Demasiado ruido!",quiet:"Bien",micErr:"Micrófono no disponible. Permite el acceso al micrófono en el navegador.",micNote:"El sonido solo se mide en este dispositivo. No se graba ni se envía.",addTeam:"Añadir equipo",team:"Equipo {n}",resetScores:"Poner a cero",classList:"Lista de clase",listHint:"Un nombre por línea.",done:"Listo",student:"Estudiante {n}",needNames:"Añade al menos 2 nombres a la lista de clase.",privacy:"Gratis. Sin cuenta. Los nombres se quedan en este dispositivo."},
+pt:{title:"Ferramentas de sala de aula",timer:"Temporizador",picker:"Sorteio de nomes",groups:"Grupos",noise:"Medidor de ruído",score:"Placar",start:"Iniciar",pause:"Pausar",reset:"Reiniciar",minutes:"minutos",timeUp:"Acabou o tempo!",pick:"Sortear um nome",noRepeat:"Sem repetir até todos serem sorteados",left:"Faltam {n}",groupCount:"Número de grupos",makeGroups:"Formar grupos",group:"Grupo {n}",micOn:"Ligar microfone",micOff:"Desligar microfone",limit:"Limite",tooLoud:"Muito barulho!",quiet:"Bom",micErr:"Microfone indisponível. Permita o acesso ao microfone no navegador.",micNote:"O som é medido apenas neste dispositivo. Nada é gravado nem enviado.",addTeam:"Adicionar equipe",team:"Equipe {n}",resetScores:"Zerar pontos",classList:"Lista da turma",listHint:"Um nome por linha.",done:"Pronto",student:"Aluno {n}",needNames:"Adicione pelo menos 2 nomes à lista da turma.",privacy:"Grátis. Sem conta. Os nomes ficam neste dispositivo."},
+fr:{title:"Outils pour la classe",timer:"Minuteur",picker:"Tirage au sort",groups:"Groupes",noise:"Sonomètre",score:"Tableau des scores",start:"Démarrer",pause:"Pause",reset:"Réinitialiser",minutes:"minutes",timeUp:"Temps écoulé !",pick:"Tirer un nom",noRepeat:"Sans répétition jusqu'à ce que tous soient tirés",left:"Il en reste {n}",groupCount:"Nombre de groupes",makeGroups:"Former les groupes",group:"Groupe {n}",micOn:"Activer le micro",micOff:"Couper le micro",limit:"Seuil",tooLoud:"Trop de bruit !",quiet:"Bien",micErr:"Micro indisponible. Autorisez l'accès au micro dans le navigateur.",micNote:"Le son est mesuré sur cet appareil uniquement. Rien n'est enregistré ni envoyé.",addTeam:"Ajouter une équipe",team:"Équipe {n}",resetScores:"Remettre à zéro",classList:"Liste de la classe",listHint:"Un nom par ligne.",done:"Terminé",student:"Élève {n}",needNames:"Ajoutez au moins 2 noms à la liste de la classe.",privacy:"Gratuit. Sans compte. Les noms restent sur cet appareil."},
+de:{title:"Werkzeuge für den Unterricht",timer:"Timer",picker:"Namen ziehen",groups:"Gruppen",noise:"Lärmampel",score:"Punktetafel",start:"Start",pause:"Pause",reset:"Zurücksetzen",minutes:"Minuten",timeUp:"Zeit ist um!",pick:"Namen ziehen",noRepeat:"Keine Wiederholung, bis alle dran waren",left:"Noch {n}",groupCount:"Anzahl der Gruppen",makeGroups:"Gruppen bilden",group:"Gruppe {n}",micOn:"Mikrofon einschalten",micOff:"Mikrofon ausschalten",limit:"Grenze",tooLoud:"Zu laut!",quiet:"Gut",micErr:"Mikrofon nicht verfügbar. Bitte den Mikrofonzugriff im Browser erlauben.",micNote:"Der Ton wird nur auf diesem Gerät gemessen. Nichts wird aufgenommen oder gesendet.",addTeam:"Team hinzufügen",team:"Team {n}",resetScores:"Punkte löschen",classList:"Klassenliste",listHint:"Ein Name pro Zeile.",done:"Fertig",student:"Schüler {n}",needNames:"Bitte mindestens 2 Namen in die Klassenliste eintragen.",privacy:"Kostenlos. Ohne Konto. Die Namen bleiben auf diesem Gerät."},
+ru:{title:"Инструменты для урока",timer:"Таймер",picker:"Выбор имени",groups:"Группы",noise:"Шумомер",score:"Табло",start:"Старт",pause:"Пауза",reset:"Сброс",minutes:"минут",timeUp:"Время вышло!",pick:"Выбрать имя",noRepeat:"Без повторов, пока не выбраны все",left:"Осталось: {n}",groupCount:"Число групп",makeGroups:"Разделить на группы",group:"Группа {n}",micOn:"Включить микрофон",micOff:"Выключить микрофон",limit:"Порог",tooLoud:"Слишком шумно!",quiet:"Хорошо",micErr:"Микрофон недоступен. Разрешите доступ к микрофону в браузере.",micNote:"Звук измеряется только на этом устройстве. Ничего не записывается и не отправляется.",addTeam:"Добавить команду",team:"Команда {n}",resetScores:"Обнулить счёт",classList:"Список класса",listHint:"По одному имени в строке.",done:"Готово",student:"Ученик {n}",needNames:"Добавьте в список класса хотя бы 2 имени.",privacy:"Бесплатно. Без регистрации. Имена остаются на этом устройстве."},
+pl:{title:"Narzędzia na lekcję",timer:"Minutnik",picker:"Losowanie imion",groups:"Grupy",noise:"Miernik hałasu",score:"Tablica wyników",start:"Start",pause:"Pauza",reset:"Resetuj",minutes:"minut",timeUp:"Koniec czasu!",pick:"Wylosuj imię",noRepeat:"Bez powtórzeń, aż wszyscy zostaną wylosowani",left:"Pozostało: {n}",groupCount:"Liczba grup",makeGroups:"Podziel na grupy",group:"Grupa {n}",micOn:"Włącz mikrofon",micOff:"Wyłącz mikrofon",limit:"Próg",tooLoud:"Za głośno!",quiet:"Dobrze",micErr:"Mikrofon niedostępny. Zezwól przeglądarce na dostęp do mikrofonu.",micNote:"Dźwięk jest mierzony tylko na tym urządzeniu. Nic nie jest nagrywane ani wysyłane.",addTeam:"Dodaj drużynę",team:"Drużyna {n}",resetScores:"Wyzeruj punkty",classList:"Lista klasy",listHint:"Jedno imię w wierszu.",done:"Gotowe",student:"Uczeń {n}",needNames:"Dodaj co najmniej 2 imiona do listy klasy.",privacy:"Za darmo. Bez konta. Imiona zostają na tym urządzeniu."},
+tr:{title:"Sınıf Araçları",timer:"Zamanlayıcı",picker:"İsim seçici",groups:"Gruplar",noise:"Gürültü ölçer",score:"Puan tablosu",start:"Başlat",pause:"Duraklat",reset:"Sıfırla",minutes:"dakika",timeUp:"Süre doldu!",pick:"Bir isim seç",noRepeat:"Herkes seçilene kadar tekrar yok",left:"{n} kişi kaldı",groupCount:"Grup sayısı",makeGroups:"Grupları oluştur",group:"Grup {n}",micOn:"Mikrofonu aç",micOff:"Mikrofonu kapat",limit:"Sınır",tooLoud:"Çok gürültülü!",quiet:"İyi",micErr:"Mikrofon kullanılamıyor. Tarayıcıda mikrofon iznini verin.",micNote:"Ses yalnızca bu cihazda ölçülür. Hiçbir şey kaydedilmez veya gönderilmez.",addTeam:"Takım ekle",team:"Takım {n}",resetScores:"Puanları sıfırla",classList:"Sınıf listesi",listHint:"Her satıra bir isim.",done:"Tamam",student:"Öğrenci {n}",needNames:"Sınıf listesine en az 2 isim ekleyin.",privacy:"Ücretsiz. Hesap gerekmez. İsimler bu cihazda kalır."},
+id:{title:"Alat Kelas",timer:"Pengatur waktu",picker:"Pemilih nama",groups:"Kelompok",noise:"Pengukur kebisingan",score:"Papan skor",start:"Mulai",pause:"Jeda",reset:"Atur ulang",minutes:"menit",timeUp:"Waktu habis!",pick:"Pilih satu nama",noRepeat:"Tidak diulang sampai semua terpilih",left:"Tersisa {n}",groupCount:"Jumlah kelompok",makeGroups:"Buat kelompok",group:"Kelompok {n}",micOn:"Nyalakan mikrofon",micOff:"Matikan mikrofon",limit:"Batas",tooLoud:"Terlalu berisik!",quiet:"Bagus",micErr:"Mikrofon tidak tersedia. Izinkan akses mikrofon di browser.",micNote:"Suara hanya diukur di perangkat ini. Tidak ada yang direkam atau dikirim.",addTeam:"Tambah tim",team:"Tim {n}",resetScores:"Hapus skor",classList:"Daftar kelas",listHint:"Satu nama per baris.",done:"Selesai",student:"Siswa {n}",needNames:"Tambahkan minimal 2 nama ke daftar kelas.",privacy:"Gratis. Tanpa akun. Nama tetap di perangkat ini."},
+th:{title:"เครื่องมือในห้องเรียน",timer:"ตัวจับเวลา",picker:"สุ่มชื่อ",groups:"แบ่งกลุ่ม",noise:"วัดเสียงดัง",score:"กระดานคะแนน",start:"เริ่ม",pause:"หยุดชั่วคราว",reset:"รีเซ็ต",minutes:"นาที",timeUp:"หมดเวลา!",pick:"สุ่มชื่อ",noRepeat:"ไม่ซ้ำจนกว่าจะครบทุกคน",left:"เหลือ {n} คน",groupCount:"จำนวนกลุ่ม",makeGroups:"แบ่งกลุ่ม",group:"กลุ่ม {n}",micOn:"เปิดไมโครโฟน",micOff:"ปิดไมโครโฟน",limit:"ขีดจำกัด",tooLoud:"เสียงดังเกินไป!",quiet:"ดี",micErr:"ใช้ไมโครโฟนไม่ได้ กรุณาอนุญาตให้เบราว์เซอร์ใช้ไมโครโฟน",micNote:"วัดเสียงบนอุปกรณ์นี้เท่านั้น ไม่มีการบันทึกหรือส่งออก",addTeam:"เพิ่มทีม",team:"ทีม {n}",resetScores:"ล้างคะแนน",classList:"รายชื่อนักเรียน",listHint:"บรรทัดละหนึ่งชื่อ",done:"เสร็จ",student:"นักเรียน {n}",needNames:"เพิ่มชื่ออย่างน้อย 2 ชื่อในรายชื่อนักเรียน",privacy:"ฟรี ไม่ต้องมีบัญชี รายชื่อเก็บไว้ในอุปกรณ์นี้เท่านั้น"},
+ja:{title:"授業ツール",timer:"タイマー",picker:"名前くじ",groups:"グループ分け",noise:"騒音メーター",score:"スコアボード",start:"スタート",pause:"一時停止",reset:"リセット",minutes:"分",timeUp:"時間です!",pick:"名前を選ぶ",noRepeat:"全員が選ばれるまで重複なし",left:"残り {n} 人",groupCount:"グループ数",makeGroups:"グループを作る",group:"グループ {n}",micOn:"マイクをオンにする",micOff:"マイクをオフにする",limit:"しきい値",tooLoud:"うるさすぎます!",quiet:"よい",micErr:"マイクを使用できません。ブラウザーでマイクへのアクセスを許可してください。",micNote:"音はこの端末内でのみ測定します。録音も送信もしません。",addTeam:"チームを追加",team:"チーム {n}",resetScores:"得点をリセット",classList:"クラス名簿",listHint:"1行に1人の名前。",done:"完了",student:"生徒 {n}",needNames:"クラス名簿に2人以上の名前を追加してください。",privacy:"無料。アカウント不要。名前はこの端末にのみ保存されます。"},
+it:{"title":"Strumenti per la classe","timer":"Timer","picker":"Estrai un nome","groups":"Gruppi","noise":"Misuratore di rumore","score":"Tabellone","start":"Avvia","pause":"Pausa","reset":"Azzera","minutes":"minuti","timeUp":"Tempo scaduto!","pick":"Estrai un nome","noRepeat":"Senza ripetizioni finché non escono tutti","left":"Ne restano {n}","groupCount":"Numero di gruppi","makeGroups":"Forma i gruppi","group":"Gruppo {n}","micOn":"Attiva il microfono","micOff":"Disattiva il microfono","limit":"Soglia","tooLoud":"Troppo rumore!","quiet":"Bene","micErr":"Microfono non disponibile. Consenti l'accesso al microfono nel browser.","micNote":"Il suono viene misurato solo su questo dispositivo. Nulla viene registrato o inviato.","addTeam":"Aggiungi squadra","team":"Squadra {n}","resetScores":"Azzera i punti","classList":"Elenco della classe","listHint":"Un nome per riga.","done":"Fatto","student":"Studente {n}","needNames":"Aggiungi almeno 2 nomi all'elenco della classe.","privacy":"Gratis. Senza account. I nomi restano su questo dispositivo."},
+uk:{"title":"Інструменти для уроку","timer":"Таймер","picker":"Вибір імені","groups":"Групи","noise":"Шумомір","score":"Табло","start":"Старт","pause":"Пауза","reset":"Скинути","minutes":"хвилин","timeUp":"Час вийшов!","pick":"Вибрати ім'я","noRepeat":"Без повторів, доки не вибрано всіх","left":"Залишилося: {n}","groupCount":"Кількість груп","makeGroups":"Поділити на групи","group":"Група {n}","micOn":"Увімкнути мікрофон","micOff":"Вимкнути мікрофон","limit":"Поріг","tooLoud":"Занадто гучно!","quiet":"Добре","micErr":"Мікрофон недоступний. Дозвольте доступ до мікрофона в браузері.","micNote":"Звук вимірюється лише на цьому пристрої. Нічого не записується і не надсилається.","addTeam":"Додати команду","team":"Команда {n}","resetScores":"Обнулити рахунок","classList":"Список класу","listHint":"По одному імені в рядку.","done":"Готово","student":"Учень {n}","needNames":"Додайте до списку класу щонайменше 2 імені.","privacy":"Безкоштовно. Без реєстрації. Імена залишаються на цьому пристрої."},
+cs:{"title":"Nástroje do třídy","timer":"Časovač","picker":"Losování jmen","groups":"Skupiny","noise":"Měřič hluku","score":"Výsledková tabule","start":"Spustit","pause":"Pozastavit","reset":"Vynulovat","minutes":"minut","timeUp":"Čas vypršel!","pick":"Vylosovat jméno","noRepeat":"Bez opakování, dokud nejsou vylosováni všichni","left":"Zbývá: {n}","groupCount":"Počet skupin","makeGroups":"Rozdělit do skupin","group":"Skupina {n}","micOn":"Zapnout mikrofon","micOff":"Vypnout mikrofon","limit":"Hranice","tooLoud":"Příliš hlučno!","quiet":"Dobře","micErr":"Mikrofon není k dispozici. Povolte v prohlížeči přístup k mikrofonu.","micNote":"Zvuk se měří pouze v tomto zařízení. Nic se nenahrává ani neodesílá.","addTeam":"Přidat tým","team":"Tým {n}","resetScores":"Vynulovat body","classList":"Seznam třídy","listHint":"Jedno jméno na řádek.","done":"Hotovo","student":"Žák {n}","needNames":"Přidejte do seznamu třídy alespoň 2 jména.","privacy":"Zdarma. Bez účtu. Jména zůstávají v tomto zařízení."},
+ro:{"title":"Instrumente pentru clasă","timer":"Cronometru","picker":"Extragere de nume","groups":"Grupe","noise":"Măsurător de zgomot","score":"Tabelă de scor","start":"Pornește","pause":"Pauză","reset":"Resetează","minutes":"minute","timeUp":"Timpul a expirat!","pick":"Extrage un nume","noRepeat":"Fără repetări până sunt extrași toți","left":"Au rămas {n}","groupCount":"Număr de grupe","makeGroups":"Formează grupele","group":"Grupa {n}","micOn":"Pornește microfonul","micOff":"Oprește microfonul","limit":"Prag","tooLoud":"Prea mult zgomot!","quiet":"Bine","micErr":"Microfon indisponibil. Permite accesul la microfon în browser.","micNote":"Sunetul este măsurat doar pe acest dispozitiv. Nimic nu este înregistrat sau trimis.","addTeam":"Adaugă echipă","team":"Echipa {n}","resetScores":"Resetează scorul","classList":"Lista clasei","listHint":"Un nume pe rând.","done":"Gata","student":"Elev {n}","needNames":"Adaugă cel puțin 2 nume în lista clasei.","privacy":"Gratuit. Fără cont. Numele rămân pe acest dispozitiv."},
+hu:{"title":"Osztálytermi eszközök","timer":"Időzítő","picker":"Névsorsoló","groups":"Csoportok","noise":"Zajmérő","score":"Eredményjelző","start":"Indítás","pause":"Szünet","reset":"Visszaállítás","minutes":"perc","timeUp":"Lejárt az idő!","pick":"Név kisorsolása","noRepeat":"Nincs ismétlés, amíg mindenki sorra nem kerül","left":"Hátravan: {n}","groupCount":"Csoportok száma","makeGroups":"Csoportok létrehozása","group":"{n}. csoport","micOn":"Mikrofon bekapcsolása","micOff":"Mikrofon kikapcsolása","limit":"Határ","tooLoud":"Túl hangos!","quiet":"Jó","micErr":"A mikrofon nem érhető el. Engedélyezd a mikrofon használatát a böngészőben.","micNote":"A hangot csak ezen az eszközön mérjük. Semmit sem rögzítünk és nem küldünk el.","addTeam":"Csapat hozzáadása","team":"{n}. csapat","resetScores":"Pontok törlése","classList":"Osztálynévsor","listHint":"Soronként egy név.","done":"Kész","student":"{n}. tanuló","needNames":"Adj hozzá legalább 2 nevet az osztálynévsorhoz.","privacy":"Ingyenes. Fiók nélkül. A nevek ezen az eszközön maradnak."},
+ms:{"title":"Alat Bilik Darjah","timer":"Pemasa","picker":"Pemilih nama","groups":"Kumpulan","noise":"Meter bunyi bising","score":"Papan markah","start":"Mula","pause":"Jeda","reset":"Set semula","minutes":"minit","timeUp":"Masa tamat!","pick":"Pilih satu nama","noRepeat":"Tiada ulangan sehingga semua dipilih","left":"Tinggal {n}","groupCount":"Bilangan kumpulan","makeGroups":"Bentuk kumpulan","group":"Kumpulan {n}","micOn":"Hidupkan mikrofon","micOff":"Matikan mikrofon","limit":"Had","tooLoud":"Terlalu bising!","quiet":"Bagus","micErr":"Mikrofon tidak tersedia. Benarkan akses mikrofon dalam pelayar.","micNote":"Bunyi diukur pada peranti ini sahaja. Tiada apa yang dirakam atau dihantar.","addTeam":"Tambah pasukan","team":"Pasukan {n}","resetScores":"Kosongkan markah","classList":"Senarai kelas","listHint":"Satu nama setiap baris.","done":"Selesai","student":"Murid {n}","needNames":"Tambah sekurang-kurangnya 2 nama ke senarai kelas.","privacy":"Percuma. Tanpa akaun. Nama kekal pada peranti ini."},
+km:{"title":"ឧបករណ៍សម្រាប់ថ្នាក់រៀន","timer":"នាឡិកាកំណត់ម៉ោង","picker":"ជ្រើសឈ្មោះ","groups":"ក្រុម","noise":"វាស់សំឡេងរំខាន","score":"តារាងពិន្ទុ","start":"ចាប់ផ្តើម","pause":"ផ្អាក","reset":"កំណត់ឡើងវិញ","minutes":"នាទី","timeUp":"អស់ម៉ោងហើយ!","pick":"ជ្រើសឈ្មោះមួយ","noRepeat":"មិនជ្រើសជាន់គ្នារហូតដល់គ្រប់គ្នា","left":"នៅសល់ {n} នាក់","groupCount":"ចំនួនក្រុម","makeGroups":"បែងចែកក្រុម","group":"ក្រុមទី {n}","micOn":"បើកមីក្រូហ្វូន","micOff":"បិទមីក្រូហ្វូន","limit":"កម្រិត","tooLoud":"ឮខ្លាំងពេក!","quiet":"ល្អ","micErr":"មិនអាចប្រើមីក្រូហ្វូនបានទេ។ សូមអនុញ្ញាតឱ្យកម្មវិធីរុករកប្រើមីក្រូហ្វូន។","micNote":"សំឡេងត្រូវបានវាស់នៅលើឧបករណ៍នេះប៉ុណ្ណោះ។ គ្មានការថត ឬបញ្ជូនទេ។","addTeam":"បន្ថែមក្រុម","team":"ក្រុម {n}","resetScores":"លុបពិន្ទុ","classList":"បញ្ជីឈ្មោះសិស្ស","listHint":"មួយបន្ទាត់មួយឈ្មោះ។","done":"រួចរាល់","student":"សិស្ស {n}","needNames":"សូមបញ្ចូលយ៉ាងហោចណាស់ 2 ឈ្មោះក្នុងបញ្ជីឈ្មោះសិស្ស។","privacy":"ឥតគិតថ្លៃ។ មិនចាំបាច់មានគណនី។ ឈ្មោះរក្សាទុកតែលើឧបករណ៍នេះ។"},
+lo:{"title":"ເຄື່ອງມືໃນຫ້ອງຮຽນ","timer":"ໂມງຈັບເວລາ","picker":"ສຸ່ມຊື່","groups":"ແບ່ງກຸ່ມ","noise":"ວັດສຽງດັງ","score":"ກະດານຄະແນນ","start":"ເລີ່ມ","pause":"ຢຸດຊົ່ວຄາວ","reset":"ຕັ້ງຄືນໃໝ່","minutes":"ນາທີ","timeUp":"ໝົດເວລາ!","pick":"ສຸ່ມຊື່","noRepeat":"ບໍ່ຊ້ຳຈົນກວ່າຈະຄົບທຸກຄົນ","left":"ເຫຼືອ {n} ຄົນ","groupCount":"ຈຳນວນກຸ່ມ","makeGroups":"ແບ່ງກຸ່ມ","group":"ກຸ່ມ {n}","micOn":"ເປີດໄມໂຄຣໂຟນ","micOff":"ປິດໄມໂຄຣໂຟນ","limit":"ຂີດຈຳກັດ","tooLoud":"ສຽງດັງເກີນໄປ!","quiet":"ດີ","micErr":"ໃຊ້ໄມໂຄຣໂຟນບໍ່ໄດ້. ກະລຸນາອະນຸຍາດໃຫ້ໂປຣແກຣມທ່ອງເວັບໃຊ້ໄມໂຄຣໂຟນ.","micNote":"ວັດສຽງໃນອຸປະກອນນີ້ເທົ່ານັ້ນ. ບໍ່ມີການບັນທຶກ ຫຼື ສົ່ງອອກ.","addTeam":"ເພີ່ມທີມ","team":"ທີມ {n}","resetScores":"ລຶບຄະແນນ","classList":"ລາຍຊື່ນັກຮຽນ","listHint":"ແຖວລະໜຶ່ງຊື່.","done":"ສຳເລັດ","student":"ນັກຮຽນ {n}","needNames":"ເພີ່ມຢ່າງໜ້ອຍ 2 ຊື່ໃນລາຍຊື່ນັກຮຽນ.","privacy":"ຟຣີ. ບໍ່ຕ້ອງມີບັນຊີ. ລາຍຊື່ເກັບໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ."},
+my:{"title":"စာသင်ခန်းသုံးကိရိယာများ","timer":"အချိန်မှတ်နာရီ","picker":"အမည်ရွေးရန်","groups":"အုပ်စုများ","noise":"ဆူညံသံတိုင်းကိရိယာ","score":"ရမှတ်ဘုတ်","start":"စတင်ရန်","pause":"ခဏရပ်ရန်","reset":"ပြန်လည်သတ်မှတ်ရန်","minutes":"မိနစ်","timeUp":"အချိန်ပြည့်ပါပြီ!","pick":"အမည်တစ်ခုရွေးရန်","noRepeat":"အားလုံးရွေးပြီးသည်အထိ မထပ်ပါ","left":"{n} ဦး ကျန်သည်","groupCount":"အုပ်စုအရေအတွက်","makeGroups":"အုပ်စုခွဲရန်","group":"အုပ်စု {n}","micOn":"မိုက်ခရိုဖုန်းဖွင့်ရန်","micOff":"မိုက်ခရိုဖုန်းပိတ်ရန်","limit":"ကန့်သတ်ချက်","tooLoud":"ဆူညံလွန်းသည်!","quiet":"ကောင်းသည်","micErr":"မိုက်ခရိုဖုန်းကို အသုံးမပြုနိုင်ပါ။ ဘရောက်ဇာတွင် မိုက်ခရိုဖုန်းသုံးခွင့်ပေးပါ။","micNote":"အသံကို ဤစက်ပေါ်တွင်သာ တိုင်းတာသည်။ မည်သည့်အရာကိုမျှ မှတ်တမ်းမတင်၊ မပို့ပါ။","addTeam":"အသင်းထည့်ရန်","team":"အသင်း {n}","resetScores":"ရမှတ်များဖျက်ရန်","classList":"ကျောင်းသားစာရင်း","listHint":"တစ်ကြောင်းလျှင် အမည်တစ်ခု။","done":"ပြီးပါပြီ","student":"ကျောင်းသား {n}","needNames":"ကျောင်းသားစာရင်းတွင် အနည်းဆုံး အမည် 2 ခု ထည့်ပါ။","privacy":"အခမဲ့။ အကောင့်မလိုပါ။ အမည်များကို ဤစက်တွင်သာ သိမ်းထားသည်။"}
+};
+var CONG_CU=["timer","picker","groups","noise","score"],KHOA="tlgv-lop";
+function $(i){return document.getElementById(i)}
+var S={tieng:null,ten:null,mau:true,cc:"timer",phut:5,soNhom:4,khongLap:true,doi:null,daGoi:[]};
+try{var l=JSON.parse(localStorage.getItem(KHOA)||"null");if(l&&l.cc)S=l}catch(e){}
+function ghi(){try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}}
+function chonTieng(){var ds=(navigator.languages||[navigator.language||"en"]);
+  for(var i=0;i<ds.length;i++){var m=String(ds[i]).toLowerCase().split("-")[0];if(T[m])return m}return "en"}
+if(!S.tieng||!T[S.tieng])S.tieng=chonTieng();
+var EP=document.documentElement.getAttribute("data-tieng");if(EP&&T[EP])S.tieng=EP;
+function t(k,n){var s=(T[S.tieng]&&T[S.tieng][k])||T.en[k]||k;return n===undefined?s:s.replace("{n}",n)}
+function tenMau(){var a=[];for(var i=1;i<=12;i++)a.push(t("student",i));return a}
+function dsTen(){return S.mau||!S.ten?tenMau():S.ten}
+function tron(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function chiaNhom(ds,k){var a=tron(ds),n=[];for(var i=0;i<k;i++)n.push([]);a.forEach(function(x,i){n[i%k].push(x)});return n}
+function dinhGio(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+
+// ---- Chữ và thẻ ----
+function veChu(){document.documentElement.lang=S.tieng;document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+  $("the").innerHTML=CONG_CU.map(function(c){return '<button type="button" role="tab" id="t-'+c+'" aria-controls="o-'+c+'" aria-selected="'+(c===S.cc)+'">'+t(c)+'</button>'}).join("");
+  $("chay").textContent=t(dangChay?"pause":"start");$("mic").textContent=t(micBat?"micOff":"micOn");
+  veGoi();veDoi();if(nhomHien)veNhom();veOn()}
+function moCc(c){S.cc=c;CONG_CU.forEach(function(x){$("o-"+x).hidden=x!==c;var b=$("t-"+x);if(b)b.setAttribute("aria-selected",x===c)});ghi()}
+
+// ---- Đồng hồ ----
+var conLai=S.phut*60,tong=S.phut*60,dangChay=false,moc=0,hen=null;
+function veGio(){$("gio").textContent=dinhGio(Math.max(0,Math.ceil(conLai)));
+  $("vong").style.strokeDashoffset=String(326.73*(1-(tong?Math.max(0,conLai)/tong:0)));
+  var het=conLai<=0;$("o-timer").classList.toggle("het",het);$("hetGio").hidden=!het}
+function keu(){try{var A=window.AudioContext||window.webkitAudioContext,a=new A();[0,0.35,0.7].forEach(function(d){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(0.25,a.currentTime+d);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+d+0.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+0.3)})}catch(e){}}
+function nhip(){if(!dangChay)return;var gio=Date.now();conLai-=(gio-moc)/1000;moc=gio;
+  if(conLai<=0){conLai=0;dangChay=false;clearInterval(hen);$("chay").textContent=t("start");keu()}veGio()}
+function datGio(p){p=Math.min(180,Math.max(1,Math.round(+p||5)));S.phut=p;$("phut").value=p;tong=conLai=p*60;dangChay=false;clearInterval(hen);$("chay").textContent=t("start");veGio();ghi()}
+$("san").innerHTML=[1,2,3,5,10,15].map(function(p){return '<button class="nut phu be" type="button" data-p="'+p+'">'+p+"′</button>"}).join("");
+$("san").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b)datGio(b.dataset.p)});
+$("phut").addEventListener("change",function(){datGio(this.value)});
+$("chay").addEventListener("click",function(){if(conLai<=0)conLai=tong;dangChay=!dangChay;clearInterval(hen);if(dangChay){moc=Date.now();hen=setInterval(nhip,200)}this.textContent=t(dangChay?"pause":"start");veGio()});
+$("datLai").addEventListener("click",function(){datGio(S.phut)});
+
+// ---- Gọi tên ----
+function veGoi(){var ds=dsTen(),con=S.khongLap?ds.filter(function(x){return S.daGoi.indexOf(x)<0}).length:ds.length;
+  $("conLai").textContent=ds.length<2?t("needNames"):(S.khongLap?t("left",con):"");$("khongLap").checked=S.khongLap}
+$("chon").addEventListener("click",function(){var ds=dsTen();if(ds.length<2){veGoi();return}
+  var ung=S.khongLap?ds.filter(function(x){return S.daGoi.indexOf(x)<0}):ds;
+  if(!ung.length){S.daGoi=[];ung=ds}
+  var ten=ung[Math.floor(Math.random()*ung.length)],o=$("tenChon"),nut=this;
+  if(S.khongLap)S.daGoi.push(ten);
+  var giam=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(giam){o.textContent=ten;veGoi();ghi();return}
+  nut.disabled=true;var i=0,h=setInterval(function(){o.textContent=ds[Math.floor(Math.random()*ds.length)];if(++i>=12){clearInterval(h);o.textContent=ten;nut.disabled=false;veGoi();ghi()}},70)});
+$("khongLap").addEventListener("change",function(){S.khongLap=this.checked;S.daGoi=[];veGoi();ghi()});
+
+// ---- Chia nhóm ----
+var nhomHien=null;
+function veNhom(){$("dsNhom").innerHTML=nhomHien.map(function(n,i){return "<div><b>"+t("group",i+1)+"</b>"+n.map(function(x){return thoat(x)}).join("<br>")+"</div>"}).join("")}
+function thoat(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("chia").addEventListener("click",function(){var ds=dsTen(),k=Math.min(12,Math.max(2,Math.round(+$("soNhom").value||4)));
+  if(ds.length<2){$("dsNhom").innerHTML='<p class="ghi">'+t("needNames")+"</p>";return}
+  k=Math.min(k,ds.length);S.soNhom=k;$("soNhom").value=k;nhomHien=chiaNhom(ds,k);veNhom();ghi()});
+$("soNhom").value=S.soNhom;
+
+// ---- Đo tiếng ồn ----
+var micBat=false,luong=null,ngu=null,phanTich=null,khung=0,mucOn=0,loiMic=false;
+function veOn(){var o=$("onTt"),nguong=+$("nguong").value;$("vach").style.left=nguong+"%";
+  if(loiMic){o.className="trang-thai";o.style.fontSize="20px";o.textContent=t("micErr");return}
+  o.style.fontSize="";if(!micBat){o.className="trang-thai";o.textContent="…";$("muc").style.width="0";$("thanhDo").classList.remove("on");return}
+  var qua=mucOn>nguong;o.className="trang-thai "+(qua?"on":"yen");o.textContent=t(qua?"tooLoud":"quiet");
+  $("muc").style.width=mucOn+"%";$("thanhDo").classList.toggle("on",qua)}
+function doOn(){if(!micBat)return;var b=new Uint8Array(phanTich.fftSize);phanTich.getByteTimeDomainData(b);
+  var s=0;for(var i=0;i<b.length;i++){var v=(b[i]-128)/128;s+=v*v}
+  var db=20*Math.log10(Math.sqrt(s/b.length)+1e-6),m=Math.min(100,Math.max(0,(db+60)*100/60));
+  mucOn=Math.round(mucOn*0.7+m*0.3);veOn();khung=requestAnimationFrame(doOn)}
+function tatMic(){micBat=false;cancelAnimationFrame(khung);if(luong)luong.getTracks().forEach(function(x){x.stop()});if(ngu)try{ngu.close()}catch(e){}luong=ngu=null;$("mic").textContent=t("micOn");veOn()}
+$("mic").addEventListener("click",function(){if(micBat){tatMic();return}loiMic=false;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){loiMic=true;veOn();return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){luong=st;var A=window.AudioContext||window.webkitAudioContext;ngu=new A();
+    phanTich=ngu.createAnalyser();phanTich.fftSize=1024;ngu.createMediaStreamSource(st).connect(phanTich);micBat=true;$("mic").textContent=t("micOff");doOn()})
+   .catch(function(){loiMic=true;veOn()})});
+$("nguong").addEventListener("input",veOn);
+
+// ---- Bảng điểm ----
+function veDoi(){if(!S.doi)S.doi=[{ten:"",d:0},{ten:"",d:0}];
+  $("dsDoi").innerHTML=S.doi.map(function(x,i){return '<div><input type="text" id="doi'+i+'" data-doi="'+i+'" value="'+thoat(x.ten)+'" placeholder="'+thoat(t("team",i+1))+'" aria-label="'+thoat(t("team",i+1))+'"><div class="diem" id="diem'+i+'">'+x.d+'</div><div class="hang"><button class="nut phu be" type="button" data-tru="'+i+'" aria-label="−1">−1</button><button class="nut be" type="button" data-cong="'+i+'" aria-label="+1">+1</button></div></div>'}).join("")}
+$("dsDoi").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.cong!==undefined?+b.dataset.cong:+b.dataset.tru;
+  S.doi[i].d+=b.dataset.cong!==undefined?1:-1;$("diem"+i).textContent=S.doi[i].d;ghi()});
+$("dsDoi").addEventListener("input",function(e){var o=e.target;if(o.dataset.doi!==undefined){S.doi[+o.dataset.doi].ten=o.value;ghi()}});
+$("themDoi").addEventListener("click",function(){if(S.doi.length<8){S.doi.push({ten:"",d:0});veDoi();ghi()}});
+$("xoaDiem").addEventListener("click",function(){S.doi.forEach(function(x){x.d=0});veDoi();ghi()});
+
+// ---- Danh sách lớp, tiếng, thẻ ----
+$("moDs").addEventListener("click",function(){$("dsTen").value=dsTen().join("\n");var h=$("hop");if(h.showModal)h.showModal();else h.setAttribute("open","")});
+$("xong").addEventListener("click",function(){var a=$("dsTen").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+  var mau=tenMau();S.mau=!a.length||(a.length===mau.length&&a.every(function(x,i){return x===mau[i]}));S.ten=S.mau?null:a.slice(0,80);S.daGoi=[];nhomHien=null;$("dsNhom").innerHTML="";
+  var h=$("hop");if(h.close)h.close();else h.removeAttribute("open");veGoi();ghi()});
+$("tieng").innerHTML=Object.keys(TEN_TIENG).map(function(k){return '<option value="'+k+'">'+TEN_TIENG[k]+"</option>"}).join("");
+$("tieng").value=S.tieng;
+$("tieng").addEventListener("change",function(){if(EP&&this.value!==EP){S.tieng=this.value;ghi();location.href="../"+this.value+"/";return}S.tieng=this.value;if(S.mau){S.daGoi=[];nhomHien=null;$("dsNhom").innerHTML="";$("tenChon").textContent="?"}veChu();ghi()});
+$("the").addEventListener("click",function(e){var b=e.target.closest("button");if(b)moCc(b.id.slice(2))});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&micBat)tatMic()});
+datGio(S.phut);veChu();moCc(CONG_CU.indexOf(S.cc)>=0?S.cc:"timer");
+</script>
+</body>
+</html>
