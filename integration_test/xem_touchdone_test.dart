@@ -135,6 +135,31 @@ void main() {
     await cho(t, ms);
   }
 
+  /// Cuộn màn đang mở (danh sách đầu tiên) tới khi thấy [f]; màn điện thoại chưa dựng phần dưới nên phải cuộn.
+  Future<void> cuonToi(WidgetTester t, Finder f) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await cho(t, 500);
+    try {
+      final vt = t.state<ScrollableState>(find.byType(Scrollable).first).position;
+      for (var i = 0; i < 40 && f.evaluate().isEmpty && vt.pixels < vt.maxScrollExtent; i++) {
+        vt.jumpTo((vt.pixels + 250).clamp(0, vt.maxScrollExtent).toDouble());
+        await cho(t, 200);
+      }
+    } catch (e) {
+      kq('cuon: LOI ${e.toString().split('\n').first}');
+    }
+    await cho(t, 400);
+  }
+
+  /// Cuộn danh sách đầu tiên của màn về [viTri] (0 = đầu, 1 = cuối).
+  Future<void> cuonVe(WidgetTester t, double viTri) async {
+    try {
+      final vt = t.state<ScrollableState>(find.byType(Scrollable).first).position;
+      vt.jumpTo(vt.maxScrollExtent * viTri);
+    } catch (_) {}
+    await cho(t, 1000);
+  }
+
   Finder nut(String chu) => find.ancestor(of: find.text(chu), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton));
 
   Future<void> mo(WidgetTester t, Widget man) async {
@@ -199,6 +224,9 @@ void main() {
       final xong = await choXong(t, giay: 150);
       kq('hoi_anh: ${xong ? "co tra loi" : "CHUA XONG"}');
       await cho(t, 1500);
+      await chup(t, '13_hoi_anh_cuoi');
+      // Ảnh cho kho: đầu cuộc trò chuyện (ảnh giấy, câu hỏi, phần đầu câu trả lời)
+      await cuonVe(t, 0);
       await chup(t, '12_hoi_anh');
     });
 
@@ -208,18 +236,14 @@ void main() {
       await t.enterText(find.byType(TextField).first, _chuDich[_ngonNgu]!);
       await cho(t, 800);
       await chup(t, '20_dich_truoc');
+      await cuonToi(t, nut(tx('Dịch', 'trGo')));
       await bam(t, nut(tx('Dịch', 'trGo')), ms: 500);
       final xong = await choXong(t, giay: 150);
       kq('dich: ${xong ? "xong" : "CHUA XONG"}');
       await cho(t, 1500);
       await chup(t, '21_dich_xong', giuThongBao: true);
       // Cuộn xuống phần bản dịch
-      try {
-        final sc = find.byType(Scrollable).first;
-        final vt = t.state<ScrollableState>(sc).position;
-        vt.jumpTo(vt.maxScrollExtent);
-      } catch (_) {}
-      await cho(t, 1200);
+      await cuonVe(t, 1);
       await chup(t, '22_dich_ket_qua');
     });
 
