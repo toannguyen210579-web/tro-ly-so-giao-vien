@@ -55,6 +55,11 @@ jobs:
           grep -q "name='vn.vietnamtieudiem.touchdone' versionCode='$SO_BUILD' versionName='$PHIEN_BAN'" /tmp/goi.txt
           grep -q "application-label:'TouchDone'" /tmp/goi.txt
           grep -q "application-label-vi:'Tiện ích số'" /tmp/goi.txt
+          # không xin quyền thừa (kho ảnh, video, nhạc, thông báo)
+          $AAPT dump permissions build/app/outputs/flutter-apk/app-release.apk | tee /tmp/quyen.txt
+          ! grep -E "READ_MEDIA|EXTERNAL_STORAGE|POST_NOTIFICATIONS|BOOT_COMPLETED" /tmp/quyen.txt
+          grep -q "android.permission.CAMERA" /tmp/quyen.txt
+          grep -q "android.permission.RECORD_AUDIO" /tmp/quyen.txt
           jarsigner -verify build/app/outputs/bundle/release/app-release.aab | head -3
           ls -la build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab
       - name: Dung lượng tải về trên từng loại máy (Google Play giới hạn 200 MB)

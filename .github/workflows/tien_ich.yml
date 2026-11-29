@@ -64,6 +64,11 @@ jobs:
           grep -q "name='vn.vietnamtieudiem.touchdone'" /tmp/goi.txt
           grep -q "application-label:'TouchDone'" /tmp/goi.txt
           grep -q "application-label-vi:'Tiện ích số'" /tmp/goi.txt
+          # không xin quyền thừa (kho ảnh, video, nhạc, thông báo)
+          $AAPT dump permissions build/app/outputs/flutter-apk/app-debug.apk | tee /tmp/quyen.txt
+          ! grep -E "READ_MEDIA|EXTERNAL_STORAGE|POST_NOTIFICATIONS|BOOT_COMPLETED" /tmp/quyen.txt
+          grep -q "android.permission.CAMERA" /tmp/quyen.txt
+          grep -q "android.permission.RECORD_AUDIO" /tmp/quyen.txt
           grep -c "scan documents" ios/Runner/Info.plist
           grep -q "Tiện ích số" ios/Runner/vi.lproj/InfoPlist.strings
           grep -c "vi.lproj/InfoPlist.strings" ios/Runner.xcodeproj/project.pbxproj

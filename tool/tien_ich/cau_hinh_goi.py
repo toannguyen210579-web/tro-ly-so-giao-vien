@@ -51,6 +51,17 @@ p = 'android/app/src/main/AndroidManifest.xml'
 if os.path.exists(p):
     s = open(p, encoding='utf-8').read()
     s = re.sub(r'android:label="[^"]*"', 'android:label="@string/app_name"', s, count=1)
+    # TouchDone không dùng nhắc việc, không đọc kho ảnh, nhạc, video chung của máy (chọn ảnh, tệp qua bộ chọn của hệ thống,
+    # tệp lưu trong thư mục riêng của app). Bỏ các quyền do thư viện (open_filex, thông báo) tự thêm, để Google Play
+    # không bắt khai báo quyền ảnh, video và để người dùng không thấy app xin quyền thừa.
+    if 'xmlns:tools=' not in s:
+        s = s.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    bo = ['READ_MEDIA_IMAGES', 'READ_MEDIA_VIDEO', 'READ_MEDIA_AUDIO', 'READ_MEDIA_VISUAL_USER_SELECTED', 'READ_EXTERNAL_STORAGE',
+          'WRITE_EXTERNAL_STORAGE', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM']
+    for q in bo:
+        s = re.sub(r'\s*<uses-permission android:name="android\.permission\.' + q + r'"\s*/>', '', s)
+        if f'android.permission.{q}" tools:node="remove"' not in s:
+            s = s.replace('<application', f'<uses-permission android:name="android.permission.{q}" tools:node="remove"/>\n    <application', 1)
     open(p, 'w', encoding='utf-8').write(s)
     for thu, ten in (('values', TEN), ('values-vi', TEN_VI)):
         os.makedirs(f'android/app/src/main/res/{thu}', exist_ok=True)
