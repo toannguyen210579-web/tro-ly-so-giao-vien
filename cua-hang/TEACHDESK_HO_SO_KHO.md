@@ -15,7 +15,7 @@ Chữ trong hồ sơ là tiếng Anh vì đây là ngôn ngữ chính của tran
 | SKU App Store | teachdesk-001 |
 | Ngôn ngữ chính | English (U.S.) |
 | Danh mục | Education (App Store: phụ là Productivity) |
-| Giá | Miễn phí; gói trả phí thêm sau khi có mã sản phẩm (dự kiến 1,99 USD/tháng, 9,99 USD/năm) |
+| Giá | Miễn phí, không giới hạn tiện ích (người dùng chốt 29/11/2026: làm cho cộng đồng trước). Chỉ Trợ lý AI giới hạn lượt mỗi ngày. Gói trả phí chỉ tính khi lượng dùng AI vượt trần chi tiêu rất nhiều. |
 | Quảng cáo | Không |
 | Quốc gia | Mọi nước, trừ khi kho yêu cầu khai thêm (EU: phải khai tư cách người bán theo DSA; người dùng tự khai) |
 | Email hỗ trợ | hotro.trolysogv@gmail.com |
