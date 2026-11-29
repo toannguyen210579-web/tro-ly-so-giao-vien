@@ -147,6 +147,9 @@ void main() {
       await datTieng(ma);
       var so = 10;
       for (final (k, vi, en) in _o) {
+        // gỡ cây cũ để bỏ màn đã mở ở vòng trước (pumpWidget cùng kiểu giữ nguyên ngăn xếp màn hình)
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 1));
         await t.pumpWidget(_app());
         await t.pumpAndSettle();
         final o = find.byKey(ValueKey('o_$k'));
