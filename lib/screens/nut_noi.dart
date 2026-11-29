@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+import '../quoc_te/quoc_te.dart';
+import 'doc_to_ghi_loi.dart' show maGiongHienTai;
+
+/// Tên app trong Cài đặt của máy (TouchDone trên máy tiếng Việt hiện "Tiện ích số")
+String get _tenCaiDat => tienIch ? 'Tiện ích số' : 'Trợ lý số GV';
 
 /// Nút micro đặt cạnh ô chữ: bấm rồi nói, lời nói thành chữ điền thẳng vào ô [dich]; bấm lần nữa để dừng.
 /// Thầy cô không phải gõ (yêu cầu 24/11/2026 cho Nhắn phụ huynh). Dùng bộ nhận giọng có sẵn của máy.
@@ -62,9 +67,9 @@ class _NutNoiState extends State<NutNoi> {
     if (!mounted) return;
     setState(() => _dangNghe = false);
     if (e.errorMsg.contains('permission')) {
-      _bao('App chưa được dùng micro. Thầy cô vào Cài đặt của máy › Trợ lý số GV, bật Micro và Nhận dạng lời nói.');
+      _bao(tx('App chưa được dùng micro. Thầy cô vào Cài đặt của máy › $_tenCaiDat, bật Micro và Nhận dạng lời nói.', 'micDenied'));
     } else if (e.errorMsg.contains('no_match') || e.errorMsg.contains('speech_timeout')) {
-      _bao('Chưa nghe rõ, thầy cô bấm micro rồi nói lại gần máy hơn.');
+      _bao(tx('Chưa nghe rõ, thầy cô bấm micro rồi nói lại gần máy hơn.', 'tapMic'));
     }
   }
 
@@ -83,15 +88,19 @@ class _NutNoiState extends State<NutNoi> {
     } catch (_) {}
     if (!mounted) return;
     if (!ok) {
-      _bao('Máy chưa cho app dùng micro hoặc nhận giọng nói. Thầy cô vào Cài đặt của máy › Trợ lý số GV để bật.');
+      _bao(tx('Máy chưa cho app dùng micro hoặc nhận giọng nói. Thầy cô vào Cài đặt của máy › $_tenCaiDat để bật.', 'micDenied'));
       return;
     }
     _stt.statusListener = _trangThai;
     _stt.errorListener = _loi;
     if (_ma == null) {
       try {
-        final vi = (await _stt.locales()).where((l) => l.localeId.toLowerCase().startsWith('vi'));
-        _ma = vi.isEmpty ? null : vi.first.localeId;
+        // Nhận giọng theo tiếng đang dùng trong app (bản Việt luôn là tiếng Việt)
+        final muon = maGiongHienTai.toLowerCase().replaceAll('-', '_');
+        final ds = await _stt.locales();
+        final dung = ds.where((l) => l.localeId.toLowerCase().replaceAll('-', '_') == muon);
+        final cung = ds.where((l) => l.localeId.toLowerCase().startsWith(muon.substring(0, 2)));
+        _ma = dung.isNotEmpty ? dung.first.localeId : (cung.isEmpty ? null : cung.first.localeId);
       } catch (_) {}
     }
     _goc = widget.dich.text.trimRight();
@@ -107,7 +116,7 @@ class _NutNoiState extends State<NutNoi> {
       );
     } catch (_) {
       if (mounted) setState(() => _dangNghe = false);
-      _bao('Chưa bật được micro, thầy cô thử lại.');
+      _bao(tx('Chưa bật được micro, thầy cô thử lại.', 'errTry'));
     }
   }
 

@@ -1,9 +1,11 @@
 """Cấu hình đóng gói app phổ thông TouchDone (TIEN_ICH=true): tên, mã gói riêng, câu xin quyền, biểu tượng.
 Gọi từ tool/chuan_bi.sh sau khi đã có thư mục android, ios. Một app, hai tên: nhãn dưới biểu tượng máy tiếng Việt
 là "Tiện ích số", máy khác là "TouchDone" (Android: values-vi/strings.xml; iPhone: vi.lproj/InfoPlist.strings,
-gắn vào dự án Xcode bằng tool/tien_ich/them_tieng_ios.rb khi đóng gói trên máy Mac)."""
+gắn vào dự án Xcode bằng tool/tien_ich/them_tieng_ios.py)."""
 import os
 import re
+import subprocess
+import sys
 
 TEN = 'TouchDone'          # người dùng chốt 29/11/2026
 TEN_VI = 'Tiện ích số'     # nhãn ngắn dưới biểu tượng; tên đầy đủ "Tiện ích số Một chạm" ở trên kho
@@ -43,6 +45,7 @@ if os.path.exists(p):
     s = re.sub(r'PRODUCT_BUNDLE_IDENTIFIER = [A-Za-z0-9.]+?(\.RunnerTests)?;',
                lambda m: 'PRODUCT_BUNDLE_IDENTIFIER = ' + MA_GOI + (m.group(1) or '') + ';', s)
     open(p, 'w', encoding='utf-8').write(s)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'them_tieng_ios.py'), p], check=True)
 
 p = 'android/app/src/main/AndroidManifest.xml'
 if os.path.exists(p):

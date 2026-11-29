@@ -66,6 +66,9 @@ jobs:
           grep -q "application-label-vi:'Tiện ích số'" /tmp/goi.txt
           grep -c "scan documents" ios/Runner/Info.plist
           grep -q "Tiện ích số" ios/Runner/vi.lproj/InfoPlist.strings
+          grep -c "vi.lproj/InfoPlist.strings" ios/Runner.xcodeproj/project.pbxproj
+          grep -c "InfoPlist.strings in Resources" ios/Runner.xcodeproj/project.pbxproj
+          grep -c "PRODUCT_BUNDLE_IDENTIFIER = vn.vietnamtieudiem.touchdone;" ios/Runner.xcodeproj/project.pbxproj
       - uses: actions/upload-artifact@v4
         with:
           name: touchdone-android-dung-thu

@@ -55,7 +55,12 @@ Future<bool> guiChu(String chu, {BuildContext? context}) async {
 /// Chỗ tệp app lưu nằm, nói cho thầy cô biết sau mỗi lần lưu.
 String get noiLuuTep => laQuocTe
     ? tx('', 'savedWhere')
-    : Platform.isIOS
+    : tienIch
+        // TouchDone không có thanh dưới; thư mục trong ứng dụng Tệp mang tên hiện dưới biểu tượng
+        ? (Platform.isIOS
+            ? 'Tệp nằm trong mục Tệp của tôi ở trang chủ, và trong ứng dụng Tệp của máy: Trên iPhone (iPad) › Tiện ích số.'
+            : 'Tệp nằm trong mục Tệp của tôi ở trang chủ.')
+        : Platform.isIOS
         ? 'Tệp nằm trong mục Tệp của tôi của app, và trong ứng dụng Tệp của máy: Trên iPhone (iPad) › Trợ lý số GV.'
         : 'Tệp nằm trong mục Tệp của tôi của app (thanh dưới cùng).';
 
