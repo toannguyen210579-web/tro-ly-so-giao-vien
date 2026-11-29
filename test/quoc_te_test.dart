@@ -385,7 +385,7 @@ void main() {
     expect(find.text(bangChu['es']!['aiErrLimit']!), findsOneWidget);
   });
 
-  testWidgets('Bản miễn phí: quá 3 ô chữ thì báo giới hạn; gói trả phí và bản Việt không bị chặn', (t) async {
+  testWidgets('Không còn giới hạn bản miễn phí: đã có 3 ô chữ vẫn tạo được ô chữ mới', (t) async {
     await t.binding.setSurfaceSize(const Size(390, 844));
     final ba = [
       for (var i = 0; i < 3; i++)
@@ -393,24 +393,14 @@ void main() {
     ];
     SharedPreferences.setMockInitialValues({'o_chu': jsonEncode(ba)});
     GoiQT.laPro = false;
+    expect(GoiQT.coGioiHan, isFalse);
     await t.pumpWidget(RepaintBoundary(key: _khoaAnh, child: const MaterialApp(home: OChuMan())));
     await t.pumpAndSettle();
     expect(find.text('Mine 2'), findsOneWidget);
     await t.tap(find.text('New crossword'));
     await t.pumpAndSettle();
-    expect(find.text('Free version limit'), findsOneWidget);
-    expect(find.textContaining('up to 3 crosswords'), findsOneWidget);
-    await _chup(t, '15_gioi_han_en');
-    await t.tap(find.text('OK'));
-    await t.pumpAndSettle();
-    expect(find.text('Crossword name'), findsNothing);
-
-    GoiQT.laPro = true;
-    await t.tap(find.text('New crossword'));
-    await t.pumpAndSettle();
     expect(find.text('Free version limit'), findsNothing);
     expect(find.text('Crossword name'), findsOneWidget);
-    GoiQT.laPro = false;
   });
 
   testWidgets('Không tràn chữ ở trang chủ với cả 21 thứ tiếng (màn 360×740)', (t) async {

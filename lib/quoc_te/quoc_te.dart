@@ -55,8 +55,11 @@ bool laQuocTe = quocTe;
 /// Chữ dùng chung cho hai bản: bản Việt giữ nguyên câu [vi], bản quốc tế lấy theo [khoa].
 String tx(String vi, String khoa, {Object? n, Object? m}) => laQuocTe ? chu(khoa, n: n, m: m) : vi;
 
-/// Gói của bản quốc tế. Bản miễn phí có giới hạn; gói trả phí (chưa có mua trong app) bỏ giới hạn.
+/// Gói của bản quốc tế. Người dùng chốt 29/11/2026: làm cho cộng đồng trước, bỏ giới hạn của bản miễn phí
+/// (chỉ Trợ lý AI còn giới hạn lượt mỗi ngày, đặt ở máy chủ, vì tốn tiền theo lượt).
+/// Muốn bật lại giới hạn (khi có gói trả phí) thì đặt [coGioiHan] = true.
 class GoiQT {
+  static bool coGioiHan = false;
   static bool laPro = false;
   static const soOChu = 3, soBaiTracNghiem = 3, soTrangPdf = 5;
 
@@ -68,7 +71,7 @@ class GoiQT {
   /// Trả về true nếu được làm tiếp. Bản Việt và gói trả phí luôn được.
   /// Chạm giới hạn của bản miễn phí thì hiện hộp nói rõ giới hạn rồi trả về false.
   static Future<bool> duocPhep(BuildContext context, {required bool trongGioiHan, required String cau}) async {
-    if (!laQuocTe || laPro || trongGioiHan) return true;
+    if (!coGioiHan || !laQuocTe || laPro || trongGioiHan) return true;
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
