@@ -671,3 +671,24 @@ test("TouchDone (td, tddich): hướng dẫn riêng cho mọi người, kèm ng�
   assert.equal(ghi3.claude.at(-1).max_tokens, 4000);
   assert.equal(r5.remaining, 19);
 });
+
+test("Trang chính sách, hỗ trợ của TouchDone: tiếng Anh, tiếng Việt, đủ mục cho kho ứng dụng", async () => {
+  const { env } = moiTruong();
+  const lay = (p) => worker.fetch(new Request("https://x" + p), env, {});
+  for (const [p, lang, chu] of [
+    ["/touchdone/privacy", "en", /Last updated: 29 November 2026[\s\S]*Anthropic[\s\S]*hotro\.trolysogv@gmail\.com/],
+    ["/touchdone/quyen-rieng-tu", "vi", /Cập nhật: 29\/11\/2026[\s\S]*Tiện ích số Một chạm[\s\S]*Anthropic/],
+    ["/touchdone/support", "en", /30 a day[\s\S]*20 pages a day/],
+    ["/touchdone/ho-tro", "vi", /Hỏi AI 30 lượt[\s\S]*20 trang/],
+  ]) {
+    const r = await lay(p);
+    assert.equal(r.status, 200, p);
+    const h = await r.text();
+    assert.match(h, new RegExp('<html lang="' + lang + '">'), p);
+    assert.match(h, chu, p);
+    assert.doesNotMatch(h, /thầy cô/i, p);
+    if (/privacy|quyen/.test(p)) assert.match(h, /<table>/, p + " có bảng");
+  }
+  const cu = await (await lay("/quyen-rieng-tu")).text();
+  assert.match(cu, /<html lang="vi">[\s\S]*Cập nhật: /);
+});

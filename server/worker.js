@@ -1220,13 +1220,13 @@ function mdToHtml(md) {
 
 function page(path) {
   const p = PAGES[path];
-  const html = "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\">" +
+  const html = "<!doctype html><html lang=\"" + (p.lang || "vi") + "\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + p.title + "</title><style>" +
     "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#1f2933;background:#fff}" +
     "h1{font-size:1.6em;color:#0b4f8a}h2{font-size:1.2em;margin-top:1.6em;color:#0b4f8a}" +
     "table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #d5dde5;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef4fa}" +
     "a{color:#0b6bcb}.meta{color:#5b6b7a;font-size:.9em}</style></head><body>" +
-    "<h1>" + p.title + "</h1><p class=\"meta\">Cập nhật: " + p.updated + "</p>" + mdToHtml(p.md) + "</body></html>";
+    "<h1>" + p.title + "</h1><p class=\"meta\">" + (p.lang === "en" ? "Last updated: " : "Cập nhật: ") + p.updated + "</p>" + mdToHtml(p.md) + "</body></html>";
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
 
@@ -1366,5 +1366,142 @@ Xóa dữ liệu không tự hủy gói Pro; thầy cô hủy gói trên Google 
 ## Văn bản liên quan
 - [Điều khoản sử dụng](/dieu-khoan)
 - [Chính sách quyền riêng tư](/quyen-rieng-tu)`,
+  },
+  // ---- App TouchDone (Tiện ích số Một chạm), 29/11/2026: trang cho kho ứng dụng, tiếng Anh và tiếng Việt ----
+  "/touchdone/privacy": {
+    lang: "en",
+    title: "TouchDone Privacy Policy",
+    updated: "29 November 2026",
+    md: String.raw`## 1. Summary
+- TouchDone (Vietnamese name: Tiện ích số Một chạm) is provided by Nguyễn Văn Toàn ("we"), who is responsible for the data described here. [Tiếng Việt](/touchdone/quyen-rieng-tu)
+- **No account, no ads, no third-party analytics or tracking.**
+- **On your device:** Scan to PDF, ID photo, Photo to Word (text recognition) and the files you save. These are not uploaded.
+- **Sent to our server only when you use AI:** what you type, photograph or attach in Ask AI and Translate, so that an AI service can write the answer. We do not keep that content after the answer is returned.
+- We do not sell your data.
+## 2. Data and why we use it
+| Data | Purpose | Where | How long |
+| --- | --- | --- | --- |
+| PDFs, ID photos, Word files, translations and other files you save | The app's tools | Your device | Until you delete them or the app |
+| A random device code created by the app (not linked to your name, phone number or email) | Count free daily AI requests, prevent abuse | Your device and our server | Request counters are deleted after 3 days |
+| IP address | Limit requests per network, prevent abuse | Our server | Deleted after 3 days |
+| Text, photos and PDF pages you send to Ask AI or Translate, and the answers | Write the answer | Passed through our server, not stored; processed by the AI providers in section 3 | Not stored by us |
+| Technical log: time, device code, IP, feature, size of the request | Find errors and abuse | Our server | Up to 7 days |
+| A question and answer you choose to report | Review and improve AI answers | Our server | Up to 90 days |
+| Emails you send to support | Reply and help | hotro.trolysogv@gmail.com | Until resolved, at most 2 years |
+## 3. Who receives data
+Data goes only to the services below, so that the app works. They may process data outside your country.
+| Recipient | What | Why | Their policy |
+| --- | --- | --- | --- |
+| Google (Gemini AI) | Text questions in Ask AI without personal details; no device code or IP | Write the answer; Google may use it to improve its services | [ai.google.dev/gemini-api/terms](https://ai.google.dev/gemini-api/terms) |
+| Backup AI services: Cloudflare Workers AI, Groq, Mistral AI, Z.ai, Hugging Face, Cerebras | Same as Gemini, only when Gemini is busy; no device code or IP | Write the answer | Each provider's website |
+| Web search services: TinyFish, LangSearch, Exa, Tavily, Firecrawl | Text questions that need up-to-date information (prices, news, dates); no device code or IP | Find current information | Each provider's website |
+| Anthropic (Claude AI) | Questions with photos or files, questions that look like they contain personal details, and Translate; no device code or IP | Write the answer or translation | [anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy) |
+| Cloudflare (our server) | Device code, IP, request counters, technical log | Run our server | [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/) |
+| Apple or Google speech services | Your voice, only while you tap the microphone to dictate | Turn speech into text on your phone | [apple.com/legal/privacy](https://www.apple.com/legal/privacy/), [policies.google.com/privacy](https://policies.google.com/privacy) |
+| Google Cloud Text-to-Speech | Text you ask to read aloud in Vietnamese, only if your phone has no Vietnamese voice and the built-in voice is not downloaded yet | Create the audio | [policies.google.com/privacy](https://policies.google.com/privacy) |
+Please do not send passwords, card numbers, ID numbers or health details to Ask AI.
+## 4. Permissions
+The app asks for a permission only when you open a tool that needs it. If you say no, only that tool stops working.
+| Permission | Used for |
+| --- | --- |
+| Camera | Scan documents, ID photos, Photo to Word, photos for Translate and Ask AI |
+| Photos and files | Choose photos and PDF files, save your files |
+| Microphone and speech recognition | Dictation and asking AI by voice, only when you tap the microphone |
+| Internet | Ask AI, Translate |
+The app does not ask for your location, contacts or messages.
+## 5. Your choices and deleting data
+- **On your device:** delete files in My files, or delete the app.
+- **On our server:** email hotro.trolysogv@gmail.com. We delete within 7 working days. Request counters and logs are deleted automatically after 3 to 7 days anyway.
+- You can ask what data we hold, ask us to correct or delete it, or complain, by email. We reply within 7 working days.
+## 6. Security, children, changes, contact
+- **Security:** the connection between the app and our server is encrypted (HTTPS). Keys for AI services are kept on the server, not in the app.
+- **Children:** TouchDone is not directed at children under 13 and we do not knowingly collect data from them.
+- **Changes:** we will post the new version here with a new date. If we start collecting a new kind of data, we will ask for your consent in the app.
+- **Contact:** Nguyễn Văn Toàn · hotro.trolysogv@gmail.com`,
+  },
+  "/touchdone/quyen-rieng-tu": {
+    title: "Chính sách quyền riêng tư – Tiện ích số Một chạm (TouchDone)",
+    updated: "29/11/2026",
+    md: String.raw`## 1. Tóm tắt
+- Ứng dụng "Tiện ích số Một chạm" (tên tiếng Anh TouchDone) do ông Nguyễn Văn Toàn (gọi là "chúng tôi") cung cấp và chịu trách nhiệm xử lý dữ liệu nêu ở đây. [English](/touchdone/privacy)
+- **Không cần tài khoản, không quảng cáo, không dùng dịch vụ phân tích hay theo dõi của bên thứ ba.**
+- **Làm ngay trên máy:** Quét PDF, Ảnh thẻ, Ảnh sang Word (nhận chữ) và các tệp bạn lưu. Không tải lên máy chủ.
+- **Chỉ gửi lên máy chủ khi bạn dùng AI:** chữ bạn gõ, ảnh bạn chụp, tệp bạn đính kèm trong Hỏi AI và Dịch tài liệu, để dịch vụ AI viết câu trả lời. Chúng tôi không lưu các nội dung đó sau khi trả lời.
+- Chúng tôi không bán dữ liệu. Chính sách này áp dụng theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân.
+## 2. Dữ liệu và mục đích
+| Dữ liệu | Mục đích | Nơi lưu | Thời gian lưu |
+| --- | --- | --- | --- |
+| Tệp PDF, ảnh thẻ, tệp Word, bản dịch và các tệp bạn lưu | Các tiện ích của app | Trên máy của bạn | Đến khi bạn xóa tệp hoặc gỡ app |
+| Mã máy ngẫu nhiên do app tạo (không gắn với tên, số điện thoại, email) | Đếm lượt AI miễn phí mỗi ngày, chống lạm dụng | Trên máy và máy chủ | Bộ đếm lượt tự xóa sau 3 ngày |
+| Địa chỉ mạng (IP) | Giới hạn lượt mỗi mạng, chống lạm dụng | Máy chủ | Tự xóa sau 3 ngày |
+| Chữ, ảnh, trang PDF bạn gửi cho Hỏi AI, Dịch tài liệu và câu trả lời | Tạo câu trả lời | Chỉ chuyển qua máy chủ, không lưu; nhà cung cấp AI xử lý theo mục 3 | Không lưu trên máy chủ của chúng tôi |
+| Nhật ký kỹ thuật: thời điểm, mã máy, IP, tính năng, độ dài yêu cầu | Phát hiện lỗi, lạm dụng | Máy chủ | Tối đa 7 ngày |
+| Câu hỏi và câu trả lời bạn bấm "Báo cáo" | Xem xét, cải thiện câu trả lời AI | Máy chủ | Tối đa 90 ngày |
+| Thư bạn gửi email hỗ trợ | Trả lời, hỗ trợ | hotro.trolysogv@gmail.com | Đến khi xử lý xong, tối đa 2 năm |
+## 3. Bên nhận dữ liệu
+Dữ liệu chỉ đến các bên dưới đây để app hoạt động; các bên này có thể xử lý dữ liệu ngoài Việt Nam.
+| Bên nhận | Nhận gì | Để làm gì | Chính sách của họ |
+| --- | --- | --- | --- |
+| Google (AI Gemini) | Câu hỏi bằng chữ trong Hỏi AI không có thông tin cá nhân; không kèm mã máy, IP | Tạo câu trả lời; Google có thể dùng nội dung này để cải thiện dịch vụ | [ai.google.dev/gemini-api/terms](https://ai.google.dev/gemini-api/terms) |
+| Các dịch vụ AI dự phòng: Cloudflare Workers AI, Groq, Mistral AI, Z.ai, Hugging Face, Cerebras | Như dòng Gemini, chỉ khi Gemini bận; không kèm mã máy, IP | Tạo câu trả lời | Chính sách trên trang của từng nhà cung cấp |
+| Dịch vụ tìm trên mạng: TinyFish, LangSearch, Exa, Tavily, Firecrawl | Câu hỏi bằng chữ cần thông tin mới (giá cả, tin tức, ngày tháng); không kèm mã máy, IP | Tìm thông tin mới | Chính sách trên trang của từng nhà cung cấp |
+| Anthropic (AI Claude) | Câu hỏi kèm ảnh, tệp; câu hỏi có dấu hiệu chứa thông tin cá nhân; Dịch tài liệu; không kèm mã máy, IP | Tạo câu trả lời, bản dịch | [anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy) |
+| Cloudflare (máy chủ) | Mã máy, IP, bộ đếm lượt, nhật ký kỹ thuật | Vận hành máy chủ | [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/) |
+| Dịch vụ nhận giọng nói của Apple, Google | Giọng nói của bạn, chỉ khi bạn bấm micro để nói thành chữ | Đổi lời nói thành chữ trên điện thoại | [apple.com/legal/privacy](https://www.apple.com/legal/privacy/), [policies.google.com/privacy](https://policies.google.com/privacy) |
+| Google Cloud Text-to-Speech | Chữ bạn nhờ đọc to bằng tiếng Việt, chỉ khi máy chưa có giọng tiếng Việt và chưa tải giọng cài sẵn | Tạo âm thanh | [policies.google.com/privacy](https://policies.google.com/privacy) |
+Bạn không gửi mật khẩu, số thẻ, số giấy tờ tùy thân, thông tin sức khỏe vào Hỏi AI.
+## 4. Quyền truy cập trên máy
+App chỉ xin quyền khi bạn mở tiện ích cần đến; từ chối thì chỉ tiện ích đó không dùng được.
+| Quyền | Dùng cho |
+| --- | --- |
+| Máy ảnh | Quét giấy tờ, ảnh thẻ, Ảnh sang Word, chụp trang cần dịch hoặc cần hỏi AI |
+| Ảnh và tệp | Chọn ảnh, tệp PDF, lưu tệp của bạn |
+| Micro, nhận giọng nói | Nói thành chữ, hỏi AI bằng giọng nói, chỉ khi bạn bấm micro |
+| Mạng | Hỏi AI, Dịch tài liệu |
+App không xin quyền vị trí, danh bạ hay tin nhắn.
+## 5. Quyền của bạn và cách xóa dữ liệu
+- **Trên máy:** xóa tệp trong Tệp của tôi, hoặc gỡ app.
+- **Trên máy chủ:** gửi email đến hotro.trolysogv@gmail.com, chúng tôi xóa trong 7 ngày làm việc. Bộ đếm lượt và nhật ký cũng tự xóa sau 3 đến 7 ngày.
+- Bạn có quyền biết, xem, yêu cầu sửa, xóa dữ liệu, rút lại đồng ý và khiếu nại qua email; chúng tôi trả lời trong 7 ngày làm việc.
+## 6. Bảo mật, trẻ em, thay đổi, liên hệ
+- **Bảo mật:** kết nối giữa app và máy chủ được mã hóa (HTTPS); khóa dịch vụ AI chỉ nằm trên máy chủ, không nằm trong app.
+- **Trẻ em:** app không dành cho trẻ dưới 13 tuổi và không cố ý thu dữ liệu của trẻ em.
+- **Thay đổi:** bản mới đăng tại đây, ghi ngày cập nhật ở đầu trang; thu thêm loại dữ liệu mới thì xin đồng ý lại trong app.
+- **Liên hệ:** Nguyễn Văn Toàn · hotro.trolysogv@gmail.com`,
+  },
+  "/touchdone/support": {
+    lang: "en",
+    title: "TouchDone Support",
+    updated: "29 November 2026",
+    md: String.raw`## Contact
+- Email: **hotro.trolysogv@gmail.com**. We reply within 3 working days. [Tiếng Việt](/touchdone/ho-tro)
+- When reporting a problem, tell us your phone model, the tool you were using and what happened.
+## Common questions
+- **Do I need an account?** No. Open the app and every tool is on the home screen.
+- **How many AI requests are free?** Ask AI: 30 a day. Translate: 20 pages a day (each text page of about 2,500 characters, each photo or PDF page counts as one). Counts reset at midnight Vietnam time (UTC+7).
+- **Which languages?** The app comes in 21 languages; tap the globe at the top of the home screen. Ask AI answers in the language you write in.
+- **The AI got something wrong.** AI can make mistakes. Tap Report under the answer, and check important facts before you use them.
+- **Where are my files?** In My files on the home screen. On iPhone they are also in the Files app, under On My iPhone › TouchDone.
+- **Do scans and ID photos need internet?** No. Scanning, ID photos and text recognition run on your phone. Only Ask AI and Translate need internet.
+- **Is the ID photo accepted for passports or ID cards?** Rules differ by country and office. Check the requirements of the place you apply to.
+## Policies
+- [Privacy policy](/touchdone/privacy)`,
+  },
+  "/touchdone/ho-tro": {
+    title: "Hỗ trợ – Tiện ích số Một chạm (TouchDone)",
+    updated: "29/11/2026",
+    md: String.raw`## Liên hệ
+- Email: **hotro.trolysogv@gmail.com**. Chúng tôi trả lời trong vòng 3 ngày làm việc. [English](/touchdone/support)
+- Khi báo lỗi, bạn ghi kèm tên điện thoại, tiện ích đang dùng và việc đã xảy ra.
+## Câu hỏi thường gặp
+- **Có cần tài khoản không?** Không. Mở app là thấy mọi tiện ích ở trang chủ.
+- **Mỗi ngày được bao nhiêu lượt AI?** Hỏi AI 30 lượt. Dịch tài liệu 20 trang (mỗi trang chữ khoảng 2.500 ký tự, mỗi ảnh hoặc trang PDF tính một lượt). Lượt làm mới lúc 0 giờ (giờ Việt Nam).
+- **App có những thứ tiếng nào?** 21 thứ tiếng; bấm hình quả địa cầu ở góc trên trang chủ để đổi. Hỏi AI trả lời bằng thứ tiếng bạn hỏi.
+- **AI trả lời sai thì sao?** AI có thể nhầm. Bạn bấm Báo cáo dưới câu trả lời và kiểm tra lại thông tin quan trọng trước khi dùng.
+- **Tệp của tôi nằm ở đâu?** Trong mục Tệp của tôi ở trang chủ. Trên iPhone, tệp còn nằm trong ứng dụng Tệp: Trên iPhone › Tiện ích số.
+- **Quét giấy tờ, ảnh thẻ có cần mạng không?** Không. Quét, ảnh thẻ, nhận chữ làm ngay trên máy; chỉ Hỏi AI và Dịch tài liệu cần mạng.
+- **Ảnh thẻ có dùng làm căn cước, hộ chiếu được không?** Mỗi nơi có yêu cầu riêng, bạn kiểm tra yêu cầu của nơi nộp hồ sơ.
+## Văn bản liên quan
+- [Chính sách quyền riêng tư](/touchdone/quyen-rieng-tu)`,
   },
 };
