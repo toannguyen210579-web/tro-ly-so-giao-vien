@@ -1,0 +1,40 @@
+thời điểm: 2026-11-29 13:20:48
+commit: 753995493cf9b3319a7ca01dbc53149e31f1ff67
+triển khai: success
+thử: success
+--- health
+{"ok":true,"v":1,"week":"2026-W48"}
+--- thử
+ĐẠT health {"ok":true,"v":1,"week":"2026-W48"}
+ĐẠT gửi điểm 900 {"ok":true,"gain":900,"all":{"v":900,"r":1},"week":{"v":900,"r":1}}
+ĐẠT gửi lại ngay bị chặn 20 giây
+ĐẠT điểm gian bị cắt còn 850: 850
+ĐẠT mã người chơi sai bị từ chối
+ĐẠT bảng mọi lúc [{"n":"Anh Toàn","v":900,"me":0},{"n":"Anh Toàn","v":900,"me":0},{"n":"Anh Toàn","v":900,"me":0}] tôi {"v":900,"r":1}
+ĐẠT bảng tuần có tôi
+ĐẠT tên tục bị thay bằng Pilot
+ĐẠT tạo phòng ZUCA
+ĐẠT người 1 là chủ phòng
+ĐẠT hai người nối được
+ĐẠT người 1 thấy người 2 vào
+ĐẠT người 2 thấy danh sách có người 1
+ĐẠT người không phải chủ phòng không bắt đầu được
+ĐẠT chủ phòng bắt đầu trận
+ĐẠT vị trí người 1 tới người 2
+ĐẠT máy bay máy (bot) từ chủ phòng tới người 2
+ĐẠT người 2 bắn trúng bot, chủ phòng nhận
+ĐẠT bot rơi, người 2 được tính 1 lần hạ
+ĐẠT người thường không tự báo bot rơi được
+ĐẠT thắng trận cùng phe [{"pid":"zztestob33g73bevx6av","name":"Bạn 2","k":1,"d":0,"win":true},{"pid":"zztestob4036d5v8k50l","name":"Anh Toàn","k":0,"d":0,"win":true}]
+ĐẠT chủ phòng rời, người 2 thành chủ phòng
+ĐẠT ghép nhanh hai lần vào cùng phòng QC2L3
+ĐẠT phòng công khai tự đếm giờ bắt đầu
+ĐẠT trận tự bắt đầu sau khoảng 9 giây
+ĐẠT tên lửa người 1 trúng người 2
+ĐẠT người 2 rơi: người 1 được 1 hạ
+ĐẠT ping
+ĐẠT phòng 6 người thì người thứ 7 bị báo đầy
+ĐẠT đếm người đang chơi {"players":0,"rooms":0}
+ĐẠT mã phòng không có thì báo không tìm thấy
+TẤT CẢ ĐẠT
+trang game 200 3340308 byte
