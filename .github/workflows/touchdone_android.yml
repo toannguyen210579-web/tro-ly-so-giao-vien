@@ -1,0 +1,72 @@
+name: TouchDone Android phat hanh
+# Bản phát hành Android của app phổ thông TouchDone (Tiện ích số Một chạm): APK cài thử và AAB để tải lên Google Play.
+# Ký bằng khóa tải lên (tool/khoa_thu.jks, như app Việt). Không tự tải lên Google Play.
+on:
+  workflow_dispatch:
+    inputs:
+      so_build:
+        description: "Số build (versionCode)"
+        default: "1"
+  push:
+    branches: [tien-ich]
+    paths: [".github/workflows/touchdone_android.yml"]
+
+permissions:
+  contents: read
+
+env:
+  PHIEN_BAN: "1.0.0"
+  SO_BUILD: ${{ github.event.inputs.so_build || '1' }}
+
+jobs:
+  dong_goi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: bash tool/chuan_bi.sh
+        env:
+          TIEN_ICH: "true"
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      # Kho thư viện Maven đôi khi báo quá tải (429): chờ rồi đóng gói lại, tối đa 3 lần
+      - name: Đóng gói APK, AAB bản phát hành
+        run: |
+          for loai in apk appbundle; do
+            ok=0
+            for i in 1 2 3; do
+              flutter build $loai --release --dart-define=TIEN_ICH=true --build-name=$PHIEN_BAN --build-number=$SO_BUILD && { ok=1; break; }
+              echo "Đóng gói $loai lỗi lần $i, chờ rồi thử lại"; sleep $((i * 60))
+            done
+            [ $ok = 1 ] || exit 1
+          done
+      - name: Kiểm tra mã gói, phiên bản, tên, chữ ký
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | sort -V | tail -1)
+          $AAPT dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^package:|application-label:|application-label-vi:|targetSdkVersion|uses-permission" | tee /tmp/goi.txt
+          grep -q "name='vn.vietnamtieudiem.touchdone' versionCode='$SO_BUILD' versionName='$PHIEN_BAN'" /tmp/goi.txt
+          grep -q "application-label:'TouchDone'" /tmp/goi.txt
+          grep -q "application-label-vi:'Tiện ích số'" /tmp/goi.txt
+          jarsigner -verify build/app/outputs/bundle/release/app-release.aab | head -3
+          ls -la build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab
+      - name: Dung lượng tải về trên từng loại máy (Google Play giới hạn 200 MB)
+        run: |
+          curl -sL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bt.jar build-apks --bundle=build/app/outputs/bundle/release/app-release.aab --output=thu.apks
+          java -jar bt.jar get-size total --apks=thu.apks --dimensions=ABI
+      - uses: actions/upload-artifact@v4
+        with:
+          name: touchdone-android-cai-thu
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: touchdone-google-play-aab
+          path: build/app/outputs/bundle/release/app-release.aab
