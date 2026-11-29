@@ -56,7 +56,10 @@ Future<void> datTieng(String ma) async {
 
 /// Lấy chữ theo khóa; thiếu thì lấy tiếng Anh; [n] thay vào chỗ {n}.
 String chu(String khoa, {Object? n, Object? m, String? ma}) {
-  var s = bangChu[ma ?? tieng.value]?[khoa] ?? bangChu['en']![khoa] ?? khoa;
+  final t = ma ?? tieng.value;
+  // Số đếm bằng 1: câu số ít của đúng tiếng đó nếu có ("1 page", không phải "1 pages")
+  final mot = n == 1 ? bangChuMot[t]?[khoa] : null;
+  var s = mot ?? bangChu[t]?[khoa] ?? bangChu['en']![khoa] ?? khoa;
   if (n != null) s = s.replaceAll('{n}', '$n');
   if (m != null) s = s.replaceAll('{m}', '$m');
   return s;

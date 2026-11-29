@@ -422,4 +422,18 @@ void main() {
       expect(t.takeException(), isNull, reason: ma);
     }
   });
+
+  test('Số đếm bằng 1 dùng câu số ít của đúng tiếng đó', () {
+    expect(chu('pagesCount', n: 1, ma: 'en'), '1 page');
+    expect(chu('pagesCount', n: 3, ma: 'en'), '3 pages');
+    expect(chu('savePdf', n: 1, ma: 'de'), 'Als PDF speichern (1 Seite)');
+    expect(chu('pagesCount', n: 1, ma: 'ru'), 'Страниц: 1');
+    expect(chu('pagesCount', n: 1, ma: 'ja'), bangChu['ja']!['pagesCount']!.replaceAll('{n}', '1'));
+    for (final e in bangChuMot.entries) {
+      for (final k in e.value.keys) {
+        expect(bangChu['en']!.containsKey(k), true, reason: '${e.key}/$k');
+        expect(e.value[k]!.contains('{n}'), false, reason: '${e.key}/$k');
+      }
+    }
+  });
 }

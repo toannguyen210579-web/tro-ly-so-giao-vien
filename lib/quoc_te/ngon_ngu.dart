@@ -6244,3 +6244,49 @@ const bangChu = <String, Map<String, String>>{
     "uploadFile": "Upload a file (PDF, Word, image)",
   },
 };
+
+/// Câu khi số đếm bằng 1: mã tiếng → khóa → chữ (tiếng không có số ít riêng thì không ghi).
+const bangChuMot = <String, Map<String, String>>{
+  "en": {
+    "pagesCount": "1 page",
+    "savePdf": "Save as PDF (1 page)",
+    "errSkipped": "1 image could not be opened and was skipped.",
+    "printSheet": "Print sheet 10 × 15 cm · 1 photo",
+  },
+  "es": {
+    "pagesCount": "1 página",
+    "savePdf": "Guardar como PDF (1 página)",
+    "errSkipped": "No se pudo abrir 1 imagen y se omitió.",
+    "printSheet": "Hoja de impresión 10 × 15 cm · 1 foto",
+  },
+  "pt": {
+    "pagesCount": "1 página",
+    "savePdf": "Guardar como PDF (1 página)",
+    "errSkipped": "Não foi possível abrir 1 imagem; foi ignorada.",
+    "printSheet": "Folha de impressão 10 × 15 cm · 1 foto",
+  },
+  "fr": {
+    "pagesCount": "1 page",
+    "savePdf": "Enregistrer en PDF (1 page)",
+    "errSkipped": "1 image n'a pas pu être ouverte et a été ignorée.",
+    "printSheet": "Planche 10 × 15 cm · 1 photo",
+  },
+  "de": {
+    "pagesCount": "1 Seite",
+    "savePdf": "Als PDF speichern (1 Seite)",
+    "errSkipped": "1 Bild konnte nicht geöffnet werden und wurde übersprungen.",
+    "printSheet": "Druckbogen 10 × 15 cm · 1 Foto",
+  },
+  "it": {
+    "pagesCount": "1 pagina",
+    "savePdf": "Salva come PDF (1 pagina)",
+    "errSkipped": "1 immagine non è stata aperta ed è stata saltata.",
+    "printSheet": "Foglio di stampa 10 × 15 cm · 1 foto",
+  },
+  "ro": {
+    "pagesCount": "1 pagină",
+    "savePdf": "Salvează ca PDF (1 pagină)",
+    "errSkipped": "1 imagine nu a putut fi deschisă și a fost omisă.",
+    "printSheet": "Coală de tipărit 10 × 15 cm · 1 fotografie",
+  },
+};

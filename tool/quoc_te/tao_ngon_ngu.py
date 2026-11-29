@@ -13,5 +13,14 @@ for k in N:
     ra += [f'    {chuoi(a)}: {chuoi(b)},' for a, b in T[k].items()]
     ra.append('  },')
 ra += ['};', '']
+# Câu riêng khi số đếm là 1 (tiếng có số ít, số nhiều): chỉ tiếng nào có thì dùng, không bắt đủ mọi tiếng
+M = d.get('M', {})
+ra += ['/// Câu khi số đếm bằng 1: mã tiếng → khóa → chữ (tiếng không có số ít riêng thì không ghi).',
+       'const bangChuMot = <String, Map<String, String>>{']
+for k, ds in M.items():
+    ra.append(f'  {chuoi(k)}: {{')
+    ra += [f'    {chuoi(a)}: {chuoi(b)},' for a, b in ds.items()]
+    ra.append('  },')
+ra += ['};', '']
 open(os.path.join(goc, '..', '..', 'lib', 'quoc_te', 'ngon_ngu.dart'), 'w', encoding='utf-8').write('\n'.join(ra))
 print('số tiếng', len(N), '| số khóa', len(T['en']))
