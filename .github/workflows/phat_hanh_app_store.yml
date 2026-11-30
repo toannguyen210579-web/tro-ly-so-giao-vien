@@ -1,0 +1,117 @@
+name: Phat hanh App Store
+# Phát hành phiên bản đã được Apple duyệt (PENDING_DEVELOPER_RELEASE) lên App Store.
+# Thêm 30/11/2026: Apple duyệt xong 0.4.0 (12), người dùng nhắn "phát hành".
+# Chỉ phát hành thật khi chạy tay với ô xac_nhan = phathanh; để trống thì chỉ kiểm tra.
+on:
+  push:
+    branches: [noi-may-chu]
+    paths: [".github/workflows/phat_hanh_app_store.yml"]
+  workflow_dispatch:
+    inputs:
+      phien_ban:
+        description: "Số phiên bản"
+        default: "0.4.0"
+      so_build:
+        description: "Số build phải đang gắn ở trang phiên bản"
+        default: "12"
+      xac_nhan:
+        description: "Gõ phathanh để phát hành thật (để trống thì chỉ kiểm tra)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Cài thư viện ký JWT
+        run: pip install --quiet pyjwt cryptography
+      - name: Kiểm tra và phát hành
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: 4J84ST68KM
+          ASC_ISSUER_ID: adfaa10b-1308-4779-8c38-1729ecad72df
+          APP_ID: "6838612892"
+          PHIEN_BAN: ${{ github.event.inputs.phien_ban || '0.4.0' }}
+          SO_BUILD: ${{ github.event.inputs.so_build || '12' }}
+          XAC_NHAN: ${{ github.event.inputs.xac_nhan || '' }}
+        shell: python
+        run: |
+          import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+          import jwt
+
+          KEY = os.environ["ASC_KEY_P8"]
+          if not KEY.strip():
+              print("::error::Chưa có secret ASC_KEY_P8"); sys.exit(1)
+          KID, ISS, APP = os.environ["ASC_KEY_ID"], os.environ["ASC_ISSUER_ID"], os.environ["APP_ID"]
+          VER, BUILD, GUI = os.environ["PHIEN_BAN"], os.environ["SO_BUILD"], os.environ["XAC_NHAN"].strip() == "phathanh"
+          BASE = "https://api.appstoreconnect.apple.com"
+
+          def bao(msg):
+              print(f"::notice title=Phát hành App Store::{msg}")
+
+          def token():
+              now = int(time.time())
+              return jwt.encode({"iss": ISS, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
+                                KEY, algorithm="ES256", headers={"kid": KID, "typ": "JWT"})
+
+          def api(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(BASE + path, data=data, method=method,
+                                           headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      raw = r.read()
+                      return r.status, (json.loads(raw) if raw else {})
+              except urllib.error.HTTPError as e:
+                  raw = e.read()
+                  try:
+                      js = json.loads(raw)
+                  except Exception:
+                      js = {"raw": raw.decode(errors="replace")[:800]}
+                  return e.code, js
+
+          def loi(js):
+              out = []
+              for x in js.get("errors", []):
+                  s = f"{x.get('code')}: {x.get('detail')}"
+                  for k in (x.get("meta") or {}).get("associatedErrors", {}).values():
+                      s += " | " + "; ".join(f"{y.get('code')}: {y.get('detail')}" for y in k)
+                  out.append(s)
+              return " || ".join(out) or str(js)[:500]
+
+          def can(st, js, viec):
+              if st not in (200, 201, 204):
+                  print(f"::error::{viec}: HTTP {st} {loi(js)}"); sys.exit(1)
+
+          st, js = api("GET", f"/v1/apps/{APP}/appStoreVersions?" + urllib.parse.urlencode(
+              {"filter[versionString]": VER, "filter[platform]": "IOS", "limit": 5}))
+          can(st, js, "Tìm phiên bản")
+          if not js["data"]:
+              print(f"::error::Không thấy phiên bản {VER}"); sys.exit(1)
+          ver = js["data"][0]
+          tt = ver["attributes"].get("appVersionState") or ver["attributes"].get("appStoreState")
+          bao(f"Phiên bản {VER}: {tt}")
+          st, r = api("GET", f"/v1/appStoreVersions/{ver['id']}/build?fields[builds]=version")
+          can(st, r, "Đọc bản đã gắn")
+          bv = (r.get("data") or {}).get("attributes", {}).get("version")
+          bao(f"Bản đã gắn: ({bv})")
+          if bv != BUILD:
+              print(f"::error::Bản đang gắn ({bv}) không phải ({BUILD}): dừng"); sys.exit(1)
+          if tt in ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "PROCESSING_FOR_DISTRIBUTION"):
+              bao("Đã phát hành rồi."); sys.exit(0)
+          if tt != "PENDING_DEVELOPER_RELEASE":
+              print(f"::error::Chưa ở trạng thái chờ phát hành ({tt}): dừng"); sys.exit(1)
+          if not GUI:
+              bao("Chỉ kiểm tra (ô xac_nhan chưa ghi phathanh): chưa phát hành."); sys.exit(0)
+          st, js = api("POST", "/v1/appStoreVersionReleaseRequests", {"data": {"type": "appStoreVersionReleaseRequests",
+                       "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+          can(st, js, "Phát hành")
+          bao("ĐÃ GỬI LỆNH PHÁT HÀNH")
+          time.sleep(10)
+          st, js = api("GET", f"/v1/appStoreVersions/{ver['id']}")
+          if st == 200:
+              a = js["data"]["attributes"]
+              bao(f"Phiên bản {VER} giờ là: {a.get('appVersionState') or a.get('appStoreState')}")
