@@ -1,0 +1,47 @@
+name: TeachDesk anh gioi thieu App Store
+
+# Chụp app thật (tiếng Anh) ở cỡ iPhone 6,3 inch và iPad 13 inch bằng test/anh_kho_qt_test.dart, ghép chữ giới thiệu
+# bằng tool/quoc_te/anh_kho.py, rồi đẩy lên nhánh anh-kho-teachdesk để xem lại trước khi tải lên Apple.
+# KHÔNG tải lên App Store Connect (việc đó do anh_app_store.yml làm). Thêm 1/12/2026.
+on:
+  push:
+    branches: [ban-quoc-te]
+    paths:
+      - ".github/workflows/teachdesk_anh_kho.yml"
+      - "test/anh_kho_qt_test.dart"
+      - "tool/quoc_te/anh_kho.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  anh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Chuẩn bị cấu hình bản quốc tế
+        run: bash tool/chuan_bi.sh
+        env:
+          QUOC_TE: "true"
+      - run: flutter pub get
+      - name: Chụp app ở cỡ iPhone và iPad
+        run: flutter test test/anh_kho_qt_test.dart --dart-define=QUOC_TE=true
+      - name: Ghép chữ giới thiệu
+        run: |
+          pip install --quiet pillow
+          for l in iphone ipad; do
+            mkdir -p build/kho/$l
+            python3 tool/quoc_te/anh_kho.py build/anh_kho/$l build/kho/$l $l
+          done
+      - name: Đẩy ảnh lên nhánh anh-kho-teachdesk
+        run: |
+          mkdir -p /tmp/out && cp -r build/kho /tmp/out/kho && cp -r build/anh_kho /tmp/out/chup
+          cd /tmp/out && git init -q -b anh-kho-teachdesk && git add . \
+            && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Ảnh kho TeachDesk (${GITHUB_SHA::7})" \
+            && git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" anh-kho-teachdesk

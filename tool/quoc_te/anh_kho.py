@@ -1,4 +1,4 @@
-"""Dựng ảnh giới thiệu TeachDesk cho App Store từ ảnh chụp của máy kiểm tra (nhánh anh-quoc-te).
+"""Dựng ảnh giới thiệu TeachDesk cho App Store từ ảnh chụp của test/anh_kho_qt_test.dart (build/anh_kho/<loai>).
 Chạy: python3 tool/quoc_te/anh_kho.py <thư mục ảnh chụp> <thư mục ra> [iphone|ipad]
 iPhone 6,3 inch: 1206 x 2622. iPad 13 inch: 2064 x 2752."""
 import sys
@@ -8,13 +8,16 @@ VAO, RA = sys.argv[1], sys.argv[2]
 LOAI = sys.argv[3] if len(sys.argv) > 3 else 'iphone'
 W, H = (1206, 2622) if LOAI == 'iphone' else (2064, 2752)
 PHONG = 'assets/fonts/BeVietnamPro-Bold.ttf'
+# Bộ ảnh nộp App Store (1/12/2026): chụp bằng test/anh_kho_qt_test.dart (app thật, tiếng Anh, cỡ iPhone và iPad).
 BO = [
-    ('01_trang_chu_en', 'Your classroom\ntools in one app'),
-    ('04_goi_ten_en', 'Pick a student\nat random'),
-    ('05_chia_nhom_en', 'Make groups\nin one tap'),
-    ('11_gio_the_en', 'Read the whole class\nwith answer cards'),
-    ('06_diem_danh_en', 'Take attendance\nin seconds'),
-    ('03_dong_ho_en', 'A big timer\nfor the big screen'),
+    ('01_home', 'Your classroom\ntools in one app'),
+    ('02_ai', 'AI writes quizzes,\nplans and feedback'),
+    ('03_picker', 'Pick a student\nat random'),
+    ('04_groups', 'Make groups\nin one tap'),
+    ('05_attendance', 'Take attendance\nin seconds'),
+    ('06_timer', 'A big timer\nfor the whole class'),
+    ('07_crossword', 'Crosswords\nfor fun review'),
+    ('08_cards', 'Check every answer\nwith answer cards'),
 ]
 
 

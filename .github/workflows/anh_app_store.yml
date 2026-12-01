@@ -5,6 +5,9 @@ name: Anh App Store (tai len qua API)
 on:
   workflow_dispatch:
     inputs:
+      app_id:
+        description: "Apple ID của app (6838612892 = Trợ lý số GV; 6840301876 = TeachDesk)"
+        default: "6838612892"
       phien_ban:
         description: "Số phiên bản trên App Store Connect"
         default: "0.4.0"
@@ -39,7 +42,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: 4J84ST68KM
           ASC_ISSUER_ID: adfaa10b-1308-4779-8c38-1729ecad72df
-          APP_ID: "6838612892"
+          APP_ID: ${{ github.event.inputs.app_id || '6838612892' }}
           PHIEN_BAN: ${{ github.event.inputs.phien_ban || '0.4.0' }}
           LOAI: ${{ github.event.inputs.loai || 'APP_IPAD_PRO_3GEN_129' }}
           THU_MUC: ${{ github.event.inputs.thu_muc || 'cua-hang/anh-ipad' }}
