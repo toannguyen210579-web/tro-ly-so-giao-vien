@@ -32,9 +32,9 @@ const _quiz = 'Quiz: Photosynthesis (Grade 6)\n\n'
     'ANSWER KEY: 1B, 2C, 3A, 4B';
 
 Future<void> _napPhong() async {
-  // TroLyApp không đặt phông riêng: máy thử dùng tên phông mặc định "Roboto", nạp Be Vietnam Pro vào tên đó
-  // để chữ hiện thật (không thành ô vuông).
-  for (final ten in ['Roboto', 'BVP']) {
+  // TroLyApp không đặt phông riêng (trên máy thật là phông hệ thống). Máy thử vẽ chữ không ghi phông bằng phông
+  // "FlutterTest" (ô vuông): nạp Be Vietnam Pro vào các tên đó để chữ hiện thật.
+  for (final ten in ['FlutterTest', 'Roboto', 'BVP']) {
     final l = FontLoader(ten);
     for (final f in ['BeVietnamPro-Regular.ttf', 'BeVietnamPro-Bold.ttf']) {
       final b = File('assets/fonts/$f').readAsBytesSync();
@@ -82,7 +82,10 @@ void main() {
         await t.pumpAndSettle();
       }
 
-      await t.binding.setSurfaceSize(kich);
+      // Đặt đúng cỡ màn (MediaQuery lấy từ view): iPad rộng 1032 thì app tự dùng khung một cột 800 như máy thật
+      t.view.physicalSize = kich * tile;
+      t.view.devicePixelRatio = tile;
+      addTearDown(t.view.reset);
       SharedPreferences.setMockInitialValues({'qt_lop': _lop});
       tieng.value = 'en';
       laQuocTe = true;
