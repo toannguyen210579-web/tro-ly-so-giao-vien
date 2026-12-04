@@ -105,6 +105,8 @@ jobs:
           $AAPT dump badging build/app/outputs/flutter-apk/app-release.apk | grep -E "^package:|targetSdkVersion|sdkVersion|uses-permission" || true
           ls -la build/app/outputs/bundle/release/
           jarsigner -verify build/app/outputs/bundle/release/app-release.aab | head -3
+          # Google Play chặn bản có quyền đọc toàn bộ ảnh, video (4/12/2026)
+          if $AAPT dump permissions build/app/outputs/flutter-apk/app-release.apk | grep -E "READ_MEDIA_(IMAGES|VIDEO|AUDIO)"; then echo "Bản đóng gói còn quyền đọc ảnh, video"; exit 1; fi
       - name: Dung lượng tải về trên từng loại máy (Google Play giới hạn 200 MB)
         run: |
           curl -sL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar

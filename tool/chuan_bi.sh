@@ -195,6 +195,33 @@ s = s.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfi
 open(p, 'w', encoding='utf-8').write(s)
 PY
 fi
+# Google Play (4/12/2026): bản 12 bị chặn vì có quyền READ_MEDIA_IMAGES, READ_MEDIA_VIDEO do thư viện
+# (open_filex…) tự thêm. App chỉ chọn từng ảnh bằng bộ chọn ảnh của hệ thống và mở tệp của chính app,
+# không cần quyền đọc toàn bộ ảnh, video, âm thanh: gỡ hẳn các quyền này khỏi bản đóng gói.
+MF=android/app/src/main/AndroidManifest.xml
+if [ -f "$MF" ] && ! grep -q 'READ_MEDIA_IMAGES" tools:node="remove"' "$MF"; then
+  /usr/bin/env python3 - "$MF" <<'PY2'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+if 'xmlns:tools=' not in s:
+    s=s.replace('<manifest xmlns:android="http://schemas.android.com/apk/res/android"', '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools"', 1)
+go=''.join(f'    <uses-permission android:name="android.permission.{q}" tools:node="remove"/>\n' for q in ['READ_MEDIA_IMAGES','READ_MEDIA_VIDEO','READ_MEDIA_AUDIO','READ_MEDIA_VISUAL_USER_SELECTED'])
+s=s.replace('<application', go+'    <application', 1)
+open(p,'w',encoding='utf-8').write(s)
+PY2
+fi
+
+# Trang App Store ghi đúng ngôn ngữ Tiếng Việt (bản 12 hiện "EN English" vì gói chưa khai ngôn ngữ).
+PLIST=ios/Runner/Info.plist
+if [ -f "$PLIST" ] && ! grep -q CFBundleLocalizations "$PLIST"; then
+  /usr/bin/env python3 - "$PLIST" <<'PY2'
+import sys, re
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+s=re.sub(r'(<key>CFBundleDevelopmentRegion</key>\s*<string>)[^<]*(</string>)', r'\g<1>vi\g<2>', s)
+i=s.rfind('</dict>'); s=s[:i]+'\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>vi</string>\n\t</array>\n'+s[i:]
+open(p,'w',encoding='utf-8').write(s)
+PY2
+fi
 echo "Da chuan bi xong."
 
 # ML Kit nhận chữ: chỉ dùng bộ chữ Latin, báo R8 bỏ qua các bộ chữ không cài.
