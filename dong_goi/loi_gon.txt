@@ -1,8 +1,8 @@
 ##### kich_hoat.log
-33:[Licensing::Module] Successfully launched the LicensingClient (PId: 32)
-42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.03s, handshake: 0.00s)
+33:[Licensing::Module] Successfully launched the LicensingClient (PId: 33)
+42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.57s, validation: 0.06s, handshake: 0.00s)
 45:[Licensing::Client] Successfully updated the access token
-46:[Licensing::Module] Successfully updated the access token VOvkqEy2gi...
+46:[Licensing::Module] Successfully updated the access token sSENV9O4D0...
 47:[Licensing::Client] Successfully processed license management request
 48:[Licensing::Module] Successfully activated the entitlement license
 50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
@@ -10,7 +10,7 @@
 54:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
 ##### unity_1.log
 31:[Licensing::Module] Successfully launched the LicensingClient (PId: 89)
-40:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
+40:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.06s, handshake: 0.00s)
 43:[Licensing::Module] Error: Access token is unavailable; failed to update
 44:[Licensing::Client] Error: Code 500 while processing request (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
 45:[Licensing::Client] Error: Code 500 while updating license in client (status: Unable to update licenses. Errors: No ULF license found.,Token not found in cache)
@@ -19,9 +19,9 @@
 50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
 ##### unity_2.log
 33:[Licensing::Module] Successfully launched the LicensingClient (PId: 144)
-42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.04s, handshake: 0.00s)
+42:[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.05s, handshake: 0.00s)
 45:[Licensing::Client] Successfully updated the access token
-46:[Licensing::Module] Successfully updated the access token 6zkKulgtiR...
+46:[Licensing::Module] Successfully updated the access token BhZOMKagFq...
 47:[Licensing::Client] Successfully processed license management request
 48:[Licensing::Module] Successfully activated the entitlement license
 50:[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
