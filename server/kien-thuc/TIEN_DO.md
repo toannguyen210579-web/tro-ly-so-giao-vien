@@ -4,7 +4,7 @@ Việc thường trực (người dùng chốt 20/11/2026): tìm và nạp tất
 
 Cách nạp: thêm tệp .txt vào thư mục này, thêm một dòng vào ds.json (`so` không được trùng, trùng sẽ ghi đè), đẩy lên nhánh noi-may-chu. Máy GitHub chạy nap_ci.mjs sau mỗi lần triển khai; nhật ký in "Trên máy chủ có N văn bản".
 
-## Đã nạp (120 mục trong ds.json, tính cả văn bản Đảng; 30/11/2026)
+## Đã nạp (125 mục trong ds.json, tính cả văn bản Đảng; 05/12/2026)
 - Luật Nhà giáo 73/2025/QH15 (2 phần)
 - Nghị định 93/2026/NĐ-CP hướng dẫn Luật Nhà giáo (Điều 1–26, phụ lục)
 - VBHN 04/VBHN-BGDĐT dạy thêm, học thêm
@@ -73,9 +73,11 @@ Cách nạp: thêm tệp .txt vào thư mục này, thêm một dòng vào ds.js
 - TT 92/2026/TT-BGDĐT ngày 30/10/2026 công nhận chứng chỉ trong hệ thống giáo dục quốc dân (nguyên văn Điều 1–15, chuyển chữ từ bản ký số datafiles 2026/11/92-bgddt.signed.pdf; hiệu lực 15/12/2026; Phụ lục I, II chỉ tóm tắt) (29/11)
 - Quy chế thi chọn HSG quốc gia TT 17/2023/TT-BGDĐT theo Văn bản hợp nhất 05/VBHN-BGDĐT ngày 29/10/2025 (gộp TT 23/2025), đã cập nhật các khoản TT 88/2026 thay: nguyên văn Điều 1–5, 11–13, 24, 32–35, 42, 45, 47 (luatvietnam mã 421953). Chưa chép Điều 6–10, 14–23, 25–31, 36–41, 43, 44, 46 (30/11)
 - NĐ 368/2026/NĐ-CP phần 2: nguyên văn Điều 28, 30, 31, 43, 51, 54, 61 (hồ sơ khen thưởng cấp Nhà nước, công khai, tiền thưởng Huân chương) (30/11)
+- TT 99/2026/TT-BGDĐT ngày 30/11/2026 chế độ làm việc giáo viên phổ thông, dự bị đại học (nguyên văn, chuyển chữ từ bản ký số datafiles 2026/12/99-bgddt.signed.pdf; hiệu lực 30/11/2026, thay TT 05/2025; sửa TT 11/2026 Điều 7, 8; bãi bỏ khoản 8 Điều 11 TT 12/2025). Đã ghi HẾT HIỆU LỰC vào 2 tệp TT 05/2025 (05/12)
+- TT 100/2026/TT-BGDĐT ngày 30/11/2026 định mức số lượng người làm việc (TÓM TẮT theo GDVN, Công lý; thay TT 19/2023, 20/2023) (05/12)
 
 ## Còn phải làm (theo thứ tự)
-3. Theo dõi dự thảo chế độ làm việc giáo viên phổ thông (thay TT 05/2025) khi ban hành thì nạp (22/11: chưa thấy ban hành)
+3. (05/12) Đã nạp TT 99/2026. CÒN: nguyên văn TT 100/2026/TT-BGDĐT (bản chụp 25 trang đính kèm bài GDVN post264429, cdn.giaoduc.net.vn/files/.../tt-100-quy-dinh-dinh-muc-so-luong-nguoi-lam-viec.pdf; máy đám mây không tải được, datafiles chưa có 2026/12/100-bgddt.signed.pdf – thử lại datafiles), nhất là Điều 4 (học sinh/lớp theo vùng), định mức tiểu học, THPT, PTDTNT, mầm non
 7. TT 94/2026: Phụ lục I (mầm non), III (GDTX), VI (biểu mẫu) nếu cần; nguyên văn ở luatvietnam.vn ...-455513-d1.html
 9. (Đã nạp NĐ 234/2026 kỷ luật viên chức, NĐ 233/2026 đánh giá viên chức; 30/11 đã nạp NĐ 368 phần 2: Điều 28, 30, 31, 43, 51, 54, 61.) Còn: kỷ luật riêng nhà giáo theo Luật Nhà giáo (nếu có văn bản); NĐ 233 Chương II nguyên văn nếu cần. NĐ 368/2026: còn thiếu Điều 6–25 (Cờ thi đua Chính phủ, tiêu chuẩn Huân chương), 29, 32–40, 42, 44–50 (quỹ thi đua), 55, 56, 58–60 ( nguyên văn ở luatvietnam.vn ...-448787-d1.html)
 10. NĐ 232/2026: chép Phụ lục II, III (danh mục vị trí việc làm và bậc nghề nghiệp, có dòng ngành giáo dục, tư vấn học sinh) – bảng bản chụp cần tách ô bằng OpenCV; hoatieu.vn có bài "Danh mục vị trí việc làm giáo dục theo NĐ 232"
@@ -119,11 +121,14 @@ Mỗi tối nạp 2 văn bản công tác Đảng và 2 văn bản giáo dục (
 - (29/11) Quy định 221-QĐ/TW ngày 05/10/2026 của Bộ Chính trị về trách nhiệm đảng viên đang công tác đối với tổ chức đảng và Nhân dân nơi cư trú (nguyên văn kèm 2 mẫu phiếu, luatvietnam mã 450432; hiệu lực từ ngày ký, thay QĐ 213-QĐ/TW)
 - Đã xét và KHÔNG nạp (văn bản nội bộ, văn bản của Tỉnh uỷ, văn bản đến, công văn hành chính): các QĐ/CTr/KH/CV/BC của Tỉnh uỷ Đắk Lắk, Ban Tổ chức Tỉnh uỷ, đảng uỷ cấp dưới; thông báo kết luận 157, 164, 165, 166-TB/VPTW; công văn 2065, 2797-CV/BTCTW, 417-CV/UBKTTW, 568, 657, 1225-CV/BTGTW, CV 2604 Học viện CTQG; Hướng dẫn 05-HD/BTCTW 2026 (lương diện BCT, BBT quản lý); kế hoạch tổ chức hội nghị 15, 17, 43-KH/BTGTW; QĐ 360-QĐ/TW (đã bị thay bởi QĐ 222-QĐ/TW); hồ sơ di tích
 
+- (05/12) Điều lệ Đảng 2011 (2 phần, nguyên văn theo luatvietnam mã 175476; Đại hội XIV chưa sửa đổi, đang nghiên cứu sửa để trình Đại hội XV)
+- (05/12) Quy định 212-QĐ/TW phần 4 nguyên văn Điều 8–15 (kỷ luật tổ chức đảng)
+
 Còn phải làm (theo thứ tự):
 2. (Đã nạp đủ 208 trừ Chương IV; đã nạp HD 02-HD/TW.) Nếu cần: đối chiếu lại phần 3–5 của 208 với nguyên văn luatvietnam.vn ...-441932-d6.html bằng trình duyệt
-3. (Đã nạp QĐ 212 phần 1, 2, 3 và HD 03-HD/UBKTTW.) Nếu cần: QĐ 212 các điều còn lại (Điều 8–25, 35–43, 45–51, 55, 57, 58), luatvietnam.vn mã 446604 (trang ...-446604-d11.html có nguyên văn)
+3. (Đã nạp QĐ 212 phần 1–4 và HD 03-HD/UBKTTW.) Tiếp: QĐ 212 các điều còn lại (Điều 16–25, 35–43, 45–51, 55, 57, 58), luatvietnam.vn mã 446604 (trang ...-446604-d11.html có nguyên văn)
 4. (Đã nạp HD 42, HD 09-HD/BTCTW sinh hoạt tổ đảng.)
 5. (Đã nạp CV 2772, QĐ 227-QĐ/TW, QĐ 221-QĐ/TW 29/11; QĐ 366 phần 1, 2 ngày 30/11.) Nếu cần: điểm b tiết 1.4 Điều 12 QĐ 227 từ bản ảnh hcc.nghean bài 2825 (trang khoảng 15–16); QĐ 366 Phụ lục 1, 3, 5; HD 43-HD/BTCTW, HD 02-HD/BTCTW 2026
-6. Điều lệ Đảng (Đại hội XI, 2011; Đại hội XIV chưa sửa đổi) — nguyên văn, chia phần
+6. (Đã nạp Điều lệ Đảng 05/12.)
 7. Quy định về thể thức văn bản Đảng 399-QĐ/TW và Hướng dẫn 05-HD/VPTW (phần dùng cho chi bộ)
 8. Hướng dẫn thực hiện Quy định 207-QĐ/TW; quy định về chuyển sinh hoạt đảng, kết nạp đảng viên (trong QĐ 208 và hướng dẫn kèm)
