@@ -1,0 +1,7 @@
+total 11768
+drwxr-xr-x   6 runner  staff      192 Dec  5 07:05 .
+drwxr-xr-x  20 runner  staff      640 Dec  5 07:05 ..
+-rw-r--r--   1 runner  staff  5870814 Dec  5 07:05 App.ipa
+-rw-r--r--   1 runner  staff     3075 Dec  5 07:05 DistributionSummary.plist
+-rw-r--r--   1 runner  staff      622 Dec  5 07:05 ExportOptions.plist
+-rw-r--r--   1 runner  staff   141358 Dec  5 07:05 Packaging.log
