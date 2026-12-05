@@ -1,0 +1,34 @@
+name: App game Saigon Shipper (Shipper Sài Gòn)
+
+# Đóng gói app iPhone, Android của game trong app-game/shipper-sai-gon bằng workflow dùng chung app_game_dong_goi.yml.
+# Kết quả (AAB, APK, nhật ký) ở nhánh shipper-app-ket-qua.
+on:
+  push:
+    branches: [noi-may-chu]
+    paths: ["app-game/shipper-sai-gon/**", "app-game/chung/**", ".github/workflows/app_game_shipper.yml", ".github/workflows/app_game_dong_goi.yml"]
+  workflow_dispatch:
+    inputs:
+      so_build:
+        description: "Số build (versionCode Android, CFBundleVersion iPhone); để trống thì lấy số lần chạy"
+        default: ""
+      phien_ban:
+        description: "Số phiên bản hiển thị"
+        default: "1.0.0"
+      tai_len_testflight:
+        description: "Đẩy bản iPhone lên App Store Connect (cần đã tạo app trên App Store Connect): co / khong"
+        default: "khong"
+
+permissions:
+  contents: write
+
+jobs:
+  dong_goi:
+    uses: ./.github/workflows/app_game_dong_goi.yml
+    secrets: inherit
+    with:
+      thu_muc: app-game/shipper-sai-gon
+      ten_tep: shipper-sai-gon
+      ket_qua: shipper-app-ket-qua
+      so_build: ${{ github.event.inputs.so_build || github.run_number }}
+      phien_ban: ${{ github.event.inputs.phien_ban || '1.0.0' }}
+      tai_len_testflight: ${{ github.event.inputs.tai_len_testflight || 'khong' }}

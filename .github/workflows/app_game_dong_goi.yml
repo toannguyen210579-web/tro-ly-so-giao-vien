@@ -1,0 +1,249 @@
+name: Đóng gói app game (dùng chung)
+
+# Workflow dùng chung để đóng gói app iPhone, Android cho từng game trong app-game/<thư mục> (Capacitor + AdMob).
+# Mỗi game có một workflow gọi riêng (app_game_sky_raid.yml, app_game_shipper.yml).
+# Dự án Android, iPhone sinh mới mỗi lần chạy (npx cap add) rồi sửa theo app.json của game
+# (app-game/chung/dung_native.mjs cho Android, PlistBuddy cho iPhone).
+# Kết quả (AAB, APK, nhật ký) đẩy lên nhánh kết quả của game để đọc lại không cần đăng nhập GitHub.
+on:
+  workflow_call:
+    inputs:
+      thu_muc: { type: string, required: true, description: "Thư mục game, vd app-game/sky-raid-ace" }
+      ten_tep: { type: string, required: true, description: "Tên tệp kết quả, vd sky-raid-ace" }
+      ket_qua: { type: string, required: true, description: "Nhánh kết quả, vd sky-raid-app-ket-qua" }
+      so_build: { type: string, required: true }
+      phien_ban: { type: string, required: true }
+      tai_len_testflight: { type: string, default: "khong" }
+
+permissions:
+  contents: write
+
+env:
+  SO_BUILD: ${{ inputs.so_build }}
+  PHIEN_BAN: ${{ inputs.phien_ban }}
+  KQ: ${{ inputs.ket_qua }}
+  TEN_TEP: ${{ inputs.ten_tep }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ${{ inputs.thu_muc }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --no-audit --no-fund
+      - run: node ../chung/dung.mjs
+      - name: Đọc mã gói từ app.json
+        run: echo "APP_ID=$(node ../chung/dung_native.mjs get appId)" >> $GITHUB_ENV
+      - run: npx cap add android
+      # Ký bằng khóa thử nghiệm của kho (tool/khoa_thu.jks, như app Trợ lý số GV).
+      # Trước khi đưa lên Google Play phải thay bằng khóa tải lên riêng, giữ kín.
+      - name: Sửa dự án Android (tên, AdMob, phiên bản, ký)
+        run: |
+          export KHOA_JKS=$GITHUB_WORKSPACE/tool/khoa_thu.jks
+          export KHOA_MK="$(cat $GITHUB_WORKSPACE/tool/khoa_thu.matkhau)"
+          node ../chung/dung_native.mjs android "$SO_BUILD" "$PHIEN_BAN"
+          echo "KHOA_JKS=$KHOA_JKS" >> $GITHUB_ENV
+          echo "KHOA_MK=$KHOA_MK" >> $GITHUB_ENV
+      - run: npx cap sync android
+      - name: Đóng gói AAB và APK (Maven quá tải thì chờ rồi thử lại)
+        working-directory: ${{ inputs.thu_muc }}/android
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do
+            ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tee -a /tmp/gradle.log && exit 0
+            echo "Đóng gói lỗi lần $i, chờ rồi thử lại"; sleep $((i * 60))
+          done
+          exit 1
+      - name: Kiểm tra gói
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          ls -la $AAB $APK
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | sort -V | tail -1)
+          $AAPT dump badging $APK | grep -E "^package:|application-label|sdkVersion|targetSdkVersion|uses-permission" | tee /tmp/goi.txt
+          jarsigner -verify $AAB | head -2
+          unzip -l $APK | grep -c "assets/public/index.html"
+      - name: Đẩy kết quả lên nhánh kết quả của game
+        if: always()
+        run: |
+          mkdir -p /tmp/kq/android && cd /tmp/kq
+          cp $GITHUB_WORKSPACE/${{ inputs.thu_muc }}/android/app/build/outputs/bundle/release/app-release.aab android/$TEN_TEP-$SO_BUILD.aab 2>/dev/null || true
+          cp $GITHUB_WORKSPACE/${{ inputs.thu_muc }}/android/app/build/outputs/apk/release/app-release.apk android/$TEN_TEP-$SO_BUILD.apk 2>/dev/null || true
+          cp /tmp/goi.txt android/goi.txt 2>/dev/null || true
+          tail -150 /tmp/gradle.log > android/nhat_ky.txt 2>/dev/null || true
+          echo "android | build $SO_BUILD | ${{ job.status }} | ${GITHUB_SHA::7} | $(date -u +%FT%TZ)" > android/trang_thai.txt
+          git init -q && git checkout -q -b "$KQ"
+          git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$KQ" 2>/dev/null \
+            && git checkout -q FETCH_HEAD -- ios 2>/dev/null || true
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Android build $SO_BUILD (${GITHUB_SHA::7})" \
+            && git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$KQ" || true
+
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    needs: android
+    if: always()
+    defaults:
+      run:
+        working-directory: ${{ inputs.thu_muc }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: node ../chung/dung.mjs
+      - name: Đọc mã gói từ app.json
+        run: echo "APP_ID=$(node ../chung/dung_native.mjs get appId)" >> $GITHUB_ENV
+      - run: npx cap add ios --packagemanager SPM 2>&1 | tee -a $RUNNER_TEMP/ios.log
+      - name: Sửa Info.plist (tên, AdMob, toàn màn hình, mã hóa, xoay)
+        run: |
+          P=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          ADMOB=$(node ../chung/dung_native.mjs get admob.ios)
+          TEN_EN="$(node ../chung/dung_native.mjs get ten.en)"
+          set_k() { $PB -c "Delete :$1" "$P" 2>/dev/null || true; $PB -c "Add :$1 $2 $3" "$P"; }
+          set_k CFBundleDisplayName string "$TEN_EN"
+          set_k GADApplicationIdentifier string "$ADMOB"
+          set_k ITSAppUsesNonExemptEncryption bool false
+          set_k UIStatusBarHidden bool true
+          set_k UIViewControllerBasedStatusBarAppearance bool false
+          set_k UIRequiresFullScreen bool true
+          set_k CFBundleDevelopmentRegion string en
+          $PB -c "Delete :CFBundleLocalizations" "$P" 2>/dev/null || true
+          $PB -c "Add :CFBundleLocalizations array" "$P"
+          $PB -c "Add :CFBundleLocalizations:0 string en" "$P"
+          $PB -c "Add :CFBundleLocalizations:1 string vi" "$P"
+          for k in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            $PB -c "Delete :$k" "$P" 2>/dev/null || true
+            $PB -c "Add :$k array" "$P"
+            i=0; for o in Portrait PortraitUpsideDown LandscapeLeft LandscapeRight; do
+              $PB -c "Add :$k:$i string UIInterfaceOrientation$o" "$P"; i=$((i+1)); done
+          done
+          # Mạng quảng cáo SKAdNetwork của Google (theo hướng dẫn AdMob iOS)
+          $PB -c "Delete :SKAdNetworkItems" "$P" 2>/dev/null || true
+          $PB -c "Add :SKAdNetworkItems array" "$P"
+          i=0; for n in cstr6suwn9; do
+            $PB -c "Add :SKAdNetworkItems:$i dict" "$P"
+            $PB -c "Add :SKAdNetworkItems:$i:SKAdNetworkIdentifier string $n.skadnetwork" "$P"; i=$((i+1)); done
+          plutil -lint "$P"
+      - name: Tên app tiếng Việt trên màn hình iPhone (vi.lproj/InfoPlist.strings)
+        run: |
+          mkdir -p ios/App/App/vi.lproj ios/App/App/en.lproj
+          printf '"CFBundleDisplayName" = "%s";\n' "$(node ../chung/dung_native.mjs get ten.vi)" > ios/App/App/vi.lproj/InfoPlist.strings
+          printf '"CFBundleDisplayName" = "%s";\n' "$(node ../chung/dung_native.mjs get ten.en)" > ios/App/App/en.lproj/InfoPlist.strings
+          gem install --user-install xcodeproj --no-document >/dev/null 2>&1 || sudo gem install xcodeproj --no-document >/dev/null
+          ruby -e '
+            Gem.paths = { "GEM_HOME" => Gem.user_dir, "GEM_PATH" => [Gem.user_dir, *Gem.path].join(":") }
+            require "xcodeproj"
+            p = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+            t = p.targets.find { |x| x.name == "App" }
+            g = p.main_group.find_subpath("App", false)
+            v = g.new_variant_group("InfoPlist.strings")
+            %w[en vi].each { |l| r = v.new_file("#{l}.lproj/InfoPlist.strings"); r.name = l }
+            t.resources_build_phase.add_file_reference(v)
+            %w[en vi].each { |l| p.root_object.known_regions << l unless p.root_object.known_regions.include?(l) }
+            p.save
+            puts "Đã thêm InfoPlist.strings: en, vi"'
+      - run: npx cap sync ios 2>&1 | tee -a $RUNNER_TEMP/ios.log
+      - name: Đăng ký mã gói (bundle ID) trên Apple Developer nếu chưa có
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: 4J84ST68KM
+          ASC_ISSUER_ID: adfaa10b-1308-4779-8c38-1729ecad72df
+        run: |
+          if [ -z "$ASC_KEY_P8" ]; then echo "Chưa có secret ASC_KEY_P8"; exit 0; fi
+          export TEN_EN="$(node ../chung/dung_native.mjs get ten.en)"
+          pip3 install --quiet --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install --quiet pyjwt cryptography
+          python3 - <<'PY' 2>&1 | tee -a $RUNNER_TEMP/ios.log
+          import json, os, time, urllib.request, urllib.error, urllib.parse, jwt
+          K, KID, ISS, BID = os.environ["ASC_KEY_P8"], os.environ["ASC_KEY_ID"], os.environ["ASC_ISSUER_ID"], os.environ["APP_ID"]
+          def tok():
+              n = int(time.time())
+              return jwt.encode({"iss": ISS, "iat": n, "exp": n + 1100, "aud": "appstoreconnect-v1"}, K, algorithm="ES256", headers={"kid": KID, "typ": "JWT"})
+          def api(m, path, body=None):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, data=json.dumps(body).encode() if body else None, method=m,
+                                           headers={"Authorization": "Bearer " + tok(), "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r: return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e: return e.code, {"loi": e.read().decode(errors="replace")[:600]}
+          st, js = api("GET", "/v1/bundleIds?filter[identifier]=" + urllib.parse.quote(BID))
+          have = [d for d in js.get("data", []) if d["attributes"]["identifier"] == BID]
+          if have: print("Đã có bundle ID", BID, have[0]["id"])
+          else:
+              st, js = api("POST", "/v1/bundleIds", {"data": {"type": "bundleIds", "attributes": {"identifier": BID, "name": os.environ["TEN_EN"], "platform": "IOS"}}})
+              print("Tạo bundle ID", BID, st, js.get("data", {}).get("id") or js)
+          st, js = api("GET", "/v1/apps?filter[bundleId]=" + urllib.parse.quote(BID))
+          apps = js.get("data", [])
+          print("App trên App Store Connect:", apps[0]["id"] + " " + apps[0]["attributes"]["name"] if apps else "CHƯA CÓ (phải tạo trên appstoreconnect.apple.com)")
+          PY
+      - name: Đóng gói bản lưu trữ (chưa ký)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=D4MA24SYBY PRODUCT_BUNDLE_IDENTIFIER=$APP_ID \
+            MARKETING_VERSION=$PHIEN_BAN CURRENT_PROJECT_VERSION=$SO_BUILD \
+            TARGETED_DEVICE_FAMILY="1,2" 2>&1 | tee -a $RUNNER_TEMP/ios.log | tail -40
+          test -d $RUNNER_TEMP/App.xcarchive
+      - name: Ký bản iPhone (và đẩy lên App Store Connect nếu chọn)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: 4J84ST68KM
+          ASC_ISSUER_ID: adfaa10b-1308-4779-8c38-1729ecad72df
+          TEAM_ID: D4MA24SYBY
+          TAI_LEN: ${{ inputs.tai_len_testflight }}
+        run: |
+          if [ -z "$ASC_KEY_P8" ]; then echo "Chưa có secret ASC_KEY_P8, bỏ qua bước ký"; exit 0; fi
+          KEY=$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          DEST=export; [ "$TAI_LEN" = "co" ] && DEST=upload
+          cat > $RUNNER_TEMP/ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$DEST</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive \
+            -exportOptionsPlist $RUNNER_TEMP/ExportOptions.plist -exportPath $RUNNER_TEMP/ipa \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee -a $RUNNER_TEMP/ios.log | tail -30
+          ls -la $RUNNER_TEMP/ipa || true
+      - name: Xóa tệp khóa tạm
+        if: always()
+        run: rm -f $RUNNER_TEMP/AuthKey_*.p8
+      - name: Đẩy trạng thái lên nhánh kết quả của game
+        if: always()
+        run: |
+          mkdir -p /tmp/kq && cd /tmp/kq
+          git init -q && git checkout -q -b "$KQ"
+          git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$KQ" 2>/dev/null \
+            && git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          mkdir -p ios
+          ls -la $RUNNER_TEMP/ipa > ios/ipa.txt 2>&1 || true
+          grep -E "error|warning: .*(sign|profile)|BUILD|EXPORT|bundle ID|Bundle|App trên|Tạo bundle|Đã có" $RUNNER_TEMP/ios.log | grep -viE "bearer|token|BEGIN" | tail -120 > ios/nhat_ky.txt 2>/dev/null || true
+          tail -60 $RUNNER_TEMP/ios.log | grep -viE "bearer|token|BEGIN" >> ios/nhat_ky.txt 2>/dev/null || true
+          echo "ios | build $SO_BUILD | ${{ job.status }} | ${GITHUB_SHA::7} | $(date -u +%FT%TZ)" > ios/trang_thai.txt
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "iOS build $SO_BUILD (${GITHUB_SHA::7})" \
+            && git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$KQ" || true

@@ -1,0 +1,17 @@
+{
+  "appId": "vn.vietnamtieudiem.shippersaigon",
+  "ten": {
+    "en": "Saigon Shipper",
+    "vi": "Shipper Sài Gòn"
+  },
+  "admob": {
+    "_ghi_chu": "MÃ THỬ của Google; có app thật trên AdMob thì thay",
+    "android": "ca-app-pub-3940256099942544~3347511713",
+    "ios": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "chen": {
+    "cach": "thay",
+    "the": "<script src=\"https://bridge.playgama.com/v2/stable/playgama-bridge.js\"></script>"
+  },
+  "nguon_game": "Trang chơi thử Shipper Sài Gòn 3D (claude.ai artifact ab0b3700-5983-46de-bc5b-78384a55b7e0) bản 0.21, dựng lại từ nguon/ bằng node build.mjs --pg (bản web dựng lại trùng khớp trang chơi thử)"
+}

@@ -2,11 +2,11 @@
   "name": "sky-raid-ace",
   "private": true,
   "version": "1.0.0",
-  "description": "Phi Công Đột Kích / Sky Raid Ace: bản app iPhone, Android của game Sky Raid (Capacitor + AdMob)",
+  "description": "Phi Công Đột Kích / Sky Raid Ace: bản app iPhone, Android (Capacitor + AdMob)",
   "type": "module",
   "scripts": {
-    "dung": "node dung.mjs",
-    "sync": "node dung.mjs && npx cap sync"
+    "dung": "node ../chung/dung.mjs",
+    "sync": "node ../chung/dung.mjs && npx cap sync"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.0.0",

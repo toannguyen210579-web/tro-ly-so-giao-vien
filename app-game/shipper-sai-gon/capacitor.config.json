@@ -1,0 +1,15 @@
+{
+  "appId": "vn.vietnamtieudiem.shippersaigon",
+  "appName": "Saigon Shipper",
+  "webDir": "www",
+  "backgroundColor": "#0b1a2e",
+  "android": {
+    "backgroundColor": "#0b1a2e",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#0b1a2e",
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}

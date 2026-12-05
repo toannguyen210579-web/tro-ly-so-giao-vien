@@ -1,0 +1,16 @@
+{
+  "appId": "vn.vietnamtieudiem.skyraidace",
+  "ten": {
+    "en": "Sky Raid Ace",
+    "vi": "Phi Công Đột Kích"
+  },
+  "admob": {
+    "_ghi_chu": "MÃ THỬ của Google; có app thật trên AdMob thì thay",
+    "android": "ca-app-pub-3940256099942544~3347511713",
+    "ios": "ca-app-pub-3940256099942544~1458002511"
+  },
+  "chen": {
+    "cach": "dau-head"
+  },
+  "nguon_game": "Trang chơi thử Sky Raid (claude.ai artifact fbbb80c5-26ef-47d8-8aab-3e0d4c281540), bản dựng thường 8.6"
+}
