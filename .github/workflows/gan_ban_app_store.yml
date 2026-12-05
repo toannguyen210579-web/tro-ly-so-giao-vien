@@ -13,6 +13,9 @@ on:
       mo_ta:
         description: "Cập nhật mô tả, từ khóa theo cua-hang/HO_SO_CUA_HANG.md (co/khong)"
         default: "khong"
+      co_gi_moi:
+        description: "Chữ mục Có gì mới (whatsNew) cho mọi ngôn ngữ; để trống thì giữ nguyên"
+        default: ""
 
 permissions:
   contents: read
@@ -34,6 +37,7 @@ jobs:
           PHIEN_BAN: ${{ github.event.inputs.phien_ban || '0.4.0' }}
           SO_BUILD: ${{ github.event.inputs.so_build || '9' }}
           MO_TA: ${{ github.event.inputs.mo_ta || 'khong' }}
+          CO_GI_MOI: ${{ github.event.inputs.co_gi_moi }}
         shell: python
         run: |
           import json, os, sys, time, urllib.error, urllib.parse, urllib.request
@@ -139,6 +143,18 @@ jobs:
                                               "attributes": {"notes": ghi_chu}}})
                       can(st3, r3, "Cập nhật ghi chú cho người duyệt")
                       bao(f"Đã cập nhật ghi chú cho người duyệt ({len(ghi_chu)} ký tự)")
+              st, r = api("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")
+              can(st, r, "Bản mô tả")
+
+          # Mục "Có gì mới" (bắt buộc với bản cập nhật)
+          cgm = (os.environ.get("CO_GI_MOI") or "").strip()
+          if cgm:
+              for l in r["data"]:
+                  st2, r2 = api("PATCH", f"/v1/appStoreVersionLocalizations/{l['id']}",
+                                {"data": {"type": "appStoreVersionLocalizations", "id": l["id"],
+                                          "attributes": {"whatsNew": cgm}}})
+                  can(st2, r2, "Cập nhật Có gì mới")
+                  bao(f"Đã điền Có gì mới bản {l['attributes']['locale']}: {cgm}")
               st, r = api("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations?limit=50")
               can(st, r, "Bản mô tả")
 
