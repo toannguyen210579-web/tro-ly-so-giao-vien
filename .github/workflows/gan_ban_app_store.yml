@@ -81,7 +81,13 @@ jobs:
               {"filter[versionString]": VER, "filter[platform]": "IOS", "include": "build", "limit": 5}))
           can(st, js, "Tìm phiên bản")
           if not js["data"]:
-              print(f"::error::Không thấy phiên bản {VER}"); sys.exit(1)
+              # Chưa có trang phiên bản VER: tạo mới (chỉ tạo trang, không gửi duyệt)
+              st, r = api("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions",
+                  "attributes": {"platform": "IOS", "versionString": VER, "releaseType": "MANUAL"},
+                  "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})
+              can(st, r, f"Tạo phiên bản {VER}")
+              bao(f"Đã tạo trang phiên bản {VER} (phát hành thủ công)")
+              js = {"data": [r["data"]]}
           ver = js["data"][0]
           bao(f"Phiên bản {VER}: {ver['attributes'].get('appVersionState') or ver['attributes'].get('appStoreState')}")
 
