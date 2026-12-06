@@ -1,0 +1,7 @@
+# App dựng phim NTS Dựng Phim: chỉ là tệp tĩnh (đóng gói từ OpenReel + bản sửa), phục vụ bằng Cloudflare Workers Static Assets.
+name = "dung-phim"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

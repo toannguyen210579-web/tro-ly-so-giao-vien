@@ -1,0 +1,128 @@
+name: Dựng phim - đóng gói và triển khai
+
+# Nhánh dung-phim: app dựng phim NTS Dựng Phim (nền OpenReel Video, MIT).
+# build: lấy mã OpenReel đúng commit trong UPSTREAM_COMMIT, áp ap_dung.py, đóng gói. Bước này chạy mã bên ngoài
+#        nên KHÔNG có bí mật nào và chỉ có quyền đọc.
+# deploy: chỉ đưa thư mục dist (tệp tĩnh) lên Cloudflare Worker dung-phim bằng wrangler, rồi thử mở trang.
+# ket-qua: ghi kết quả + đuôi nhật ký vào nhánh dung-phim-ket-qua để đọc lại không cần đăng nhập GitHub.
+on:
+  push:
+    branches: [dung-phim]
+
+concurrency:
+  group: dung-phim
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ta
+      - name: Lấy mã OpenReel
+        shell: bash
+        run: |
+          mkdir up && cd up && git init -q && git remote add origin https://github.com/Augani/openreel-video.git
+          git fetch -q --depth 1 origin "$(cat ../ta/UPSTREAM_COMMIT)" && git checkout -q FETCH_HEAD
+          git log -1 --format='%H %ci %s' | tee ../log_up.txt
+      - name: Áp bản sửa
+        shell: bash
+        run: python3 ta/ap_dung.py up 2>&1 | tee log_ap_dung.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cài thư viện
+        shell: bash
+        working-directory: up
+        run: pnpm install --frozen-lockfile 2>&1 | tee ../log_cai_full.txt | tail -5; tail -60 ../log_cai_full.txt > ../log_cai.txt
+      - name: Đóng gói
+        shell: bash
+        working-directory: up
+        run: pnpm build 2>&1 | tee ../log_build_full.txt | tail -5; tail -120 ../log_build_full.txt > ../log_build.txt
+      - name: Thống kê bản dựng
+        shell: bash
+        run: |
+          { du -sh up/apps/web/dist; find up/apps/web/dist -type f | wc -l; echo "tệp trên 24 MB:"; find up/apps/web/dist -type f -size +24M -exec ls -la {} \; ; } 2>&1 | tee log_dist.txt
+          test -z "$(find up/apps/web/dist -type f -size +24M)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: up/apps/web/dist
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log
+          path: log_*.txt
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Triển khai lên Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.165.0"
+          command: deploy
+      - name: Thử mở trang
+        shell: bash
+        run: |
+          sleep 8
+          U=https://dung-phim.toannguyen210579.workers.dev
+          curl -fsS -D /tmp/h.txt "$U/" -o /tmp/index.html
+          { echo "--- tiêu đề"; grep -o '<title>[^<]*</title>' /tmp/index.html; echo "--- header"; grep -i 'cross-origin' /tmp/h.txt;
+            echo "--- trang con"; curl -s -o /dev/null -w "%{http_code}\n" "$U/editor"; } | tee log_thu.txt
+          grep -q 'NTS' /tmp/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-deploy
+          path: log_thu.txt
+          retention-days: 3
+
+  ket-qua:
+    needs: [build, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: log*
+          path: logs
+          merge-multiple: true
+      - name: Ghi vào nhánh dung-phim-ket-qua
+        shell: bash
+        env:
+          KQ_BUILD: ${{ needs.build.result }}
+          KQ_DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          {
+            echo "thời điểm: $(TZ=Asia/Ho_Chi_Minh date '+%Y-%m-%d %H:%M:%S')"
+            echo "commit: ${GITHUB_SHA}"
+            echo "đóng gói: ${KQ_BUILD}"
+            echo "triển khai: ${KQ_DEPLOY}"
+            for f in log_up log_ap_dung log_dist log_thu log_cai log_build; do echo "=== $f"; cat "logs/$f.txt" 2>/dev/null; done
+          } > /tmp/ket_qua.txt
+          rm -rf /tmp/kq && mkdir /tmp/kq && cd /tmp/kq && git init -q && git checkout -q -b dung-phim-ket-qua
+          git config user.name "dung-phim-bot"; git config user.email "dung-phim-bot@users.noreply.github.com"
+          cp /tmp/ket_qua.txt . && git add ket_qua.txt && git commit -qm "Kết quả dựng phim ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" dung-phim-ket-qua
