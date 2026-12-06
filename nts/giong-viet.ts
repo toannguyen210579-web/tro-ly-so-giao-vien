@@ -44,7 +44,8 @@ export interface Cau {
 export interface KetQuaGiong {
   wav: Blob;
   thoiLuong: number;
-  cau: Cau[];
+  cau: Cau[]; // từng dòng phụ đề (cụm trong câu)
+  soCau: number;
   mau: string;
   canhBao?: string;
 }
@@ -65,9 +66,18 @@ export function tachCau(vanBan: string): string[] {
   return ra;
 }
 
-/** Số tiếng (âm tiết) của câu tiếng Việt, dùng để ước thời lượng và chia thời gian. */
+/**
+ * Số tiếng (âm tiết) khi đọc câu tiếng Việt, dùng để ước thời lượng và chia thời gian.
+ * Con số đọc thành nhiều tiếng: "1288" là "một nghìn hai trăm tám mươi tám", tính gần đúng 2 tiếng mỗi chữ số.
+ */
 export function soTieng(cau: string): number {
-  return cau.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length || 1;
+  let n = 0;
+  for (const w of cau.split(/\s+/)) {
+    if (!/[\p{L}\p{N}]/u.test(w)) continue;
+    const so = w.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+    n += so.length && !/\p{L}/u.test(w) ? Math.max(1, 2 * so.length - 1) : 1;
+  }
+  return n || 1;
 }
 
 export function uocGiay(vanBan: string): number {
@@ -156,6 +166,43 @@ export function chiaThoiGian(cau: string[], lang: KhoangLang[], tong: number): {
     }),
     chiaTheoTieng: true,
   };
+}
+
+/**
+ * Chia một câu thành các cụm theo dấu phẩy, chấm phẩy, hai chấm để phụ đề hiện đúng lúc người đọc ngừng.
+ * Mỗi dấu ứng với khoảng lặng gần chỗ dự tính (theo số tiếng) nhất; lệch quá xa thì giữ nguyên cả câu.
+ */
+export function chiaCum(c: Cau, lang: KhoangLang[]): Cau[] {
+  const cum = c.text.split(/(?<=[,;:])\s+/u).filter(Boolean);
+  if (cum.length < 2) return [c];
+  const trong = lang.filter((g) => g.bd > c.bd + 0.15 && g.kt < c.kt - 0.15);
+  if (trong.length < cum.length - 1) return [c];
+  const tieng = cum.map(soTieng);
+  const tong = tieng.reduce((a, b) => a + b, 0);
+  const dai = c.kt - c.bd;
+  const ra: Cau[] = [];
+  let truoc = c.bd;
+  let tichLuy = 0;
+  let tu = 0;
+  for (let k = 0; k < cum.length - 1; k++) {
+    tichLuy += tieng[k];
+    const mong = c.bd + (dai * tichLuy) / tong;
+    let tot = -1;
+    let kc = Infinity;
+    for (let j = tu; j < trong.length - (cum.length - 2 - k); j++) {
+      const d = Math.abs((trong[j].bd + trong[j].kt) / 2 - mong);
+      if (d < kc) {
+        kc = d;
+        tot = j;
+      }
+    }
+    if (tot < 0 || kc > 0.3 * dai) return [c];
+    ra.push({ text: cum[k], bd: truoc, kt: trong[tot].bd });
+    truoc = trong[tot].kt;
+    tu = tot + 1;
+  }
+  ra.push({ text: cum[cum.length - 1], bd: truoc, kt: c.kt });
+  return ra;
 }
 
 /** Đóng gói mẫu số thực thành tệp WAV 16 bit một kênh. */
@@ -271,6 +318,7 @@ export async function taoGiongViet(tc: TuyChonGiong): Promise<KetQuaGiong> {
         const tong = pcm.length / tanSo;
         const lang = timKhoangLang(pcm, tanSo);
         const chia = chiaThoiGian(cau, lang, tong);
+        const dong = chia.chiaTheoTieng ? chia.cau : chia.cau.flatMap((c) => chiaCum(c, lang));
         // Cắt bớt khoảng lặng đầu và cuối, chừa 0,1 giây trước và 0,3 giây sau
         const dau = Math.max(0, (chia.cau[0]?.bd ?? 0) - 0.1);
         const cuoi = Math.min(tong, (chia.cau[chia.cau.length - 1]?.kt ?? tong) + 0.3);
@@ -278,7 +326,8 @@ export async function taoGiongViet(tc: TuyChonGiong): Promise<KetQuaGiong> {
         return {
           wav: taoWav(cat, tanSo),
           thoiLuong: cat.length / tanSo,
-          cau: chia.cau.map((c) => ({ text: c.text, bd: Math.max(0, c.bd - dau), kt: c.kt - dau })),
+          cau: dong.map((c) => ({ text: c.text, bd: Math.max(0, c.bd - dau), kt: c.kt - dau })),
+          soCau: cau.length,
           mau,
           canhBao: chia.chiaTheoTieng
             ? "Không tìm đủ chỗ ngừng giữa các câu, phụ đề được chia theo số tiếng; nên xem lại vài câu."

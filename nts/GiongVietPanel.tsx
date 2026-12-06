@@ -142,7 +142,7 @@ export const GiongVietPanel: React.FC = () => {
         const pd = await importSRT(taoSrt(kq.cau, batDau), { maxWordsPerLine: cd.chuMoiDong });
         if (!pd.success) throw new Error(`Đã đặt giọng, nhưng chưa thêm được phụ đề: ${pd.errors.join("; ")}`);
       }
-      toast.success("Đã đưa giọng đọc vào phim", cd.phuDe ? `Kèm ${kq.cau.length} câu phụ đề.` : undefined);
+      toast.success("Đã đưa giọng đọc vào phim", cd.phuDe ? `Kèm ${kq.cau.length} dòng phụ đề.` : undefined);
     } catch (e) {
       setLoi((e as Error).message);
     } finally {
@@ -269,7 +269,7 @@ export const GiongVietPanel: React.FC = () => {
         <div className="space-y-1.5 rounded-[7px] border border-border p-2">
           <audio controls src={url} className="w-full h-8" />
           <span className="block text-[10px] text-fg-3">
-            {kq.thoiLuong.toFixed(1)} giây · {kq.cau.length} câu · mẫu {kq.mau}
+            {kq.thoiLuong.toFixed(1)} giây · {kq.soCau} câu · {kq.cau.length} dòng phụ đề · mẫu {kq.mau}
           </span>
           {kq.canhBao && <span className="block text-[10px] text-amber-300">{kq.canhBao}</span>}
           <Button type="button" className="h-8 w-full text-[12px]" disabled={dangDua} onClick={() => void duaVao()}>
