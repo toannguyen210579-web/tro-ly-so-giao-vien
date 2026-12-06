@@ -16,3 +16,5 @@ Thay đổi giai đoạn 1: tên app, tiếng Việt mặc định, tắt dịch
 - `GiongVietPanel.tsx`: ô "Giọng đọc tiếng Việt" trong Âm thanh > Văn bản thành giọng nói. Khóa Gemini do người dùng dán, chỉ lưu trên máy họ.
 - `ban-do/bach-dang.ts`, `ban-do/xuat-phim.ts`, `BanDoPanel.tsx`: thẻ "Bản đồ" trong mục Tạo, dựng đoạn phim bản đồ trận đánh (mẫu đầu: Bạch Đằng 1288), sửa chữ, xem trước, mã hóa MP4 trong trình duyệt, đưa vào phim.
 - `nts-public/`: địa hình, đường sông của mẫu bản đồ và phông Montserrat, Lora (giấy phép SIL OFL), phục vụ ở `/nts/`.
+- `ban-do/kich-ban.ts`: bộ vẽ bản đồ chung theo tệp kịch bản dữ liệu (đất, biên giới, núi, sông, nhà, đường hành quân, quân, đám đông, mũi tên, pháo nổ, khoanh, chú thích, máy quay). Mỗi trận mới chỉ là một tệp JSON.
+- `cong-cu/ban-do/tao_kich_ban.py`: công cụ tạo tệp kịch bản từ dữ liệu Natural Earth 1:50m (phạm vi công cộng); đã có Inca 1532 hành quân tới Cajamarca và phục kích ở Cajamarca (số liệu theo kịch bản clip 1 đã soát).
