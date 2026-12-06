@@ -45,6 +45,7 @@ export interface KetQuaGiong {
   wav: Blob;
   thoiLuong: number;
   cau: Cau[]; // từng dòng phụ đề (cụm trong câu)
+  cauCau: Cau[]; // từng câu trọn vẹn, để biết mỗi cảnh dài bao lâu
   soCau: number;
   mau: string;
   canhBao?: string;
@@ -327,6 +328,7 @@ export async function taoGiongViet(tc: TuyChonGiong): Promise<KetQuaGiong> {
           wav: taoWav(cat, tanSo),
           thoiLuong: cat.length / tanSo,
           cau: dong.map((c) => ({ text: c.text, bd: Math.max(0, c.bd - dau), kt: c.kt - dau })),
+          cauCau: chia.cau.map((c) => ({ text: c.text, bd: Math.max(0, c.bd - dau), kt: c.kt - dau })),
           soCau: cau.length,
           mau,
           canhBao: chia.chiaTheoTieng

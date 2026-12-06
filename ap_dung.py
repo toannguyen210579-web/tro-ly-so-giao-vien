@@ -105,9 +105,10 @@ sua(f"{web}/src/components/editor/inspector/useAutoCaptions.ts", 'initialLanguag
 # 9. Thẻ "Bản đồ" (bản đồ trận đánh) trong mục Tạo
 gp = f"{web}/src/components/editor/WorkspaceGeneratePanel.tsx"
 sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
-    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\n')
-sua(gp, '          { value: "music", label: "Music" },\n        ]}',
-    '          { value: "music", label: "Music" },\n          { value: "bando", label: "Bản đồ" },\n        ]}')
+    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\n')
+# hai thẻ của mình đứng đầu hàng thẻ (hàng thẻ hẹp, thẻ cuối hay bị khuất)
+sua(gp, '        options={[\n          { value: "image", label: "Image" },',
+    '        options={[\n          { value: "detai", label: "Đề tài" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
 sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
-    '          {tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
+    '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
 print("XONG")

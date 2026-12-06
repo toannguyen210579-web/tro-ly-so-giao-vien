@@ -18,3 +18,4 @@ Thay đổi giai đoạn 1: tên app, tiếng Việt mặc định, tắt dịch
 - `nts-public/`: địa hình, đường sông của mẫu bản đồ và phông Montserrat, Lora (giấy phép SIL OFL), phục vụ ở `/nts/`.
 - `ban-do/kich-ban.ts`: bộ vẽ bản đồ chung theo tệp kịch bản dữ liệu (đất, biên giới, núi, sông, nhà, đường hành quân, quân, đám đông, mũi tên, pháo nổ, khoanh, chú thích, máy quay). Mỗi trận mới chỉ là một tệp JSON.
 - `cong-cu/ban-do/tao_kich_ban.py`: công cụ tạo tệp kịch bản từ dữ liệu Natural Earth 1:50m (phạm vi công cộng); đã có Inca 1532 hành quân tới Cajamarca và phục kích ở Cajamarca (số liệu theo kịch bản clip 1 đã soát).
+- `phim-de-tai.ts`, `PhimDeTaiPanel.tsx`: thẻ "Đề tài" trong mục Tạo AI: Gemini soạn lời chia cảnh (người dùng sửa), tìm video kho (Pexels, Pixabay nếu có khóa; Wikimedia Commons không cần khóa), dựng bản nháp có giọng, phụ đề, video đúng thời lượng từng cảnh, thẻ chờ cho cảnh bản đồ/AI, ghi nguồn video.
