@@ -47,6 +47,8 @@ sua(f"{web}/src/hooks/useAnalytics.ts", "const analyticsKey = import.meta.env.VI
 # 4. Tiếng Việt là ngôn ngữ mặc định khi máy không khai báo ngôn ngữ nào có trong app
 sua("packages/i18n/src/index.ts", '    if (match) return match;\n  }\n  return "en";', '    if (match) return match;\n  }\n  return "vi";')
 sua("packages/i18n/src/index.ts", 'let snapshot: LanguageSnapshot = { preference: "system", locale: "en" };', 'let snapshot: LanguageSnapshot = { preference: "system", locale: "vi" };')
+# Chưa chọn ngôn ngữ thì dùng tiếng Việt (không theo ngôn ngữ máy); người dùng vẫn đổi được trong Cài đặt
+sua("packages/i18n/src/index.ts", '  const preference: LanguagePreference = saved ?? "system";', '  const preference: LanguagePreference = saved ?? "vi";')
 
 # 5. Trong bản dịch tiếng Việt, gọi đúng tên app (chỉ sửa phần dịch, giữ nguyên khóa tiếng Anh)
 vp = UP / "packages/i18n/src/vi.json"
