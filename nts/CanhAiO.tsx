@@ -32,7 +32,7 @@ export const CanhAiO: React.FC<Props> = ({ so, canh, khoa, phim, quanh, ban, cha
   const p = ai.phieu;
 
   const viet = (saiThem?: string) =>
-    chay(`Đang soát lịch sử và viết câu lệnh cảnh ${so}…`, async (sig) => {
+    chay(`Gemini đang soát lịch sử và viết câu lệnh cảnh ${so} (có thể mất 1–2 phút)…`, async (sig) => {
       const c = saiThem ? { ...canh, ai: { ...ai, saiLanTruoc: saiThem } } : canh;
       const kq = await vietCauLenh(khoa, phim, c, quanh, sig);
       suaAi({ phieu: kq.phieu, cauLenh: kq.cauLenh });
@@ -48,20 +48,39 @@ export const CanhAiO: React.FC<Props> = ({ so, canh, khoa, phim, quanh, ban, cha
     }
   };
 
-  const gan = (tep: File) =>
-    chay(`Đang trích khung cảnh ${so}…`, async (sig) => {
+  const gan = async (tep: File) => {
+    let anh = "";
+    await chay(`Đang trích 4 khung cảnh ${so}…`, async () => {
       const k = await tachKhung(tep);
+      anh = k.anh;
       suaAi({ tep, soat: { anh: k.anh, daXem: false } });
       if (k.dai < 2) toast.warning("Video rất ngắn", `${k.dai.toFixed(1)} giây. Kiểm tra lại tệp tải từ Flow.`);
-      if (!khoa) return;
-      const s = await soatKhung(khoa, k.anh, canh, sig);
-      suaAi({ tep, soat: { anh: k.anh, daXem: false, dat: s.dat, loi: s.loi } });
     });
+    if (!anh || !khoa) return;
+    // chưa có phiếu soát thì soát lịch sử trước: không có phiếu, Gemini xem hình hay bỏ sót lỗi sai thời
+    let c = canh;
+    if (!ai.phieu) {
+      await chay(`Cảnh ${so} chưa có phiếu soát: Gemini soát lịch sử trước (1–2 phút)…`, async (sig) => {
+        const kq = await vietCauLenh(khoa, phim, canh, quanh, sig);
+        suaAi({ phieu: kq.phieu, cauLenh: kq.cauLenh });
+        if (!phim.phongCach.trim()) datPhongCach(kq.phongCach);
+        c = { ...canh, ai: { ...ai, phieu: kq.phieu } };
+      });
+      if (!c.ai?.phieu) return;
+    }
+    await chay(`Gemini đang soát 4 khung cảnh ${so} (khoảng nửa phút)…`, async (sig) => {
+      let s = await soatKhung(khoa, anh, c, sig);
+      // lần đầu báo đạt thì soát thêm lần nữa: bỏ sót lỗi nguy hiểm hơn báo nhầm
+      if (s.dat) s = await soatKhung(khoa, anh, c, sig);
+      suaAi({ tep, soat: { anh, daXem: false, dat: s.dat, loi: s.loi } });
+    });
+  };
 
   const soatLai = () =>
     chay(`Gemini đang soát lại cảnh ${so}…`, async (sig) => {
       if (!ai.soat) return;
-      const s = await soatKhung(khoa, ai.soat.anh, canh, sig);
+      let s = await soatKhung(khoa, ai.soat.anh, canh, sig);
+      if (s.dat) s = await soatKhung(khoa, ai.soat.anh, canh, sig);
       suaAi({ soat: { ...ai.soat, dat: s.dat, loi: s.loi } });
     });
 

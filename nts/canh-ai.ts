@@ -150,17 +150,31 @@ export async function tachKhung(tep: File, n = 4): Promise<{ anh: string; dai: n
   }
 }
 
-/** Bước 3: Gemini xem tấm ghép 4 khung, soát với phiếu soát của cảnh. Người dùng vẫn phải tự xem. */
+/** Thứ AI hay vẽ sai thời trong cảnh lịch sử: lần soát nào cũng dò, dù phiếu có ghi hay không. */
+const DO_CHUNG =
+  "vòm cuốn, mái vòm, tháp, lỗ châu mai, tường thành hay lâu đài kiểu châu Âu, nhà thờ, cửa sổ kính, mái ngói; người ngồi xem trên tường hay khán đài; mũ vành, mũ lưỡi trai, áo sơ mi, quần jeans, giày thể thao, kính, đồng hồ, điện thoại; dây điện, cột điện, xe, đường nhựa, nhựa; chữ, logo, cờ có chữ";
+
+/** Bước 3: Gemini xem tấm ghép 4 khung, soát từng mục theo phiếu. Người dùng vẫn phải tự xem. */
 export async function soatKhung(khoa: string, anh: string, canh: Canh, signal?: AbortSignal): Promise<{ dat: boolean; loi: string[] }> {
   const p = canh.ai?.phieu;
-  const loiDan = `Đây là 4 khung trích từ một cảnh video AI cho phim tài liệu lịch sử. Hình cần có: "${canh.moTa}". Lời đọc: "${canh.loi}".
-Phiếu soát:
-- Kiến trúc, địa hình: ${p?.kienTruc || "(chưa có)"}
-- Trang phục, vũ khí, ngựa, thuyền: ${p?.trangPhuc || "(chưa có)"}
+  const loiDan = `Bạn là người soát hình cho phim tài liệu lịch sử, rất khó tính. Đây là 4 khung trích đều từ một cảnh video do AI tạo (khung 1 trên trái, 2 trên phải, 3 dưới trái, 4 dưới phải).
+Cảnh này phải là: "${canh.moTa}". Lời đọc: "${canh.loi}".
+Phiếu soát của cảnh:
+- Kiến trúc, địa hình đúng: ${p?.kienTruc || "(chưa có)"}
+- Trang phục, vũ khí, ngựa, thuyền đúng: ${p?.trangPhuc || "(chưa có)"}
 - Người và vật chính phải có: ${p?.vatChinh || "(chưa có)"}
 - Không được có: ${(p?.cam ?? []).join(", ") || "(chưa có)"}
-Soát kỹ từng khung theo phiếu, cộng thêm: chữ, logo, đồ vật hiện đại lọt vào hình; người hoặc ngựa méo mó, thừa chân tay. Chữ "Veo" nhỏ ở góc dưới bên phải là dấu bắt buộc của Google, không tính là lỗi.
-Trả về đúng JSON: {"dat": true hoặc false, "loi": ["mỗi lỗi một câu tiếng Việt, nói rõ ở khung nào"]}. Có một lỗi là "dat": false.`;
+
+Làm lần lượt, mỗi mục tả đúng cái nhìn thấy trong hình rồi mới kết luận:
+1. "kienTruc": tả các công trình, tường, mái, cửa nhìn thấy; so với phiếu.
+2. "trangPhuc": tả trang phục, mũ, vũ khí của người trong hình (cả đám đông phía xa); so với phiếu.
+3. "vatChinh": người và vật chính trong phiếu có mặt không.
+4. "doSaiThoi": dò từng thứ sau có xuất hiện không: ${DO_CHUNG}.
+5. "meoMo": người, ngựa méo, thừa thiếu chân tay, mặt biến dạng.
+6. "noiDung": hình có đúng việc đang diễn ra trong lời đọc không.
+Chữ "Veo" nhỏ ở góc dưới bên phải là dấu bắt buộc của Google, không tính.
+"loi": mỗi điểm sai một câu tiếng Việt ngắn, nói rõ ở khung nào. Có bất kỳ điểm sai nào ở mục 1 đến 6 thì "dat": false.
+Trả về đúng JSON: {"kienTruc": "...", "trangPhuc": "...", "vatChinh": "...", "doSaiThoi": "...", "meoMo": "...", "noiDung": "...", "loi": ["..."], "dat": true}`;
   const data = anh.replace(/^data:image\/jpeg;base64,/, "");
   const raw = await goiGemini(khoa, [{ text: loiDan }, { inlineData: { mimeType: "image/jpeg", data } }], "soát khung hình", signal);
   const j = docJson(raw, "Gemini trả về kết quả soát sai định dạng. Bấm soát lại.") as { dat?: unknown; loi?: unknown };

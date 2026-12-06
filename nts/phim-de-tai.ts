@@ -40,12 +40,24 @@ export type PhanGemini = { text: string } | { inlineData: { mimeType: string; da
 export async function goiGemini(khoa: string, phan: PhanGemini[], viec: string, signal?: AbortSignal): Promise<string> {
   let loiCuoi = "";
   for (const mau of MAU_CHU) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mau}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": khoa.trim() },
-      body: JSON.stringify({ contents: [{ parts: phan }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }),
-      signal,
-    });
+    // mỗi mẫu chờ tối đa 2 phút; máy chủ treo thì chuyển mẫu sau thay vì đứng mãi
+    const hen = AbortSignal.timeout(120_000);
+    let res: Response;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mau}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": khoa.trim() },
+        body: JSON.stringify({ contents: [{ parts: phan }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }),
+        signal: signal ? AbortSignal.any([signal, hen]) : hen,
+      });
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      if (hen.aborted) {
+        loiCuoi = `${mau}: quá 2 phút không trả lời`;
+        continue;
+      }
+      throw e;
+    }
     if (res.ok) {
       const j = (await res.json()) as TraLoiChu;
       const t = j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
@@ -156,30 +168,59 @@ async function timPixabay(khoa: string, q: string, doc: boolean, signal?: AbortS
 
 interface CommonsPage {
   title: string;
-  imageinfo?: Array<{ url: string; thumburl?: string; descriptionurl: string; extmetadata?: Record<string, { value: string }> ; size?: number }>;
-  videoinfo?: Array<{ duration?: number }>;
+  videoinfo?: Array<{
+    url: string;
+    duration?: number;
+    thumburl?: string;
+    descriptionurl: string;
+    extmetadata?: Record<string, { value: string }>;
+    derivatives?: Array<{ src: string; type: string; width: number; height: number }>;
+  }>;
 }
 
-async function timCommons(q: string, signal?: AbortSignal): Promise<VideoKho[]> {
-  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=${encodeURIComponent(q + " filetype:video")}&prop=imageinfo|videoinfo&iiprop=url|extmetadata|size&iiurlwidth=320&viprop=duration`;
+/** Tên tệp có dấu hiệu cảnh bạo lực, khỏa thân: không đưa vào kết quả (Commons không có lọc an toàn). */
+const COMMONS_TRANH = /shoot|shot dead|kill|dead|death|corpse|murder|execut|gore|blood|massacre|suicide|police|deput|attack|bomb|nude|naked|sex|porn|injur|wound/i;
+
+async function timCommonsMot(q: string, signal?: AbortSignal): Promise<VideoKho[]> {
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q + " filetype:video")}&prop=videoinfo&viprop=url|size|derivatives|extmetadata&viurlwidth=320`;
   const r = await fetch(u, { signal });
   if (!r.ok) return [];
   const j = (await r.json()) as { query?: { pages?: Record<string, CommonsPage> } };
   const bo = (s?: string) => (s ?? "").replace(/<[^>]+>/g, "").trim();
   return Object.values(j.query?.pages ?? {}).flatMap((p) => {
-    const ii = p.imageinfo?.[0];
-    if (!ii) return [];
-    const m = ii.extmetadata ?? {};
+    const vi = p.videoinfo?.[0];
+    if (!vi || COMMONS_TRANH.test(p.title)) return [];
+    const dai = vi.duration ?? 0;
+    if (dai < 2 || dai > 900) return [];
+    // bản chuyển mã WebM VP9 (trình duyệt nào cũng mở được), lấy bản lớn nhất không quá 1080 dòng
+    const webm = (vi.derivatives ?? [])
+      .filter((d) => d.type.startsWith("video/webm") && d.height <= 1080)
+      .sort((a, b) => b.height - a.height)[0];
+    const goc = vi.url.split("?")[0];
+    const url = webm?.src.split("?")[0] ?? (/\.(webm|mp4)$/i.test(goc) ? goc : "");
+    if (!url) return [];
+    const m = vi.extmetadata ?? {};
     return [{
       nguon: "Wikimedia Commons" as const,
-      url: ii.url,
-      anhNho: ii.thumburl ?? "",
-      dai: p.videoinfo?.[0]?.duration ?? 0,
+      url,
+      anhNho: vi.thumburl?.split("?")[0] ?? "",
+      dai,
       tacGia: bo(m.Artist?.value).slice(0, 80),
       giayPhep: bo(m.LicenseShortName?.value) || "xem trang tệp",
-      trang: ii.descriptionurl,
+      trang: vi.descriptionurl,
     }];
   });
+}
+
+/** Commons tìm theo cả cụm từ khóa; không thấy thì bớt dần từ (cụm dài thường không khớp tệp nào). */
+async function timCommons(q: string, signal?: AbortSignal): Promise<VideoKho[]> {
+  const tu = q.trim().split(/\s+/).filter(Boolean);
+  const thu = [...new Set([tu.join(" "), tu.slice(0, 3).join(" "), tu.slice(0, 2).join(" ")])].filter(Boolean);
+  for (const x of thu) {
+    const ra = await timCommonsMot(x, signal);
+    if (ra.length) return ra.slice(0, 6);
+  }
+  return [];
 }
 
 export interface KhoaKho {
@@ -215,7 +256,7 @@ export function thoiGianCanh(canh: Canh[], cauCau: Cau[], tong: number): Array<{
 }
 
 /** Ghi nguồn video để dán vào mô tả phim. */
-export function ghiNguon(ds: Array<VideoKho | null>): string {
-  const dong = ds.flatMap((v, i) => (v ? [`Cảnh ${i + 1}: ${v.tacGia || "không rõ tác giả"}, ${v.nguon} (${v.giayPhep}) ${v.trang}`] : []));
+export function ghiNguon(ds: Array<VideoKho[]>): string {
+  const dong = ds.flatMap((vs, i) => vs.map((v) => `Cảnh ${i + 1}: ${v.tacGia || "không rõ tác giả"}, ${v.nguon} (${v.giayPhep}) ${v.trang}`));
   return dong.length ? `Nguồn video:\n${dong.join("\n")}` : "";
 }

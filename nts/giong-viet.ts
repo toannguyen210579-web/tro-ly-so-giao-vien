@@ -173,6 +173,35 @@ export function chiaThoiGian(cau: string[], lang: KhoangLang[], tong: number): {
  * Chia một câu thành các cụm theo dấu phẩy, chấm phẩy, hai chấm để phụ đề hiện đúng lúc người đọc ngừng.
  * Mỗi dấu ứng với khoảng lặng gần chỗ dự tính (theo số tiếng) nhất; lệch quá xa thì giữ nguyên cả câu.
  */
+/** Dòng phụ đề dài hơn `toiDa` chữ thì chia thành các dòng dài gần bằng nhau (không để sót một chữ lẻ ở dòng sau),
+ * thời gian chia theo số tiếng. Dùng trước importSRT để trình dựng không cắt dòng kiểu 7 chữ + 1 chữ. */
+export function canBangDong(cau: Cau[], toiDa: number): Cau[] {
+  const ra: Cau[] = [];
+  for (const c of cau) {
+    const tu = c.text.split(/\s+/).filter(Boolean);
+    if (toiDa < 1 || tu.length <= toiDa) {
+      ra.push(c);
+      continue;
+    }
+    const k = Math.ceil(tu.length / toiDa);
+    const nhom: string[] = [];
+    for (let i = 0, dau = 0; i < k; i++) {
+      const cuoi = Math.round(((i + 1) * tu.length) / k);
+      nhom.push(tu.slice(dau, cuoi).join(" "));
+      dau = cuoi;
+    }
+    const tieng = nhom.map((x) => Math.max(1, soTieng(x)));
+    const tong = tieng.reduce((a, b) => a + b, 0);
+    let t = c.bd;
+    nhom.forEach((text, i) => {
+      const kt = i === nhom.length - 1 ? c.kt : t + ((c.kt - c.bd) * tieng[i]) / tong;
+      ra.push({ text, bd: t, kt });
+      t = kt;
+    });
+  }
+  return ra;
+}
+
 export function chiaCum(c: Cau, lang: KhoangLang[]): Cau[] {
   const cum = c.text.split(/(?<=[,;:])\s+/u).filter(Boolean);
   if (cum.length < 2) return [c];

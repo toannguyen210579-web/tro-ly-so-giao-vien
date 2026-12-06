@@ -9,6 +9,7 @@ import {
   GIONG,
   KIEU_DOC,
   VUNG,
+  canBangDong,
   taoGiongViet,
   taoSrt,
   tachCau,
@@ -139,7 +140,7 @@ export const GiongVietPanel: React.FC = () => {
       const them = await addClipToNewTrack(nhapVao.actionId, batDau);
       if (!them.success) throw new Error(them.error?.message ?? "Không đặt được giọng đọc lên dòng thời gian.");
       if (cd.phuDe) {
-        const pd = await importSRT(taoSrt(kq.cau, batDau), { maxWordsPerLine: cd.chuMoiDong });
+        const pd = await importSRT(taoSrt(canBangDong(kq.cau, cd.chuMoiDong), batDau), { maxWordsPerLine: cd.chuMoiDong });
         if (!pd.success) throw new Error(`Đã đặt giọng, nhưng chưa thêm được phụ đề: ${pd.errors.join("; ")}`);
       }
       toast.success("Đã đưa giọng đọc vào phim", cd.phuDe ? `Kèm ${kq.cau.length} dòng phụ đề.` : undefined);
@@ -283,7 +284,7 @@ export const GiongVietPanel: React.FC = () => {
               type="button"
               variant="secondary"
               className="h-7 flex-1 text-[10px]"
-              onClick={() => taiXuong(new Blob([taoSrt(kq.cau)], { type: "application/x-subrip" }), "phu-de.srt")}
+              onClick={() => taiXuong(new Blob([taoSrt(canBangDong(kq.cau, cd.chuMoiDong))], { type: "application/x-subrip" }), "phu-de.srt")}
             >
               Tải phụ đề (SRT)
             </Button>

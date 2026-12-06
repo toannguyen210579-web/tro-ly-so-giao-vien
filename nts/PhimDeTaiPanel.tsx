@@ -6,11 +6,14 @@ import { Button, Card, Textarea } from "@openreel/ui";
 import { useProjectStore } from "../stores/project-store";
 import { useTimelineStore } from "../stores/timeline-store";
 import { toast } from "../stores/notification-store";
-import { taoGiongViet, taoSrt } from "./giong-viet";
+import { canBangDong, taoGiongViet, taoSrt } from "./giong-viet";
 import { ghiNguon, soanKichBan, thoiGianCanh, timVideo, type Canh, type LoaiCanh, type VideoKho } from "./phim-de-tai";
 import { xuatPhimBanDo } from "./ban-do/xuat-phim";
 import { napPhong } from "./ban-do/kich-ban";
 import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
+import { planClipSpeedEdit } from "@openreel/core";
+import { v4 as uuidv4 } from "uuid";
+import { commit } from "../services/premiere-edit-commands";
 import { CanhAiO } from "./CanhAiO";
 import { NHAN_AI, type CanhAi } from "./canh-ai";
 
@@ -88,6 +91,12 @@ async function themNhanAi(bd: number, dai: number, doc: boolean, rang?: string):
   if (!tc) return rang;
   useProjectStore.getState().updateTextTransform(tc.id, { position: { x: 0.03, y: doc ? 0.23 : 0.05 }, anchor: { x: 0, y: 0 } });
   return tc.trackId;
+}
+
+/** Video Flow ngắn hơn chỗ trống không quá 25%: cho chạy chậm lại vừa khít, khỏi để khoảng đen. */
+function keoVua(clipId: string, cho: number, nguon: number): boolean {
+  if (nguon < cho * 0.75 || nguon >= cho - 0.05) return false;
+  return commit((p) => planClipSpeedEdit(p, [clipId], { duration: cho, maintainPitch: true }, { ripple: false }, uuidv4()), "Không đổi được tốc độ.").success;
 }
 
 /** Thẻ chờ cho cảnh bản đồ, cảnh AI: nền tối, ghi loại cảnh và mô tả, để thay sau. */
@@ -226,7 +235,10 @@ export const PhimDeTaiPanel: React.FC = () => {
       const clip = p2.timeline.tracks.flatMap((t) => t.clips).find((c) => c.mediaId === moi && Math.abs(c.startTime - startTime) < 0.01);
       const dai = p2.mediaLibrary.items.find((m) => m.id === moi)?.metadata.duration ?? duration;
       if (clip && dai > duration + 0.05) await useProjectStore.getState().trimClip(clip.id, clip.inPoint, clip.inPoint + duration);
-      if (dai < duration - 0.2) toast.warning(`Cảnh ${i + 1} ngắn hơn chỗ trống`, `Video ${dai.toFixed(1)} giây, chỗ cần ${duration.toFixed(1)} giây. Tạo thêm một cảnh Flow nối tiếp hoặc rút lời đọc.`);
+      if (dai < duration - 0.2) {
+        if (clip && keoVua(clip.id, duration, dai)) toast.info(`Cảnh ${i + 1} chạy chậm lại cho vừa`, `Video ${dai.toFixed(1)} giây, chỗ cần ${duration.toFixed(1)} giây: tốc độ ${Math.round((dai / duration) * 100)}%.`);
+        else toast.warning(`Cảnh ${i + 1} ngắn hơn chỗ trống`, `Video ${dai.toFixed(1)} giây, chỗ cần ${duration.toFixed(1)} giây. Tạo thêm một cảnh Flow nối tiếp hoặc rút lời đọc.`);
+      }
     } finally {
       useProjectStore.getState().endHistoryGroup();
     }
@@ -250,51 +262,79 @@ export const PhimDeTaiPanel: React.FC = () => {
       const giong = await taoGiongViet({ khoa: khoaGemini, vanBan: canh.map((c) => c.loi).join("\n"), ...cd, signal: sig, baoTinh: setBan });
       const tg = thoiGianCanh(canh, giong.cauCau, giong.thoiLuong);
       await napPhong("/nts/ban-do/");
-      const tep: File[] = [];
+      // mỗi cảnh gồm một hay nhiều đoạn nối nhau; video kho ngắn hơn cảnh thì nối thêm video khác tìm được cho cảnh đó
+      interface Doan { canh: number; file: File; bd: number; dai: number; cho?: boolean; flow?: boolean }
+      const doan: Doan[] = [];
+      const daDung: VideoKho[][] = canh.map(() => []);
+      const taiVideo = async (v: VideoKho, ten: string) => {
+        const r = await fetch(v.url, { signal: sig });
+        if (!r.ok) throw new Error(`lỗi ${r.status}`);
+        const b = await r.blob();
+        return new File([b], `${ten}.${v.url.includes(".webm") ? "webm" : "mp4"}`, { type: b.type || "video/mp4" });
+      };
       for (let i = 0; i < canh.length; i++) {
-        const dai = Math.max(0.5, tg[i].kt - tg[i].bd);
+        const bdC = tg[i].bd;
+        const daiC = Math.max(0.5, tg[i].kt - tg[i].bd);
+        const so = String(i + 1).padStart(2, "0");
         const v = canh[i].loai === "kho" ? chon[i] : null;
         const flow = canh[i].loai === "ai" && canh[i].ai?.tep && canh[i].ai?.soat?.daXem ? canh[i].ai!.tep! : null;
         if (flow) {
-          tep.push(flow);
+          doan.push({ canh: i, file: flow, bd: bdC, dai: daiC, flow: true });
         } else if (v) {
           setBan(`Đang tải video cảnh ${i + 1}/${canh.length}…`);
-          const r = await fetch(v.url, { signal: sig });
-          if (!r.ok) throw new Error(`Không tải được video cảnh ${i + 1} (${v.nguon}, lỗi ${r.status}). Chọn video khác.`);
-          const b = await r.blob();
-          tep.push(new File([b], `canh-${String(i + 1).padStart(2, "0")}.${v.url.includes(".webm") ? "webm" : "mp4"}`, { type: b.type || "video/mp4" }));
+          const khac = (ketQua[i] ?? []).filter((x) => x.url !== v.url && x.dai >= 2);
+          const hang = [v, ...khac];
+          let con = daiC;
+          let t = bdC;
+          for (let k = 0; con > 0.3 && k < 6; k++) {
+            // hết video khác thì lặp lại video đã chọn để không để màn hình đen
+            const x = hang[k] ?? v;
+            let f: File;
+            try {
+              f = await taiVideo(x, `canh-${so}${k ? `-${k + 1}` : ""}`);
+            } catch (e) {
+              if (k === 0) throw new Error(`Không tải được video cảnh ${i + 1} (${x.nguon}, ${(e as Error).message}). Chọn video khác.`);
+              continue;
+            }
+            const lay = Math.min(con, x.dai > 0.5 ? x.dai : con);
+            doan.push({ canh: i, file: f, bd: t, dai: lay });
+            if (!daDung[i].includes(x)) daDung[i].push(x);
+            t += lay;
+            con -= lay;
+          }
         } else {
           setBan(`Đang tạo thẻ chờ cảnh ${i + 1}/${canh.length}…`);
-          tep.push(await xuatPhimBanDo({ W, H, FPS: 30, DUR: dai, ve: (c2d) => veTheCho(c2d, W, H, canh[i], i + 1) }, `canh-${String(i + 1).padStart(2, "0")}-cho-thay.mp4`, undefined, sig));
+          doan.push({ canh: i, bd: bdC, dai: daiC, cho: true, file: await xuatPhimBanDo({ W, H, FPS: 30, DUR: daiC, ve: (c2d) => veTheCho(c2d, W, H, canh[i], i + 1) }, `canh-${so}-cho-thay.mp4`, undefined, sig) });
         }
       }
       setBan("Đang đưa vào dòng thời gian…");
       const st = useProjectStore.getState();
       const batDau = Math.max(0, useTimelineStore.getState().playheadPosition ?? 0);
       const ids: string[] = [];
-      for (const f of tep) {
-        const r = await st.importMedia(f);
-        if (!r.success || !r.actionId) throw new Error(r.error?.message ?? `Không nhập được ${f.name}.`);
+      for (const d of doan) {
+        const r = await st.importMedia(d.file);
+        if (!r.success || !r.actionId) throw new Error(r.error?.message ?? `Không nhập được ${d.file.name}.`);
         ids.push(r.actionId);
       }
       let trackId = "";
       let thieu = 0;
-      for (let i = 0; i < ids.length; i++) {
-        const bd = batDau + tg[i].bd;
-        const dai = tg[i].kt - tg[i].bd;
-        const r = i === 0 ? await useProjectStore.getState().addClipToNewTrack(ids[i], bd) : await useProjectStore.getState().addClip(trackId, ids[i], bd);
-        if (!r.success) throw new Error(r.error?.message ?? `Không đặt được cảnh ${i + 1}.`);
+      for (let j = 0; j < doan.length; j++) {
+        const bd = batDau + doan[j].bd;
+        const dai = doan[j].dai;
+        const r = j === 0 ? await useProjectStore.getState().addClipToNewTrack(ids[j], bd) : await useProjectStore.getState().addClip(trackId, ids[j], bd);
+        if (!r.success) throw new Error(r.error?.message ?? `Không đặt được cảnh ${doan[j].canh + 1}.`);
         const p = useProjectStore.getState().project;
-        const clip = p.timeline.tracks.flatMap((t) => t.clips).find((c) => c.mediaId === ids[i] && Math.abs(c.startTime - bd) < 0.01);
+        const clip = p.timeline.tracks.flatMap((t) => t.clips).find((c) => c.mediaId === ids[j] && Math.abs(c.startTime - bd) < 0.01);
         if (!clip) continue;
         trackId = clip.trackId;
-        const nguonDai = p.mediaLibrary.items.find((m) => m.id === ids[i])?.metadata.duration ?? dai;
+        const nguonDai = p.mediaLibrary.items.find((m) => m.id === ids[j])?.metadata.duration ?? dai;
         if (nguonDai > dai + 0.05) await useProjectStore.getState().trimClip(clip.id, clip.inPoint, clip.inPoint + dai);
-        else if (nguonDai < dai - 0.2) thieu++;
+        else if (nguonDai < dai - 0.2 && !(doan[j].flow && keoVua(clip.id, dai, nguonDai))) thieu++;
       }
+      const choCua = (i: number) => { const j = doan.findIndex((d) => d.canh === i && d.cho); return j >= 0 ? ids[j] : undefined; };
       // thẻ chờ của cảnh AI: nhớ lại để gắn video Flow sau; cảnh AI nào cũng có nhãn
       const dungFlow = canh.map((c) => c.loai === "ai" && !!c.ai?.tep && !!c.ai?.soat?.daXem);
-      setCanh((o) => o.map((c, i) => (c.loai === "ai" ? { ...c, ai: { ...c.ai, choMediaId: dungFlow[i] ? undefined : ids[i] } } : c)));
+      setCanh((o) => o.map((c, i) => (c.loai === "ai" ? { ...c, ai: { ...c.ai, choMediaId: dungFlow[i] ? undefined : choCua(i) } } : c)));
       let rangNhan: string | undefined;
       for (let i = 0; i < canh.length; i++) {
         if (canh[i].loai !== "ai") continue;
@@ -304,10 +344,12 @@ export const PhimDeTaiPanel: React.FC = () => {
       const g = await useProjectStore.getState().importMedia(new File([giong.wav], "giong-doc.wav", { type: "audio/wav" }));
       if (!g.success || !g.actionId) throw new Error("Không nhập được giọng đọc.");
       await useProjectStore.getState().addClipToNewTrack(g.actionId, batDau);
-      const pd = await useProjectStore.getState().importSRT(taoSrt(giong.cau, batDau), { maxWordsPerLine: khung === "doc" ? 5 : 7 });
+      const chuDong = khung === "doc" ? 5 : 7;
+      const pd = await useProjectStore.getState().importSRT(taoSrt(canBangDong(giong.cau, chuDong), batDau), { maxWordsPerLine: chuDong });
       if (!pd.success) throw new Error(`Đã đặt hình và giọng, nhưng chưa thêm được phụ đề: ${pd.errors.join("; ")}`);
-      setNguon(ghiNguon(canh.map((c, i) => (c.loai === "kho" ? chon[i] : null))));
-      toast.success("Đã dựng xong bản nháp", `${canh.length} cảnh, ${giong.thoiLuong.toFixed(0)} giây${thieu ? `; ${thieu} video ngắn hơn cảnh, nên chọn video dài hơn` : ""}.`);
+      setNguon(ghiNguon(daDung));
+      const lap = daDung.filter((ds, i) => ds.length && doan.filter((d) => d.canh === i).length > ds.length).length;
+      toast.success("Đã dựng xong bản nháp", `${canh.length} cảnh, ${giong.thoiLuong.toFixed(0)} giây${lap ? `; ${lap} cảnh phải lặp lại video vì video ngắn, nên tìm thêm video` : ""}${thieu ? `; ${thieu} đoạn video ngắn hơn dự kiến` : ""}.`);
     });
 
   const soCho = canh.filter((c, i) => (c.loai === "kho" ? !chon[i] : !(c.loai === "ai" && c.ai?.tep && c.ai.soat?.daXem))).length;
