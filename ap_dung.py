@@ -88,11 +88,12 @@ shutil.copy(UP / "LICENSE", UP / web / "public/giay-phep-openreel.txt")
 print("đã thêm giấy phép")
 
 # 8. Giọng đọc tiếng Việt (Gemini) và phụ đề khớp giọng: mã riêng trong thư mục nts/
-nts_dich = UP / web / "src/nts"
-nts_dich.mkdir(exist_ok=True)
-for f in sorted((pathlib.Path(__file__).resolve().parent / "nts").glob("*.ts*")):
-    shutil.copy(f, nts_dich / f.name)
-    print("đã chép", f.name)
+GOC = pathlib.Path(__file__).resolve().parent
+shutil.copytree(GOC / "nts", UP / web / "src/nts", dirs_exist_ok=True)
+print("đã chép nts/:", sorted(str(p.relative_to(GOC / "nts")) for p in (GOC / "nts").rglob("*") if p.is_file()))
+# Tệp tĩnh của phần riêng (bản đồ, phông chữ OFL) phục vụ ở /nts/
+shutil.copytree(GOC / "nts-public", UP / web / "public/nts", dirs_exist_ok=True)
+print("đã chép nts-public/ vào public/nts/")
 tts = f"{web}/src/components/editor/inspector/TextToSpeechPanel.tsx"
 sua(tts, 'import { useT } from "@openreel/i18n/react";\n',
     'import { useT } from "@openreel/i18n/react";\nimport { GiongVietPanel } from "../../../nts/GiongVietPanel";\n')
@@ -101,4 +102,12 @@ sua(tts, '      <audio ref={audioRef as React.RefObject<HTMLAudioElement>} onEnd
 # Phụ đề tự động (Whisper trên máy) mặc định nghe tiếng Việt
 sua(f"{web}/src/components/editor/WorkspaceTextPanel.tsx", 'const [language, setLanguage] = useState("en");', 'const [language, setLanguage] = useState("vi");')
 sua(f"{web}/src/components/editor/inspector/useAutoCaptions.ts", 'initialLanguage = "en",', 'initialLanguage = "vi",')
+# 9. Thẻ "Bản đồ" (bản đồ trận đánh) trong mục Tạo
+gp = f"{web}/src/components/editor/WorkspaceGeneratePanel.tsx"
+sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
+    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\n')
+sua(gp, '          { value: "music", label: "Music" },\n        ]}',
+    '          { value: "music", label: "Music" },\n          { value: "bando", label: "Bản đồ" },\n        ]}')
+sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
+    '          {tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
 print("XONG")

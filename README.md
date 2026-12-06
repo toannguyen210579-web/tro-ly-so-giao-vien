@@ -14,3 +14,5 @@ Thay đổi giai đoạn 1: tên app, tiếng Việt mặc định, tắt dịch
 ## Phần riêng của Nguyen Toan Studio (thư mục `nts/`)
 - `giong-viet.ts`: gọi Gemini đọc lời tiếng Việt một lần, tìm chỗ ngừng giữa các câu để làm phụ đề khớp giọng.
 - `GiongVietPanel.tsx`: ô "Giọng đọc tiếng Việt" trong Âm thanh > Văn bản thành giọng nói. Khóa Gemini do người dùng dán, chỉ lưu trên máy họ.
+- `ban-do/bach-dang.ts`, `ban-do/xuat-phim.ts`, `BanDoPanel.tsx`: thẻ "Bản đồ" trong mục Tạo, dựng đoạn phim bản đồ trận đánh (mẫu đầu: Bạch Đằng 1288), sửa chữ, xem trước, mã hóa MP4 trong trình duyệt, đưa vào phim.
+- `nts-public/`: địa hình, đường sông của mẫu bản đồ và phông Montserrat, Lora (giấy phép SIL OFL), phục vụ ở `/nts/`.
