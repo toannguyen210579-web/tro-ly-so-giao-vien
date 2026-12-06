@@ -1,7 +1,7 @@
 // Thẻ "Đề tài" trong mục Tạo AI: gõ đề tài → Gemini soạn lời chia cảnh (người dùng sửa) → tìm video kho từng cảnh
 // → dựng: giọng đọc, phụ đề, video theo đúng thời lượng từng cảnh, cảnh bản đồ/AI để thẻ chờ thay.
 // Mã riêng của Nguyen Toan Studio (NTS Dựng Phim), không thuộc OpenReel.
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button, Card, Textarea } from "@openreel/ui";
 import { useProjectStore } from "../stores/project-store";
 import { useTimelineStore } from "../stores/timeline-store";
@@ -10,6 +10,9 @@ import { taoGiongViet, taoSrt } from "./giong-viet";
 import { ghiNguon, soanKichBan, thoiGianCanh, timVideo, type Canh, type LoaiCanh, type VideoKho } from "./phim-de-tai";
 import { xuatPhimBanDo } from "./ban-do/xuat-phim";
 import { napPhong } from "./ban-do/kich-ban";
+import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
+import { CanhAiO } from "./CanhAiO";
+import { NHAN_AI, type CanhAi } from "./canh-ai";
 
 const doc = (k: string) => {
   try {
@@ -46,6 +49,47 @@ function caiDatGiong(): CaiDatGiong {
   }
 }
 
+/** Nháp lưu trên máy (không gồm tệp video), để hôm sau gắn tiếp cảnh AI vào đúng thẻ chờ. */
+interface Nhap {
+  deTai: string;
+  phut: number;
+  khung: "ngang" | "doc";
+  tieuDe: string;
+  canh: Canh[];
+  chon: Array<VideoKho | null>;
+  tuLieu: string;
+  phongCach: string;
+}
+const KHOA_NHAP = "nts-de-tai-nhap";
+function docNhap(): Partial<Nhap> {
+  try {
+    return JSON.parse(doc(KHOA_NHAP) || "{}") as Partial<Nhap>;
+  } catch {
+    return {};
+  }
+}
+
+/** Nhãn "Cảnh minh họa tạo bằng AI" ở góc trên bên trái trong lúc cảnh AI hiện. */
+async function themNhanAi(bd: number, dai: number, doc: boolean, rang?: string): Promise<string | undefined> {
+  const tc = await insertTimelineOverlay(
+    bd,
+    dai,
+    (tid) =>
+      useProjectStore.getState().createTextClip(tid, bd, NHAN_AI, dai, {
+        fontSize: doc ? 34 : 30,
+        fontWeight: 600,
+        color: "#ffffff",
+        strokeWidth: 0,
+        textAlign: "left",
+        backgroundBox: { color: "rgba(0,0,0,0.55)", paddingX: 14, paddingY: 8, radius: 6 },
+      }),
+    rang,
+  );
+  if (!tc) return rang;
+  useProjectStore.getState().updateTextTransform(tc.id, { position: { x: 0.03, y: doc ? 0.23 : 0.05 }, anchor: { x: 0, y: 0 } });
+  return tc.trackId;
+}
+
 /** Thẻ chờ cho cảnh bản đồ, cảnh AI: nền tối, ghi loại cảnh và mô tả, để thay sau. */
 function veTheCho(c2d: OffscreenCanvasRenderingContext2D, W: number, H: number, canh: Canh, so: number) {
   const g = c2d.createLinearGradient(0, 0, W, H);
@@ -80,13 +124,16 @@ function veTheCho(c2d: OffscreenCanvasRenderingContext2D, W: number, H: number, 
 }
 
 export const PhimDeTaiPanel: React.FC = () => {
-  const [deTai, setDeTai] = useState("");
-  const [phut, setPhut] = useState(3);
-  const [khung, setKhung] = useState<"ngang" | "doc">("ngang");
-  const [tieuDe, setTieuDe] = useState("");
-  const [canh, setCanh] = useState<Canh[]>([]);
-  const [ketQua, setKetQua] = useState<Array<VideoKho[] | null>>([]);
-  const [chon, setChon] = useState<Array<VideoKho | null>>([]);
+  const [nhap] = useState(docNhap);
+  const [deTai, setDeTai] = useState(nhap.deTai ?? "");
+  const [phut, setPhut] = useState(nhap.phut ?? 3);
+  const [khung, setKhung] = useState<"ngang" | "doc">(nhap.khung ?? "ngang");
+  const [tieuDe, setTieuDe] = useState(nhap.tieuDe ?? "");
+  const [canh, setCanh] = useState<Canh[]>(nhap.canh ?? []);
+  const [ketQua, setKetQua] = useState<Array<VideoKho[] | null>>(() => (nhap.canh ?? []).map(() => null));
+  const [chon, setChon] = useState<Array<VideoKho | null>>(() => (nhap.canh ?? []).map((_, i) => nhap.chon?.[i] ?? null));
+  const [tuLieu, setTuLieu] = useState(nhap.tuLieu ?? "");
+  const [phongCach, setPhongCach] = useState(nhap.phongCach ?? "");
   const [khoaPexels, setKhoaPexels] = useState(() => doc("nts-pexels-khoa"));
   const [khoaPixabay, setKhoaPixabay] = useState(() => doc("nts-pixabay-khoa"));
   const [ban, setBan] = useState("");
@@ -95,6 +142,17 @@ export const PhimDeTaiPanel: React.FC = () => {
   const dung = useRef<AbortController | null>(null);
 
   const khoaGemini = doc("nts-gemini-khoa");
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const gon: Nhap = {
+        deTai, phut, khung, tieuDe, chon, tuLieu, phongCach,
+        canh: canh.map((c) => (c.ai ? { ...c, ai: { phieu: c.ai.phieu, cauLenh: c.ai.cauLenh, choMediaId: c.ai.choMediaId, saiLanTruoc: c.ai.saiLanTruoc } } : c)),
+      };
+      ghi(KHOA_NHAP, JSON.stringify(gon));
+    }, 400);
+    return () => clearTimeout(t);
+  }, [deTai, phut, khung, tieuDe, canh, chon, tuLieu, phongCach]);
 
   const chay = async (ten: string, viec: (sig: AbortSignal) => Promise<void>) => {
     setLoi("");
@@ -117,6 +175,7 @@ export const PhimDeTaiPanel: React.FC = () => {
       setTieuDe(kb.tieuDe);
       setCanh(kb.canh);
       setKetQua(kb.canh.map(() => null));
+      setPhongCach("");
       setChon(kb.canh.map(() => null));
       setNguon("");
     });
@@ -137,6 +196,44 @@ export const PhimDeTaiPanel: React.FC = () => {
     });
 
   const suaCanh = (i: number, sua: Partial<Canh>) => setCanh((o) => o.map((c, k) => (k === i ? { ...c, ...sua } : c)));
+  const suaAi = (i: number, sua: Partial<CanhAi>) => setCanh((o) => o.map((c, k) => (k === i ? { ...c, ai: { ...c.ai, ...sua } } : c)));
+  const lamMoi = () => {
+    setDeTai(""); setTieuDe(""); setCanh([]); setKetQua([]); setChon([]); setTuLieu(""); setPhongCach(""); setNguon("");
+  };
+
+  /** Cảnh AI đã soát: thay thẻ chờ trên dòng thời gian (giữ đúng chỗ và thời lượng). */
+  const thayVaoPhim = async (i: number) => {
+    const ai = canh[i].ai;
+    if (!ai?.tep || !ai.soat?.daXem) throw new Error("Cần gắn video Flow và xác nhận đã soát trước.");
+    const st = useProjectStore.getState();
+    const p = st.project;
+    const cho = ai.choMediaId ? p.timeline.tracks.flatMap((t) => t.clips).find((c) => c.mediaId === ai.choMediaId) : undefined;
+    if (!cho) {
+      toast.success(`Cảnh ${i + 1} đã sẵn sàng`, ai.choMediaId ? "Không thấy thẻ chờ trên dòng thời gian (có thể đã xóa hoặc đang mở phim khác); video sẽ được dùng khi dựng lại bản nháp." : "Video này sẽ được dùng khi bấm Dựng bản nháp.");
+      return;
+    }
+    const { trackId, startTime, duration } = cho;
+    const r = await st.importMedia(ai.tep);
+    if (!r.success || !r.actionId) throw new Error(r.error?.message ?? `Không nhập được ${ai.tep.name}.`);
+    const moi = r.actionId;
+    st.beginHistoryGroup(`Thay cảnh AI ${i + 1}`);
+    try {
+      const xoa = await useProjectStore.getState().removeClip(cho.id);
+      if (!xoa.success) throw new Error(xoa.error?.message ?? "Không gỡ được thẻ chờ.");
+      const them = await useProjectStore.getState().addClip(trackId, moi, startTime);
+      if (!them.success) throw new Error(them.error?.message ?? "Không đặt được cảnh vào chỗ thẻ chờ.");
+      const p2 = useProjectStore.getState().project;
+      const clip = p2.timeline.tracks.flatMap((t) => t.clips).find((c) => c.mediaId === moi && Math.abs(c.startTime - startTime) < 0.01);
+      const dai = p2.mediaLibrary.items.find((m) => m.id === moi)?.metadata.duration ?? duration;
+      if (clip && dai > duration + 0.05) await useProjectStore.getState().trimClip(clip.id, clip.inPoint, clip.inPoint + duration);
+      if (dai < duration - 0.2) toast.warning(`Cảnh ${i + 1} ngắn hơn chỗ trống`, `Video ${dai.toFixed(1)} giây, chỗ cần ${duration.toFixed(1)} giây. Tạo thêm một cảnh Flow nối tiếp hoặc rút lời đọc.`);
+    } finally {
+      useProjectStore.getState().endHistoryGroup();
+    }
+    await useProjectStore.getState().deleteMedia(ai.choMediaId!).catch(() => undefined);
+    suaAi(i, { choMediaId: undefined });
+    toast.success(`Đã thay cảnh ${i + 1}`, "Nhãn \"Cảnh minh họa tạo bằng AI\" đã có sẵn ở đoạn này.");
+  };
   const boCanh = (i: number) => {
     setCanh((o) => o.filter((_, k) => k !== i));
     setKetQua((o) => o.filter((_, k) => k !== i));
@@ -157,7 +254,10 @@ export const PhimDeTaiPanel: React.FC = () => {
       for (let i = 0; i < canh.length; i++) {
         const dai = Math.max(0.5, tg[i].kt - tg[i].bd);
         const v = canh[i].loai === "kho" ? chon[i] : null;
-        if (v) {
+        const flow = canh[i].loai === "ai" && canh[i].ai?.tep && canh[i].ai?.soat?.daXem ? canh[i].ai!.tep! : null;
+        if (flow) {
+          tep.push(flow);
+        } else if (v) {
           setBan(`Đang tải video cảnh ${i + 1}/${canh.length}…`);
           const r = await fetch(v.url, { signal: sig });
           if (!r.ok) throw new Error(`Không tải được video cảnh ${i + 1} (${v.nguon}, lỗi ${r.status}). Chọn video khác.`);
@@ -192,6 +292,15 @@ export const PhimDeTaiPanel: React.FC = () => {
         if (nguonDai > dai + 0.05) await useProjectStore.getState().trimClip(clip.id, clip.inPoint, clip.inPoint + dai);
         else if (nguonDai < dai - 0.2) thieu++;
       }
+      // thẻ chờ của cảnh AI: nhớ lại để gắn video Flow sau; cảnh AI nào cũng có nhãn
+      const dungFlow = canh.map((c) => c.loai === "ai" && !!c.ai?.tep && !!c.ai?.soat?.daXem);
+      setCanh((o) => o.map((c, i) => (c.loai === "ai" ? { ...c, ai: { ...c.ai, choMediaId: dungFlow[i] ? undefined : ids[i] } } : c)));
+      let rangNhan: string | undefined;
+      for (let i = 0; i < canh.length; i++) {
+        if (canh[i].loai !== "ai") continue;
+        setBan(`Đang gắn nhãn AI cảnh ${i + 1}…`);
+        rangNhan = await themNhanAi(batDau + tg[i].bd, tg[i].kt - tg[i].bd, khung === "doc", rangNhan);
+      }
       const g = await useProjectStore.getState().importMedia(new File([giong.wav], "giong-doc.wav", { type: "audio/wav" }));
       if (!g.success || !g.actionId) throw new Error("Không nhập được giọng đọc.");
       await useProjectStore.getState().addClipToNewTrack(g.actionId, batDau);
@@ -201,7 +310,7 @@ export const PhimDeTaiPanel: React.FC = () => {
       toast.success("Đã dựng xong bản nháp", `${canh.length} cảnh, ${giong.thoiLuong.toFixed(0)} giây${thieu ? `; ${thieu} video ngắn hơn cảnh, nên chọn video dài hơn` : ""}.`);
     });
 
-  const soCho = canh.filter((c, i) => c.loai !== "kho" || !chon[i]).length;
+  const soCho = canh.filter((c, i) => (c.loai === "kho" ? !chon[i] : !(c.loai === "ai" && c.ai?.tep && c.ai.soat?.daXem))).length;
 
   return (
     <Card className="min-w-0 rounded-[7px] shadow-none bg-bg-1 text-fg p-2.5 border border-accent/40 space-y-2.5">
@@ -269,6 +378,22 @@ export const PhimDeTaiPanel: React.FC = () => {
             <span className={nhan}>Tên phim</span>
             <input className={oNhap} value={tieuDe} onChange={(e) => setTieuDe(e.currentTarget.value)} />
           </label>
+          {canh.some((c) => c.loai === "ai") && (
+            <details className="rounded-[7px] border border-border p-2 text-[10px] text-fg-3" open={!tuLieu}>
+              <summary className="cursor-pointer text-fg-2">Cảnh AI: tư liệu đã kiểm, phong cách chung</summary>
+              <div className="mt-2 space-y-1.5">
+                <span className="block">
+                  Dán ghi chép tư liệu đã kiểm (kiến trúc, trang phục, vũ khí, người và vật chính, có nguồn). Gemini soát và viết câu lệnh theo tư liệu này trước, rồi mới tới hiểu biết của nó.
+                </span>
+                <Textarea value={tuLieu} rows={4} placeholder="Ví dụ: Cajamarca 1532: quảng trường tam giác, ba dãy nhà dài thấp bằng đá và gạch bùn, cửa hình thang, không có vòm..."
+                  onChange={(e) => setTuLieu(e.currentTarget.value)}
+                  className="w-full resize-y rounded-[7px] border border-border bg-bg-1 px-2 py-1 text-[11px] leading-4 text-fg-2 outline-none focus:border-accent" />
+                <span className="block">Phong cách chung (giống nhau cho mọi cảnh AI để liền mạch; để trống thì cảnh AI đầu tiên tự đặt):</span>
+                <input className={oNhap} value={phongCach} placeholder="Style: ..." onChange={(e) => setPhongCach(e.currentTarget.value)} />
+                <span className="block">Mỗi ngày Flow miễn phí khoảng 5 cảnh 8 giây. Phim nên có tối đa 5–6 cảnh AI, dưới 1/4 thời lượng.</span>
+              </div>
+            </details>
+          )}
           {canh.map((c, i) => (
             <div key={i} className="space-y-1 rounded-[7px] border border-border p-1.5">
               <div className="flex items-center gap-1.5">
@@ -305,6 +430,20 @@ export const PhimDeTaiPanel: React.FC = () => {
               ) : (
                 <input className={oNhap} value={c.moTa} placeholder="mô tả cảnh cần làm" onChange={(e) => suaCanh(i, { moTa: e.currentTarget.value })} />
               )}
+              {c.loai === "ai" && (
+                <CanhAiO
+                  so={i + 1}
+                  canh={c}
+                  khoa={khoaGemini}
+                  phim={{ deTai, tieuDe, tuLieu, phongCach, khung }}
+                  quanh={[canh[i - 1]?.loi, c.loi, canh[i + 1]?.loi].filter(Boolean).join(" / ")}
+                  ban={!!ban}
+                  chay={chay}
+                  suaAi={(sua) => suaAi(i, sua)}
+                  datPhongCach={setPhongCach}
+                  thayVaoPhim={() => thayVaoPhim(i)}
+                />
+              )}
             </div>
           ))}
           <Button type="button" variant="secondary" className="h-8 w-full text-[11px]" disabled={!!ban} onClick={() => void timTatCa()}>
@@ -313,6 +452,7 @@ export const PhimDeTaiPanel: React.FC = () => {
           <Button type="button" className="h-8 w-full text-[12px]" disabled={!!ban || !canh.length} onClick={() => void dungPhim()}>
             Dựng bản nháp ({canh.length} cảnh{soCho ? `, ${soCho} thẻ chờ thay` : ""})
           </Button>
+          <button type="button" className="block text-[10px] text-fg-3 underline" disabled={!!ban} onClick={lamMoi}>Bắt đầu phim mới (xóa kịch bản đang soạn)</button>
         </div>
       )}
 

@@ -109,6 +109,8 @@ sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
 # hai thẻ của mình đứng đầu hàng thẻ (hàng thẻ hẹp, thẻ cuối hay bị khuất)
 sua(gp, '        options={[\n          { value: "image", label: "Image" },',
     '        options={[\n          { value: "detai", label: "Đề tài" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
+# mở mục Tạo AI là thấy ngay thẻ Đề tài
+sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("detai");')
 sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
     '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
 print("XONG")

@@ -9,6 +9,8 @@ export interface Canh {
   tuKhoa: string;
   loai: LoaiCanh;
   moTa: string;
+  /** Phần riêng của cảnh AI (câu lệnh Flow, video đã tạo, kết quả soát). */
+  ai?: import("./canh-ai").CanhAi;
 }
 
 export interface KichBanPhim {
@@ -32,13 +34,16 @@ interface TraLoiChu {
   candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
 }
 
-async function goiChu(khoa: string, noiDung: string, signal?: AbortSignal): Promise<string> {
+export type PhanGemini = { text: string } | { inlineData: { mimeType: string; data: string } };
+
+/** Gọi mẫu chữ Gemini, trả JSON dạng chữ; hết lượt hoặc lỗi thì chuyển mẫu sau. */
+export async function goiGemini(khoa: string, phan: PhanGemini[], viec: string, signal?: AbortSignal): Promise<string> {
   let loiCuoi = "";
   for (const mau of MAU_CHU) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mau}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": khoa.trim() },
-      body: JSON.stringify({ contents: [{ parts: [{ text: noiDung }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }),
+      body: JSON.stringify({ contents: [{ parts: phan }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }),
       signal,
     });
     if (res.ok) {
@@ -52,8 +57,19 @@ async function goiChu(khoa: string, noiDung: string, signal?: AbortSignal): Prom
     if (res.status === 400 && /API key|API_KEY/i.test(than)) throw new Error("Khóa Gemini không đúng. Kiểm tra lại khóa ở ô Giọng đọc tiếng Việt.");
     loiCuoi = `${mau}: lỗi ${res.status}`;
   }
-  throw new Error(`Gemini không soạn được kịch bản (${loiCuoi}). Thử lại sau ít phút.`);
+  throw new Error(`Gemini không ${viec} được (${loiCuoi}). Thử lại sau ít phút.`);
 }
+
+/** Đọc JSON Gemini trả về (bỏ rào ```json nếu có). */
+export function docJson(raw: string, loi: string): unknown {
+  try {
+    return JSON.parse(raw.replace(/^```(json)?|```$/g, "").trim());
+  } catch {
+    throw new Error(loi);
+  }
+}
+
+const goiChu = (khoa: string, noiDung: string, signal?: AbortSignal) => goiGemini(khoa, [{ text: noiDung }], "soạn kịch bản", signal);
 
 /** Gemini soạn lời đọc chia cảnh. Người dùng phải soát lại số liệu trước khi dùng. */
 export async function soanKichBan(
@@ -76,20 +92,14 @@ Yêu cầu:
   "kho": dùng video có sẵn trên kho miễn phí (phong cảnh, đồ vật, thành phố, thiên nhiên, cảnh đời thường ngày nay);
   "ban-do": cần bản đồ động (địa danh, đường hành quân, lãnh thổ);
   "ai": cảnh tái hiện người, sự kiện xa xưa mà kho video không thể có.
-  Ưu tiên "kho"; "ai" tối đa 1/4 số cảnh.
+  Ưu tiên "kho"; "ai" tối đa 1/4 số cảnh và không quá 6 cảnh; cảnh có tư liệu thật hoặc bản đồ thì không dùng "ai".
 - "tuKhoa": 2 đến 4 từ tiếng Anh để tìm video kho (ví dụ "andes mountains clouds"), không ghi tên người.
 - "moTa": mô tả ngắn hình cần có, tiếng Việt.
 - Viết xong, tự soát từng câu với hiểu biết đã được kiểm chứng: câu nào không chắc đúng thì viết lại thận trọng hơn hoặc bỏ; không phóng đại ("vĩ đại", "tột cùng", "hoàn toàn").
 
 Trả về đúng JSON dạng: {"tieuDe": "...", "canh": [{"loi": "...", "tuKhoa": "...", "loai": "kho", "moTa": "..."}]}`;
   const raw = await goiChu(khoa, loiDan, signal);
-  let j: unknown;
-  try {
-    j = JSON.parse(raw.replace(/^```(json)?|```$/g, "").trim());
-  } catch {
-    throw new Error("Gemini trả về kịch bản sai định dạng. Bấm soạn lại.");
-  }
-  const k = j as Partial<KichBanPhim>;
+  const k = docJson(raw, "Gemini trả về kịch bản sai định dạng. Bấm soạn lại.") as Partial<KichBanPhim>;
   const canh = (k.canh ?? [])
     .filter((c) => c && typeof c.loi === "string" && c.loi.trim())
     .map((c) => ({
