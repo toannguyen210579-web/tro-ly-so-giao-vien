@@ -28,6 +28,20 @@ web = "apps/web"
 sua(f"{web}/index.html", "<title>OpenReel Video - Professional Video Editor</title>", f"<title>{TEN_DAI}</title>")
 sua(f"{web}/src/components/welcome/WelcomeScreen.tsx", "                  Open Reel Video\n", f"                  {TEN}\n")
 sua(f"{web}/src/pages/SharePage.tsx", '<a href="#/editor">Open Reel Video</a>', f'<a href="#/editor">{TEN}</a>')
+# Tên hãng ở góc trên bên trái trình dựng
+sua(f"{web}/src/components/editor/Toolbar.tsx", 'icons/editor-reel.svg`} alt="" />OpenReel', f'icons/editor-reel.svg`}} alt="" />{TEN}')
+# Sau mỗi lần cập nhật, tab đang mở có thể còn trỏ tới tệp cũ đã bị thay: tự tải lại trang một lần
+sua(f"{web}/index.html", "  </head>", '''    <script>
+      window.addEventListener("vite:preloadError", function (e) {
+        try {
+          if (sessionStorage.getItem("nts-tai-lai")) return;
+          sessionStorage.setItem("nts-tai-lai", "1");
+        } catch (_) {}
+        e.preventDefault();
+        location.reload();
+      });
+    </script>
+  </head>''')
 
 # 2. Tệp manifest (cài như ứng dụng)
 mp = UP / web / "public/manifest.json"
@@ -72,4 +86,19 @@ shutil.copy(UP / "LICENSE", UP / web / "public/giay-phep-openreel.txt")
     "(https://github.com/Augani/openreel-video), giấy phép MIT, xem giay-phep-openreel.txt.\n",
     encoding="utf-8")
 print("đã thêm giấy phép")
+
+# 8. Giọng đọc tiếng Việt (Gemini) và phụ đề khớp giọng: mã riêng trong thư mục nts/
+nts_dich = UP / web / "src/nts"
+nts_dich.mkdir(exist_ok=True)
+for f in sorted((pathlib.Path(__file__).resolve().parent / "nts").glob("*.ts*")):
+    shutil.copy(f, nts_dich / f.name)
+    print("đã chép", f.name)
+tts = f"{web}/src/components/editor/inspector/TextToSpeechPanel.tsx"
+sua(tts, 'import { useT } from "@openreel/i18n/react";\n',
+    'import { useT } from "@openreel/i18n/react";\nimport { GiongVietPanel } from "../../../nts/GiongVietPanel";\n')
+sua(tts, '      <audio ref={audioRef as React.RefObject<HTMLAudioElement>} onEnded={handleAudioEnded} className="hidden" />\n',
+    '      <audio ref={audioRef as React.RefObject<HTMLAudioElement>} onEnded={handleAudioEnded} className="hidden" />\n\n      <GiongVietPanel />\n')
+# Phụ đề tự động (Whisper trên máy) mặc định nghe tiếng Việt
+sua(f"{web}/src/components/editor/WorkspaceTextPanel.tsx", 'const [language, setLanguage] = useState("en");', 'const [language, setLanguage] = useState("vi");')
+sua(f"{web}/src/components/editor/inspector/useAutoCaptions.ts", 'initialLanguage = "en",', 'initialLanguage = "vi",')
 print("XONG")

@@ -10,3 +10,7 @@ chạy `ap_dung.py` để áp thay đổi của mình, đóng gói, rồi đưa 
 
 Thay đổi giai đoạn 1: tên app, tiếng Việt mặc định, tắt dịch vụ đám mây và thống kê của OpenReel
 (không gửi dữ liệu người dùng ra ngoài), giữ giấy phép.
+
+## Phần riêng của Nguyen Toan Studio (thư mục `nts/`)
+- `giong-viet.ts`: gọi Gemini đọc lời tiếng Việt một lần, tìm chỗ ngừng giữa các câu để làm phụ đề khớp giọng.
+- `GiongVietPanel.tsx`: ô "Giọng đọc tiếng Việt" trong Âm thanh > Văn bản thành giọng nói. Khóa Gemini do người dùng dán, chỉ lưu trên máy họ.
