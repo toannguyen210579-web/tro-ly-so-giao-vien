@@ -16,6 +16,7 @@ import { v4 as uuidv4 } from "uuid";
 import { commit } from "../services/premiere-edit-commands";
 import { CanhAiO } from "./CanhAiO";
 import { NHAN_AI, type CanhAi } from "./canh-ai";
+import { laBanMayTinh, useKhoaGemini } from "./khoa-gemini";
 
 const doc = (k: string) => {
   try {
@@ -150,7 +151,7 @@ export const PhimDeTaiPanel: React.FC = () => {
   const [nguon, setNguon] = useState("");
   const dung = useRef<AbortController | null>(null);
 
-  const khoaGemini = doc("nts-gemini-khoa");
+  const { khoa: khoaGemini } = useKhoaGemini();
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -365,7 +366,9 @@ export const PhimDeTaiPanel: React.FC = () => {
 
       {!khoaGemini && (
         <div className="rounded-[7px] border border-amber-500/30 bg-status-warning/10 p-2 text-[10px] text-amber-300">
-          Cần khóa Gemini: dán ở ô Giọng đọc tiếng Việt (Âm thanh &gt; Lời thuyết minh &gt; Text to phát biểu) rồi mở lại thẻ này.
+          {laBanMayTinh()
+            ? "Chưa tìm thấy khóa Gemini: để tệp gemini_key.txt (chỉ chứa khóa) ở D:\\VIET NAM TIEU DIEM, hoặc dán khóa hay chọn tệp khóa ở ô Giọng đọc tiếng Việt (Âm thanh > Lời thuyết minh > Text to phát biểu), rồi mở lại thẻ này."
+            : "Cần khóa Gemini: dán ở ô Giọng đọc tiếng Việt (Âm thanh > Lời thuyết minh > Text to phát biểu) rồi mở lại thẻ này."}
         </div>
       )}
 

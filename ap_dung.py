@@ -118,7 +118,9 @@ sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
 dk = "apps/desktop"
 if (UP / dk).is_dir():
     sua(f"{dk}/electron-builder.yml", "appId: video.openreel.desktop", "appId: vn.nguyentoanstudio.dungphim")
-    sua(f"{dk}/electron-builder.yml", "productName: OpenReel\n", f"productName: {TEN}\nexecutableName: NTS-Dung-Phim\n")
+    sua(f"{dk}/electron-builder.yml", "productName: OpenReel\n", f"productName: {TEN}\nexecutableName: NTS-Dung-Phim\n"
+        # Tên gói trong bản đóng gói: thư mục cài và thư mục dữ liệu mang tên mình (không còn @openreel/desktop)
+        f"extraMetadata:\n  name: nts-dung-phim\n  productName: {TEN}\n")
     sua(f"{dk}/electron-builder.yml", "artifactName: ${productName}-${version}-${arch}.${ext}",
         "artifactName: NTS-Dung-Phim-${version}-${arch}.${ext}")
     sua(f"{dk}/electron-builder.yml",

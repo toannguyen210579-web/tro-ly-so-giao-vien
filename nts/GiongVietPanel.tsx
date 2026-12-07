@@ -16,17 +16,10 @@ import {
   uocGiay,
   type KetQuaGiong,
 } from "./giong-viet";
+import { KHOA_MAY, chonTepKhoa, docKhoaDaLuu, laBanMayTinh, moTaNguon, timKhoa } from "./khoa-gemini";
 
-const KHOA_MAY = "nts-gemini-khoa";
 const CAI_DAT = "nts-giong-cai-dat";
 
-function docKhoa(): string {
-  try {
-    return localStorage.getItem(KHOA_MAY) ?? "";
-  } catch {
-    return "";
-  }
-}
 
 interface CaiDat {
   giong: string;
@@ -60,7 +53,8 @@ const oChon =
 const nhan = "block text-[11px] font-medium text-text-secondary mb-1";
 
 export const GiongVietPanel: React.FC = () => {
-  const [khoa, setKhoa] = useState(docKhoa);
+  const [khoa, setKhoa] = useState(docKhoaDaLuu);
+  const [nguonKhoa, setNguonKhoa] = useState(() => (docKhoaDaLuu() ? "may" : ""));
   const [nhapKhoa, setNhapKhoa] = useState("");
   const [doiKhoa, setDoiKhoa] = useState(false);
   const [vanBan, setVanBan] = useState("");
@@ -75,6 +69,28 @@ export const GiongVietPanel: React.FC = () => {
   const url = useMemo(() => (kq ? URL.createObjectURL(kq.wav) : ""), [kq]);
   useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
   useEffect(() => () => dung.current?.abort(), []);
+  // Bản máy tính: chưa dán khóa thì tự đọc tệp khóa có sẵn trên ổ đĩa
+  useEffect(() => {
+    if (khoa) return;
+    let huy = false;
+    void timKhoa().then((r) => {
+      if (!huy && r.khoa) {
+        setKhoa(r.khoa);
+        setNguonKhoa(r.nguon);
+      }
+    });
+    return () => {
+      huy = true;
+    };
+  }, [khoa]);
+  const chonTep = async () => {
+    const r = await chonTepKhoa();
+    if (r.khoa) {
+      setKhoa(r.khoa);
+      setNguonKhoa(r.nguon);
+      setDoiKhoa(false);
+    }
+  };
   useEffect(() => {
     try {
       localStorage.setItem(CAI_DAT, JSON.stringify(cd));
@@ -95,6 +111,7 @@ export const GiongVietPanel: React.FC = () => {
       // Trình duyệt chặn lưu: khóa chỉ dùng trong phiên này
     }
     setKhoa(k);
+    setNguonKhoa("may");
     setNhapKhoa("");
     setDoiKhoa(false);
   };
@@ -179,10 +196,15 @@ export const GiongVietPanel: React.FC = () => {
               Lưu khóa
             </Button>
           </div>
+          {laBanMayTinh() && (
+            <button type="button" className="text-[10px] text-amber-200 underline hover:text-fg" onClick={() => void chonTep()}>
+              Hoặc chọn tệp khóa trên máy (tệp .txt chỉ chứa khóa)
+            </button>
+          )}
         </div>
       ) : (
         <div className="flex items-center justify-between text-[10px] text-fg-3">
-          <span>Đã có khóa Gemini trên máy này.</span>
+          <span className="min-w-0 truncate" title={moTaNguon(nguonKhoa)}>{moTaNguon(nguonKhoa) || "Đã có khóa Gemini."}</span>
           <button type="button" className="underline hover:text-fg" onClick={() => setDoiKhoa(true)}>
             Đổi khóa
           </button>
