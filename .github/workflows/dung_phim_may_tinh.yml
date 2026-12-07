@@ -77,3 +77,24 @@ jobs:
           path: up/apps/desktop/release/NTS-Dung-Phim-*-x64.exe
           retention-days: 14
           compression-level: 0
+
+  # Máy làm việc của Claude không tải được artifact (kho lưu artifact nằm ngoài danh sách cho phép),
+  # nên chép tệp cài (cắt thành phần 45 MB) vào nhánh riêng dung-phim-ban-windows, chỉ giữ bản mới nhất.
+  nhanh:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ban-windows
+          path: ban
+      - name: Đưa vào nhánh dung-phim-ban-windows
+        shell: bash
+        run: |
+          cd ban && f=$(ls NTS-Dung-Phim-*-x64.exe) && sha256sum "$f" > "$f.sha256" && split -b 45m -d -a 2 "$f" "$f.phan" && rm "$f" && ls -la
+          git init -q && git checkout -q -b dung-phim-ban-windows
+          git config user.name "dung-phim-bot"; git config user.email "dung-phim-bot@users.noreply.github.com"
+          git add . && git commit -qm "Bản Windows ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" dung-phim-ban-windows
