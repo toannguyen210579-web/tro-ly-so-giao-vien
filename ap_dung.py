@@ -113,4 +113,36 @@ sua(gp, '        options={[\n          { value: "image", label: "Image" },',
 sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("detai");')
 sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
     '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
+# 10. Bản chạy trên máy tính (Electron, thư mục apps/desktop của OpenReel): tên, biểu tượng, tắt tự cập nhật
+#     và tắt gửi báo lỗi về máy chủ OpenReel. Không ảnh hưởng bản trang web.
+dk = "apps/desktop"
+if (UP / dk).is_dir():
+    sua(f"{dk}/electron-builder.yml", "appId: video.openreel.desktop", "appId: vn.nguyentoanstudio.dungphim")
+    sua(f"{dk}/electron-builder.yml", "productName: OpenReel\n", f"productName: {TEN}\nexecutableName: NTS-Dung-Phim\n")
+    sua(f"{dk}/electron-builder.yml", "artifactName: ${productName}-${version}-${arch}.${ext}",
+        "artifactName: NTS-Dung-Phim-${version}-${arch}.${ext}")
+    sua(f"{dk}/electron-builder.yml",
+        "publish:\n  provider: generic\n  url: https://github.com/Augani/openreel-video/releases/latest/download\n  channel: latest\n",
+        "publish: null\n")
+    # Cài một chạm cho riêng người dùng (không hỏi quyền quản trị), tạo lối tắt trên màn hình
+    sua(f"{dk}/electron-builder.yml", "win:\n  icon: build/icon.png\n",
+        "nsis:\n  oneClick: true\n  perMachine: false\n  createDesktopShortcut: always\n  shortcutName: " + TEN + "\nwin:\n  icon: build/icon.png\n")
+    pj = UP / dk / "package.json"
+    j = json.loads(pj.read_text(encoding="utf-8"))
+    j["version"] = (GOC_VERSION := (pathlib.Path(__file__).resolve().parent / "nts-desktop/PHIEN_BAN").read_text().strip())
+    j["description"] = f"{TEN}: dựng phim trên máy tính, dựa trên OpenReel Video (MIT)"
+    j["author"] = {"name": "Nguyen Toan Studio", "email": "contact@nguyentoanstudio.com"}
+    j["homepage"] = "https://nguyentoanstudio.com"
+    pj.write_text(json.dumps(j, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("đã sửa apps/desktop/package.json, phiên bản", GOC_VERSION)
+    shutil.copy(pathlib.Path(__file__).resolve().parent / "nts-desktop/icon.png", UP / dk / "build/icon.png")
+    print("đã thay biểu tượng")
+    # Không tự tải bản cập nhật của OpenReel đè lên app của mình
+    sua(f"{dk}/src/main/updater.ts", "  if (!app.isPackaged) return;\n  // Called once per window shown",
+        "  if (!app.isPackaged || process.env.NTS_CAP_NHAT !== \"1\") return;\n  // Called once per window shown")
+    # Không gửi báo lỗi (kèm thông tin máy) về api.openreel.video
+    sua(f"{dk}/src/main/crash-reporter.ts", "async function send(report: CrashReportInput): Promise<void> {\n",
+        "async function send(report: CrashReportInput): Promise<void> {\n  if (!process.env.OPENREEL_CRASH_ENDPOINT) return;\n")
+    sua(f"{dk}/src/preload/index.ts", 'publicOrigin: "https://openreel-3pq.pages.dev",',
+        'publicOrigin: "https://dung-phim.toannguyen210579.workers.dev",')
 print("XONG")

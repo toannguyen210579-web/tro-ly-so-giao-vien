@@ -1,0 +1,79 @@
+name: Dựng phim - đóng gói bản Windows
+
+# Bản chạy trên máy tính của NTS Dựng Phim (nền OpenReel Video, MIT, thư mục apps/desktop dùng Electron).
+# Chạy khi sửa thư mục nts-desktop/ (đổi PHIEN_BAN là đóng gói bản mới) hoặc bấm chạy tay.
+# Không ký số (chứng chỉ ký mã tốn tiền); không có bí mật nào; chỉ quyền đọc.
+# Kết quả: tệp cài NTS-Dung-Phim-<phiên bản>-x64.exe ở artifact "ban-windows" (giữ 14 ngày).
+on:
+  push:
+    branches: [dung-phim]
+    paths:
+      - "nts-desktop/**"
+      - ".github/workflows/dung_phim_may_tinh.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: dung-phim-may-tinh
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      NODE_OPTIONS: --max-old-space-size=8192
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ta
+      - name: Lấy mã OpenReel
+        run: |
+          mkdir up && cd up && git init -q && git remote add origin https://github.com/Augani/openreel-video.git
+          git fetch -q --depth 1 origin "$(cat ../ta/UPSTREAM_COMMIT)" && git checkout -q FETCH_HEAD
+          git log -1 --format='%H %ci %s'
+      - name: Áp bản sửa
+        run: python ta/ap_dung.py up
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cài thư viện
+        working-directory: up
+        run: pnpm install --frozen-lockfile 2>&1 | tail -30
+      - name: Dựng tệp wasm
+        working-directory: up
+        run: pnpm build:wasm 2>&1 | tail -20
+      - name: Dựng giao diện (chế độ máy tính)
+        working-directory: up/apps/web
+        run: OPENREEL_DESKTOP=1 pnpm exec vite build 2>&1 | tail -15
+      - name: Tải ffmpeg cho Windows
+        working-directory: up/apps/desktop
+        run: node scripts/fetch-ffmpeg.mjs 2>&1 | tail -10
+      - name: Dựng phần lõi
+        working-directory: up/apps/desktop
+        run: pnpm exec tsup 2>&1 | tail -10
+      - name: Đóng gói tệp cài
+        working-directory: up/apps/desktop
+        run: pnpm exec electron-builder --win nsis --x64 --publish never 2>&1 | tail -40
+      - name: Kiểm kết quả
+        working-directory: up/apps/desktop
+        run: |
+          ls -la release
+          ls release/win-unpacked | head -40
+          ls release/win-unpacked/resources/bin/*/ || true
+          test -f release/NTS-Dung-Phim-*-x64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ban-windows
+          path: up/apps/desktop/release/NTS-Dung-Phim-*-x64.exe
+          retention-days: 14
+          compression-level: 0
