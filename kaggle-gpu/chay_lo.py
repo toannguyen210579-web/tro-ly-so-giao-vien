@@ -7,7 +7,8 @@
 #      hết bộ nhớ thì 81 khung; rồi 832x480).
 #   3. Ước phút mỗi cảnh (khử nhiễu + giải nén); quá 90 phút thì hạ còn 20 bước.
 #      Lô dài hơn giới hạn 12 giờ một phiên của Kaggle thì chỉ chạy số cảnh vừa đủ, phần còn lại ghi để lô sau.
-#   4. Chạy cả lô. Hỏng ngay từ đầu (không ra video nào) khi dùng số đo sẵn thì quay lại cách chạy thử.
+#   4. Chạy cả lô. Hỏng ngay từ đầu (không ra video nào) khi dùng số đo sẵn thì quay lại cách chạy thử,
+#      trừ khi tiến trình bị hệ thống giết (-9, hết RAM): khi đó chạy nốt bằng 1 GPU luôn (sửa 8/12 19h).
 #      Tiến trình bị giết giữa chừng (thiếu RAM) thì chạy nốt bằng 1 GPU, chỉ số cảnh còn kịp giờ.
 #   Kết quả: /kaggle/working/out/*.mp4, nhật ký log.txt, tóm tắt ket_qua_lo.txt.
 import glob, json, math, os, re, shutil, subprocess, sys, time, urllib.request
@@ -67,6 +68,14 @@ def giay_trong_log(pat, tu_dong):
         if m:
             return int(m.group(1))
     return None
+
+
+def bi_giet(tu_dong):
+    # wan_run ghi "LOI: ma thoat [-9, ...]" khi tiến trình con bị hệ thống giết (thường do hết RAM)
+    for ln in open(LOG).read().splitlines()[tu_dong:]:
+        if "ma thoat [" in ln and re.search(r"-9\b|137", ln):
+            return True
+    return False
 
 
 def video_xong():
@@ -153,8 +162,12 @@ def main():
     xoa_tam()
     t = time.time()
     them = {"WAN_ONLY": ",".join(lam)} if de_sau else {}
+    dong0 = len(open(LOG).read().splitlines())
     rc = chay(p, them) if lam else 1
-    if rc != 0 and lam and so_san and not video_xong():
+    giet = bi_giet(dong0)
+    if giet:
+        ghi("lo chinh: tien trinh bi he thong giet (thieu RAM) -> khong chay thu lai, chay not bang 1 GPU")
+    if rc != 0 and lam and so_san and not giet and not video_xong():
         ghi("lo chinh ma thoat", rc, "va chua ra video nao -> quay lai chay thu")
         chon = chay_thu(cfg, p)
         if not chon:

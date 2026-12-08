@@ -11,6 +11,8 @@
 #   -> tiến trình con lỗi thì ghi traceback vào log.txt; main báo LOI và thoát mã 1 (ô Kaggle báo lỗi,
 #      không còn ghi "successful" khi không ra video).
 # Sửa 8/12/2026 12h20: ghi RAM còn trống sau khi nạp transformer (hai tiến trình cùng giữ trọng số trên RAM).
+# Sửa 8/12/2026 19h: lô THĐ v2 hai tiến trình bị giết (-9, hết RAM) -> giữ phần lớn khối transformer trên GPU
+#   ("resident_blocks": "auto" hoặc số khối), chỉ khối còn lại để trên RAM; lệch giờ nạp 120 giây.
 import json, os, subprocess, sys, time, shutil, glob, traceback
 
 MODEL = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
@@ -98,22 +100,54 @@ def encode(d, jobs, cfg):
     log("ma hoa", len(texts), "cau lenh xong", int(time.time() - t), "giay")
 
 
+def so_khoi_giu_tren_gpu(tr, cfg, dev):
+    # Giữ bớt khối transformer luôn nằm trên GPU để mỗi tiến trình chỉ để phần còn lại trên RAM
+    # (8/12 18h: hai tiến trình cùng để cả transformer 10 GB trên RAM 31 GB thì bị hệ thống giết, mã -9).
+    # Ngân sách = bộ nhớ GPU - 1 GiB nền - đỉnh khử nhiễu (5,7 GiB đo ở 1280x704x121) x 1,35 - phần không phải khối.
+    import torch
+    n = len(tr.blocks)
+    v = cfg.get("resident_blocks", "auto")
+    if v != "auto":
+        return max(0, min(n, int(v)))
+    blk = sum(p.numel() * p.element_size() for p in tr.blocks[0].parameters())
+    ngoai = sum(p.numel() * p.element_size() for name, p in tr.named_parameters() if not name.startswith("blocks."))
+    tong = torch.cuda.get_device_properties(dev).total_memory
+    dinh = float(cfg.get("peak_gib", 5.7)) * 1.35 * 2**30
+    ngan_sach = tong - 2**30 - dinh - ngoai
+    return max(0, min(n, int(ngan_sach // blk)))
+
+
 def load_transformer(d, cfg, rank):
     import torch
     from diffusers import WanTransformer3DModel
     tr = WanTransformer3DModel.from_pretrained(d, subfolder="transformer", torch_dtype=torch.float16)
     mode = cfg.get("offload", "group")
     if mode == "group":
-        kw = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"),
+        from diffusers.hooks import apply_group_offloading
+        dev = torch.device("cuda")
+        k = so_khoi_giu_tren_gpu(tr, cfg, dev)
+        kw = dict(onload_device=dev, offload_device=torch.device("cpu"),
                   offload_type="block_level", num_blocks_per_group=int(cfg.get("blocks_per_group", 1)),
                   use_stream=bool(cfg.get("use_stream", False)))
-        if hasattr(tr, "enable_group_offload"):
-            tr.enable_group_offload(**kw)
-        else:
-            from diffusers.hooks import apply_group_offloading
-            apply_group_offloading(tr, **kw)
-        log(f"[gpu{rank}] transformer: nap tung khoi len GPU (group offload, {kw['num_blocks_per_group']} khoi/nhom),"
-            f" RAM con {ram_free_gib()} GiB")
+        # Phần không phải khối + k khối đầu: chuyển hẳn lên GPU. Các khối còn lại: nạp từng khối khi tính.
+        for name, child in tr.named_children():
+            if name != "blocks":
+                child.to(dev)
+        for name, p in list(tr.named_parameters(recurse=False)):
+            p.data = p.data.to(dev)
+        for name, b in list(tr.named_buffers(recurse=False)):
+            setattr(tr, name, b.to(dev))
+        for blk in tr.blocks[:k]:
+            blk.to(dev)
+        duoi = list(tr.blocks[k:])
+        if duoi:
+            giu = torch.nn.Module()
+            giu.blocks = torch.nn.ModuleList(duoi)
+            apply_group_offloading(giu, **kw)
+        import gc
+        gc.collect()
+        log(f"[gpu{rank}] transformer: {k}/{len(tr.blocks)} khoi giu tren GPU, {len(duoi)} khoi nap tung khoi tu RAM;"
+            f" GPU dang dung {torch.cuda.memory_allocated() / 2**30:.1f} GiB, RAM con {ram_free_gib()} GiB")
     else:
         tr = tr.to("cuda")
     return tr
@@ -132,7 +166,7 @@ def worker(rank, ngpu):
     d = model_dir()
     mi = json.load(open(f"{d}/model_index.json"))
     sched_cls = getattr(diffusers, mi["scheduler"][1])
-    time.sleep(rank * 75)
+    time.sleep(rank * 120)  # lệch giờ nạp để hai tiến trình không cùng giữ cả mô hình trên RAM
     H, W, F = cfg.get("h", 704), cfg.get("w", 1280), cfg.get("frames", 121)
     steps, gs = cfg.get("steps", 40), cfg.get("guidance", 5.0)
     log(f"[gpu{rank}] {len(jobs)} canh, {W}x{H}, {F} khung, {steps} buoc")
@@ -164,7 +198,10 @@ def worker(rank, ngpu):
             log(f"[gpu{rank}] {j['id']} khu nhieu xong", int(time.time() - t), "giay, dinh bo nho",
                 f"{peak:.1f} GiB", "" if ok else "LOI NaN")
         del pipe, tr
+        import gc
+        gc.collect()  # móc nạp khối tạo vòng tham chiếu: dọn hẳn để trả bộ nhớ GPU trước khi giải nén
         torch.cuda.empty_cache()
+        log(f"[gpu{rank}] da tra transformer, GPU con dung {torch.cuda.memory_allocated() / 2**30:.1f} GiB")
         t = time.time()
         vae = AutoencoderKLWan.from_pretrained(d, subfolder="vae", torch_dtype=torch.float32).to("cuda")
         vae.enable_tiling()
