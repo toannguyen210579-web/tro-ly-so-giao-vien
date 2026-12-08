@@ -13,6 +13,8 @@
 # Sửa 8/12/2026 12h20: ghi RAM còn trống sau khi nạp transformer (hai tiến trình cùng giữ trọng số trên RAM).
 # Sửa 8/12/2026 19h: lô THĐ v2 hai tiến trình bị giết (-9, hết RAM) -> giữ phần lớn khối transformer trên GPU
 #   ("resident_blocks": "auto" hoặc số khối), chỉ khối còn lại để trên RAM; lệch giờ nạp 120 giây.
+# Sửa 9/12/2026 5h: nhóm cảnh thứ hai vẫn hết RAM (khởi động lại nhân) -> mỗi nhóm cảnh một tiến trình riêng
+#   (thoát là trả hẳn RAM), khóa tệp để mỗi lúc chỉ một tiến trình nạp transformer; WAN_K = số cảnh mỗi nhóm (mặc định 2).
 import json, os, subprocess, sys, time, shutil, glob, traceback
 
 MODEL = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
@@ -117,6 +119,25 @@ def so_khoi_giu_tren_gpu(tr, cfg, dev):
     return max(0, min(n, int(ngan_sach // blk)))
 
 
+class khoa_nap:
+    # 9/12/2026 4h31: phiên tương tác bị khởi động lại vì hết RAM khi GPU 1 nạp transformer cho nhóm cảnh thứ hai
+    # trong lúc GPU 0 đang giải nén (RAM còn 2,5 GiB). Khóa tệp: mỗi lúc chỉ một tiến trình nạp, nạp xong mới nhả.
+    def __init__(self, rank):
+        self.rank = rank
+    def __enter__(self):
+        import fcntl
+        self.f = open("/kaggle/working/.khoa_nap", "w")
+        t = time.time()
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        if time.time() - t > 5:
+            log(f"[gpu{self.rank}] cho nap {int(time.time() - t)} giay, RAM con {ram_free_gib()} GiB")
+    def __exit__(self, *a):
+        import fcntl, gc
+        gc.collect()
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
 def load_transformer(d, cfg, rank):
     import torch
     from diffusers import WanTransformer3DModel
@@ -153,7 +174,7 @@ def load_transformer(d, cfg, rank):
     return tr
 
 
-def worker(rank, ngpu):
+def worker(rank, ngpu, chunk_idx=None):
     import torch, diffusers
     from diffusers import WanPipeline, AutoencoderKLWan
     from diffusers.video_processor import VideoProcessor
@@ -162,20 +183,24 @@ def worker(rank, ngpu):
     WanPipeline._execution_device = property(lambda self: torch.device("cuda"))
     cfg = load_cfg()
     jobs = [j for i, j in enumerate(cfg["jobs"]) if i % ngpu == rank]
+    K = int(os.environ.get("WAN_K", 2))
+    if chunk_idx is not None:  # nhóm cảnh tính trên danh sách đầy đủ của GPU này, trước khi bỏ cảnh đã có mp4
+        jobs = jobs[chunk_idx * K:(chunk_idx + 1) * K]
     jobs = [j for j in jobs if not os.path.exists(f"{OUT}/{j['id']}.mp4")]
     d = model_dir()
     mi = json.load(open(f"{d}/model_index.json"))
     sched_cls = getattr(diffusers, mi["scheduler"][1])
-    time.sleep(rank * 120)  # lệch giờ nạp để hai tiến trình không cùng giữ cả mô hình trên RAM
+    if chunk_idx is None:
+        time.sleep(rank * 120)  # lệch giờ nạp để hai tiến trình không cùng giữ cả mô hình trên RAM
     H, W, F = cfg.get("h", 704), cfg.get("w", 1280), cfg.get("frames", 121)
     steps, gs = cfg.get("steps", 40), cfg.get("guidance", 5.0)
     log(f"[gpu{rank}] {len(jobs)} canh, {W}x{H}, {F} khung, {steps} buoc")
     neg = torch.load(f"{LAT}/emb_neg.pt")
-    K = 2
-    for c in range(0, len(jobs), K):
+    for c in range(0, len(jobs), K):  # chế độ nhóm (9/12): jobs chỉ còn một nhóm, xong thì thoát để trả hẳn RAM
         chunk = jobs[c:c + K]
         t = time.time()
-        tr = load_transformer(d, cfg, rank)
+        with khoa_nap(rank):
+            tr = load_transformer(d, cfg, rank)
         pipe = WanPipeline(tokenizer=None, text_encoder=None, vae=None,
                            scheduler=sched_cls.from_pretrained(d, subfolder="scheduler"),
                            transformer=tr, expand_timesteps=mi.get("expand_timesteps", False))
@@ -230,7 +255,7 @@ def main():
     if sys.argv[1] == "worker":
         rank = int(sys.argv[2])
         try:
-            worker(rank, int(sys.argv[3]))
+            worker(rank, int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else None)
         except BaseException:
             log(f"[gpu{rank}] LOI:\n" + traceback.format_exc())
             sys.exit(1)
@@ -242,11 +267,25 @@ def main():
     d = download()
     encode(d, cfg["jobs"], cfg)
     n = max(1, min(torch.cuda.device_count(), len(cfg["jobs"])))
-    ps = []
-    for r in range(n):
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r))
-        ps.append(subprocess.Popen([sys.executable, __file__, "worker", str(r), str(n)], env=env))
-    codes = [p.wait() for p in ps]
+    import threading, math
+    K = int(os.environ.get("WAN_K", 2))
+    codes = [0] * n
+
+    def hang_gpu(r):
+        so = len([j for i, j in enumerate(cfg["jobs"]) if i % n == r])
+        for c in range(math.ceil(so / K)):
+            env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r))
+            rc = subprocess.call([sys.executable, __file__, "worker", str(r), str(n), str(c)], env=env)
+            if rc:
+                log(f"[gpu{r}] nhom {c} ma thoat {rc}")
+                codes[r] = rc
+
+    th = [threading.Thread(target=hang_gpu, args=(r,)) for r in range(n)]
+    for x in th:
+        x.start()
+        time.sleep(5)
+    for x in th:
+        x.join()
     done = sorted(os.path.basename(x) for x in glob.glob(OUT + "/*.mp4"))
     want = [j["id"] + ".mp4" for j in cfg["jobs"]]
     missing = [w for w in want if w not in done]
