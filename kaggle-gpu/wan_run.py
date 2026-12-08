@@ -214,7 +214,10 @@ def worker(rank, ngpu):
             with torch.no_grad():
                 v = vae.decode(lat / std + mean, return_dict=False)[0]
             fr = vp.postprocess_video(v, output_type="np")[0]
-            export_to_video(fr, f"{OUT}/{j['id']}.mp4", fps=24)
+            try:  # chất lượng 9/10 (mặc định 5 cho video 0,3–1 Mb/giây, quá mờ khi phóng lên 1080p)
+                export_to_video(fr, f"{OUT}/{j['id']}.mp4", fps=24, quality=9)
+            except TypeError:
+                export_to_video(fr, f"{OUT}/{j['id']}.mp4", fps=24)
             log(f"[gpu{rank}] {j['id']} -> mp4", int(time.time() - t), "giay")
             t = time.time()
         del vae
