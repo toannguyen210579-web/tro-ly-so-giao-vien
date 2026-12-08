@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+# Chạy Wan 2.2 TI2V-5B (diffusers) trên Kaggle GPU T4 (fp16), mỗi GPU một tiến trình.
+# Dùng: python wan_run.py all  (tải mô hình -> mã hóa câu lệnh -> chia việc cho các GPU)
+# Biến môi trường:
+#   WAN_JOBS=<tệp việc .json>
+#   WAN_ONLY=id1,id2   chỉ chạy các cảnh này (thử 1 cảnh trước khi chạy cả lô)
+#   WAN_STEPS=4        ghi đè số bước khử nhiễu (thử bộ nhớ nhanh; bộ nhớ không phụ thuộc số bước)
+# Sửa 8/12/2026 12h: lô 1280x704x121 khung hết bộ nhớ T4 16 GB (OOM 1.88 GiB ở bước khử nhiễu đầu).
+#   -> mặc định "offload": "group": trọng số transformer để trên RAM, nạp từng khối lên GPU khi tính,
+#      chừa chỗ cho phần tính toán. "offload": "none" là cách cũ (cả transformer trên GPU).
+#   -> tiến trình con lỗi thì ghi traceback vào log.txt; main báo LOI và thoát mã 1 (ô Kaggle báo lỗi,
+#      không còn ghi "successful" khi không ra video).
+# Sửa 8/12/2026 12h20: ghi RAM còn trống sau khi nạp transformer (hai tiến trình cùng giữ trọng số trên RAM).
+import json, os, subprocess, sys, time, shutil, glob, traceback
+
+MODEL = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+OUT = "/kaggle/working/out"
+LAT = "/kaggle/working/lat"
+LOG = "/kaggle/working/log.txt"
+JOBS = os.environ.get("WAN_JOBS", "/kaggle/working/jobs.json")
+
+
+def log(*a):
+    s = time.strftime("%H:%M:%S") + " " + " ".join(str(x) for x in a)
+    print(s, flush=True)
+    with open(LOG, "a") as f:
+        f.write(s + "\n")
+
+
+def ram_free_gib():
+    try:
+        for line in open("/proc/meminfo"):
+            if line.startswith("MemAvailable:"):
+                return round(int(line.split()[1]) / 2**20, 1)
+    except Exception:
+        pass
+    return -1
+
+
+def load_cfg():
+    cfg = json.load(open(JOBS))
+    only = [x.strip() for x in os.environ.get("WAN_ONLY", "").split(",") if x.strip()]
+    if only:
+        cfg["jobs"] = [j for j in cfg["jobs"] if j["id"] in only]
+        if not cfg["jobs"]:
+            raise SystemExit("WAN_ONLY khong khop id nao trong " + JOBS)
+    if os.environ.get("WAN_STEPS"):
+        cfg["steps"] = int(os.environ["WAN_STEPS"])
+        for j in cfg["jobs"]:
+            j.pop("steps", None)
+    return cfg
+
+
+def model_dir():
+    best = max(["/tmp", "/kaggle/temp", "/root"], key=lambda p: shutil.disk_usage(p).free if os.path.isdir(p) else 0)
+    return os.path.join(best, "wan22_5b")
+
+
+def download():
+    from huggingface_hub import snapshot_download
+    d = model_dir()
+    log("tai mo hinh vao", d, "trong", shutil.disk_usage(os.path.dirname(d)).free // 2**30, "GB")
+    t = time.time()
+    snapshot_download(MODEL, local_dir=d, max_workers=16)
+    log("tai xong", int(time.time() - t), "giay")
+    return d
+
+
+def encode(d, jobs, cfg):
+    import torch
+    from transformers import AutoTokenizer, UMT5EncoderModel
+    from diffusers import WanPipeline
+    t = time.time()
+    tok = AutoTokenizer.from_pretrained(d, subfolder="tokenizer")
+    dev = "cpu"
+    try:
+        a = torch.ones(64, 64, dtype=torch.bfloat16, device="cuda:0")
+        torch.cuda.synchronize(); _ = (a @ a).sum().item()
+        dev = "cuda:0"
+    except Exception as ex:
+        log("GPU khong chay bf16, ma hoa tren CPU:", ex)
+    te = UMT5EncoderModel.from_pretrained(d, subfolder="text_encoder",
+                                          torch_dtype=torch.bfloat16 if dev != "cpu" else torch.float32).to(dev)
+    log("ma hoa tren", dev)
+    p = WanPipeline(tokenizer=tok, text_encoder=te, vae=None, scheduler=None, transformer=None)
+    texts = [cfg["neg"]] + [cfg["style"] + j["prompt"] for j in jobs]
+    os.makedirs(LAT, exist_ok=True)
+    with torch.no_grad():
+        for i in range(0, len(texts), 4):
+            e = p._get_t5_prompt_embeds(texts[i:i + 4], max_sequence_length=512, device=torch.device(dev), dtype=torch.float32)
+            for k in range(e.shape[0]):
+                name = "neg" if i + k == 0 else jobs[i + k - 1]["id"]
+                torch.save(e[k:k + 1].cpu(), f"{LAT}/emb_{name}.pt")
+    if not torch.isfinite(e).all():
+        log("CANH BAO: embed co NaN/inf")
+    del te, p
+    torch.cuda.empty_cache()
+    log("ma hoa", len(texts), "cau lenh xong", int(time.time() - t), "giay")
+
+
+def load_transformer(d, cfg, rank):
+    import torch
+    from diffusers import WanTransformer3DModel
+    tr = WanTransformer3DModel.from_pretrained(d, subfolder="transformer", torch_dtype=torch.float16)
+    mode = cfg.get("offload", "group")
+    if mode == "group":
+        kw = dict(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"),
+                  offload_type="block_level", num_blocks_per_group=int(cfg.get("blocks_per_group", 1)),
+                  use_stream=bool(cfg.get("use_stream", False)))
+        if hasattr(tr, "enable_group_offload"):
+            tr.enable_group_offload(**kw)
+        else:
+            from diffusers.hooks import apply_group_offloading
+            apply_group_offloading(tr, **kw)
+        log(f"[gpu{rank}] transformer: nap tung khoi len GPU (group offload, {kw['num_blocks_per_group']} khoi/nhom),"
+            f" RAM con {ram_free_gib()} GiB")
+    else:
+        tr = tr.to("cuda")
+    return tr
+
+
+def worker(rank, ngpu):
+    import torch, diffusers
+    from diffusers import WanPipeline, AutoencoderKLWan
+    from diffusers.video_processor import VideoProcessor
+    from diffusers.utils import export_to_video
+    # Trọng số có thể nằm trên CPU (group offload): luôn tính trên GPU.
+    WanPipeline._execution_device = property(lambda self: torch.device("cuda"))
+    cfg = load_cfg()
+    jobs = [j for i, j in enumerate(cfg["jobs"]) if i % ngpu == rank]
+    jobs = [j for j in jobs if not os.path.exists(f"{OUT}/{j['id']}.mp4")]
+    d = model_dir()
+    mi = json.load(open(f"{d}/model_index.json"))
+    sched_cls = getattr(diffusers, mi["scheduler"][1])
+    time.sleep(rank * 75)
+    H, W, F = cfg.get("h", 704), cfg.get("w", 1280), cfg.get("frames", 121)
+    steps, gs = cfg.get("steps", 40), cfg.get("guidance", 5.0)
+    log(f"[gpu{rank}] {len(jobs)} canh, {W}x{H}, {F} khung, {steps} buoc")
+    neg = torch.load(f"{LAT}/emb_neg.pt")
+    K = 2
+    for c in range(0, len(jobs), K):
+        chunk = jobs[c:c + K]
+        t = time.time()
+        tr = load_transformer(d, cfg, rank)
+        pipe = WanPipeline(tokenizer=None, text_encoder=None, vae=None,
+                           scheduler=sched_cls.from_pretrained(d, subfolder="scheduler"),
+                           transformer=tr, expand_timesteps=mi.get("expand_timesteps", False))
+        pipe.vae_scale_factor_spatial = 16
+        pipe.vae_scale_factor_temporal = 4
+        pipe.set_progress_bar_config(disable=True)
+        log(f"[gpu{rank}] nap transformer", int(time.time() - t), "giay")
+        for j in chunk:
+            t = time.time()
+            torch.cuda.reset_peak_memory_stats()
+            emb = torch.load(f"{LAT}/emb_{j['id']}.pt").to("cuda", torch.float16)
+            g = torch.Generator("cuda").manual_seed(j.get("seed", 1234))
+            with torch.no_grad():
+                lat = pipe(prompt_embeds=emb, negative_prompt_embeds=neg.to("cuda", torch.float16),
+                           height=H, width=W, num_frames=F, num_inference_steps=j.get("steps", steps),
+                           guidance_scale=gs, generator=g, output_type="latent").frames
+            ok = bool(torch.isfinite(lat).all())
+            torch.save(lat.float().cpu(), f"{LAT}/lat_{j['id']}.pt")
+            peak = torch.cuda.max_memory_allocated() / 2**30
+            log(f"[gpu{rank}] {j['id']} khu nhieu xong", int(time.time() - t), "giay, dinh bo nho",
+                f"{peak:.1f} GiB", "" if ok else "LOI NaN")
+        del pipe, tr
+        torch.cuda.empty_cache()
+        t = time.time()
+        vae = AutoencoderKLWan.from_pretrained(d, subfolder="vae", torch_dtype=torch.float32).to("cuda")
+        vae.enable_tiling()
+        vp = VideoProcessor(vae_scale_factor=16)
+        zd = vae.config.z_dim
+        mean = torch.tensor(vae.config.latents_mean).view(1, zd, 1, 1, 1).to("cuda")
+        std = 1.0 / torch.tensor(vae.config.latents_std).view(1, zd, 1, 1, 1).to("cuda")
+        for j in chunk:
+            lat = torch.load(f"{LAT}/lat_{j['id']}.pt").to("cuda")
+            with torch.no_grad():
+                v = vae.decode(lat / std + mean, return_dict=False)[0]
+            fr = vp.postprocess_video(v, output_type="np")[0]
+            export_to_video(fr, f"{OUT}/{j['id']}.mp4", fps=24)
+            log(f"[gpu{rank}] {j['id']} -> mp4", int(time.time() - t), "giay")
+            t = time.time()
+        del vae
+        torch.cuda.empty_cache()
+    log(f"[gpu{rank}] xong het")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1] == "worker":
+        rank = int(sys.argv[2])
+        try:
+            worker(rank, int(sys.argv[3]))
+        except BaseException:
+            log(f"[gpu{rank}] LOI:\n" + traceback.format_exc())
+            sys.exit(1)
+        return
+    import torch
+    cfg = load_cfg()
+    log("GPU:", torch.cuda.device_count(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+        "RAM con", ram_free_gib(), "GiB")
+    d = download()
+    encode(d, cfg["jobs"], cfg)
+    n = max(1, min(torch.cuda.device_count(), len(cfg["jobs"])))
+    ps = []
+    for r in range(n):
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r))
+        ps.append(subprocess.Popen([sys.executable, __file__, "worker", str(r), str(n)], env=env))
+    codes = [p.wait() for p in ps]
+    done = sorted(os.path.basename(x) for x in glob.glob(OUT + "/*.mp4"))
+    want = [j["id"] + ".mp4" for j in cfg["jobs"]]
+    missing = [w for w in want if w not in done]
+    if any(codes) or missing:
+        log("LOI: ma thoat", codes, "; thieu", len(missing), "/", len(want), "canh:", missing)
+        sys.exit(1)
+    log("tat ca xong:", done)
+
+
+if __name__ == "__main__":
+    main()
