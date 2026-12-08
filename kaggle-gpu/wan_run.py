@@ -5,6 +5,7 @@
 #   WAN_JOBS=<tệp việc .json>
 #   WAN_ONLY=id1,id2   chỉ chạy các cảnh này (thử 1 cảnh trước khi chạy cả lô)
 #   WAN_STEPS=4        ghi đè số bước khử nhiễu (thử bộ nhớ nhanh; bộ nhớ không phụ thuộc số bước)
+#   WAN_SEED_CONG=7    cộng vào seed của mọi cảnh (chạy lại cảnh hỏng với seed khác)
 # Sửa 8/12/2026 12h: lô 1280x704x121 khung hết bộ nhớ T4 16 GB (OOM 1.88 GiB ở bước khử nhiễu đầu).
 #   -> mặc định "offload": "group": trọng số transformer để trên RAM, nạp từng khối lên GPU khi tính,
 #      chừa chỗ cho phần tính toán. "offload": "none" là cách cũ (cả transformer trên GPU).
@@ -212,7 +213,7 @@ def worker(rank, ngpu, chunk_idx=None):
             t = time.time()
             torch.cuda.reset_peak_memory_stats()
             emb = torch.load(f"{LAT}/emb_{j['id']}.pt").to("cuda", torch.float16)
-            g = torch.Generator("cuda").manual_seed(j.get("seed", 1234))
+            g = torch.Generator("cuda").manual_seed(j.get("seed", 1234) + int(os.environ.get("WAN_SEED_CONG", 0)))
             with torch.no_grad():
                 lat = pipe(prompt_embeds=emb, negative_prompt_embeds=neg.to("cuda", torch.float16),
                            height=H, width=W, num_frames=F, num_inference_steps=j.get("steps", steps),
