@@ -132,7 +132,7 @@ def main():
     os.makedirs(f"{W}/out", exist_ok=True)
     if not os.environ.get("KHONG_TAI"):
         urllib.request.urlretrieve(f"{RAW}/wan_run.py", f"{W}/wan_run.py")
-        if "enable_group_offload" not in open(f"{W}/wan_run.py").read():
+        if "apply_group_offloading" not in open(f"{W}/wan_run.py").read():  # sua 9/12: chuoi cu enable_group_offload lam lo phu1 bao loi
             ghi("LOI: wan_run.py tai ve khong phai ban moi")
             sys.exit(1)
     open(LOG, "a").close()
