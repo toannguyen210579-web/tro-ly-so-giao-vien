@@ -16,15 +16,31 @@ echo "o dia dung cho trong so: $BIG"; df -h "$BIG"
 export HF_HUB_CACHE=$BIG/hf_cache; mkdir -p "$HF_HUB_CACHE"
 export HF_HUB_ENABLE_HF_TRANSFER=1
 
-# Python 3.12 rieng (MaxDiffusion can 3.12)
+# Python 3.12 rieng (MaxDiffusion can 3.12). Sua 9/12/2026: luot 1 (8/12) hong vi cai base_requirements (ban moi nhat,
+# co goi phai dung tu ma nguon bang Rust). Nay cai dung nhu setup.sh chinh thuc: generated_requirements, --resolution=lowest
+# (217 goi, chi promise 2.3 la goi Python thuan khong co wheel), roi jax[tpu], roi maxdiffusion --no-deps.
+echo "python he thong:"; python3 -c "import importlib.metadata as m
+for k in ('jax','jaxlib','libtpu','torch'):
+    try: print(' ', k, m.version(k))
+    except Exception: print(' ', k, '-')"
 pip install -q uv
 uv venv -q -p 3.12 /tmp/venv --seed || { echo "LOI: khong tao duoc venv 3.12"; exit 1; }
 source /tmp/venv/bin/activate
 cd /tmp && rm -rf md && git clone -q https://github.com/AI-Hypercomputer/maxdiffusion.git md && cd md && git checkout -q b77ecf7 || { echo "LOI: git"; exit 1; }
-uv pip install -q -r dependencies/requirements/base_requirements/requirements.txt 2>&1 | tail -20
-uv pip install -q hf_transfer
+uv pip install -U --resolution=lowest \
+  -r dependencies/requirements/generated_requirements/requirements.txt \
+  -r src/install_maxdiffusion_extra_deps/extra_deps_from_github.txt > $W/cai_tpu.txt 2>&1
+echo "cai goi: ma thoat $?"; tail -25 $W/cai_tpu.txt
+uv pip install 'jax[tpu]>0.4' -f https://storage.googleapis.com/jax-releases/libtpu_releases.html >> $W/cai_tpu.txt 2>&1
+echo "cai jax[tpu]: ma thoat $?"; tail -5 $W/cai_tpu.txt
+uv pip install -q --no-deps . hf_transfer >> $W/cai_tpu.txt 2>&1
 export PYTHONPATH=/tmp/md/src
+python -c "import importlib.metadata as m
+for k in ('jax','jaxlib','libtpu','flax','maxdiffusion','torch','transformers'):
+    try: print(' ', k, m.version(k))
+    except Exception: print(' ', k, '-')"
 python -c "import jax; print('jax', jax.__version__); print(jax.devices())" || { echo "LOI: jax khong thay TPU"; exit 1; }
+python -c "import maxdiffusion, maxdiffusion.generate_wan" 2>&1 | tail -5
 moc "cai xong"
 
 STYLE="Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, muted earthy colors, slow steady camera. Northern Vietnam in the 13th century. "
