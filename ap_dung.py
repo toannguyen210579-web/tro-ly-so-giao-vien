@@ -147,4 +147,26 @@ if (UP / dk).is_dir():
         "async function send(report: CrashReportInput): Promise<void> {\n  if (!process.env.OPENREEL_CRASH_ENDPOINT) return;\n")
     sua(f"{dk}/src/preload/index.ts", 'publicOrigin: "https://openreel-3pq.pages.dev",',
         'publicOrigin: "https://dung-phim.toannguyen210579.workers.dev",')
+# 11. Thư mục theo dõi để xuất (11/12/2026): lần đầu chạy trên máy có ổ D của xưởng phim thì tự đặt sẵn thư mục
+#     D:\VIET NAM TIEU DIEM\APP NTS DUNG PHIM\hang-dung: thả tệp dự án .oreel vào là app tự xuất MP4 1080p vào hang-dung\xong.
+#     Chỉ ghi khi chưa có tệp cấu hình thư mục theo dõi (không đè cấu hình người dùng đã đặt).
+if (UP / dk).is_dir():
+    sua(f"{dk}/src/main/watch/ipc.ts",
+        '  const userData = app.getPath("userData");\n  ledger = new Ledger(',
+        r'''  const userData = app.getPath("userData");
+  try {
+    const cauHinh = path.join(userData, "watch-folders.json");
+    const goc = "D:\\VIET NAM TIEU DIEM\\APP NTS DUNG PHIM";
+    if (process.platform === "win32" && !fs.existsSync(cauHinh) && fs.existsSync(goc)) {
+      const hang = path.join(goc, "hang-dung");
+      fs.mkdirSync(path.join(hang, "xong"), { recursive: true });
+      fs.mkdirSync(userData, { recursive: true });
+      fs.writeFileSync(cauHinh, JSON.stringify({ version: 1, folders: [{ id: "nts-hang-dung", kind: "export", path: hang,
+        paused: false, bin: "", createProxies: false, presetId: "1080p-high", outputDir: path.join(hang, "xong"),
+        includeProjects: true, baselined: false, processExisting: false }] }, null, 2));
+    }
+  } catch {
+    // Không đặt được thì người dùng vẫn tự thêm thư mục trong Cài đặt.
+  }
+  ledger = new Ledger(''')
 print("XONG")
