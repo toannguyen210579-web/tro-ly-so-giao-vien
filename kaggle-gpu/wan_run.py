@@ -24,7 +24,7 @@ import json, os, re, subprocess, sys, time, shutil, glob, traceback
 
 MODELS = {"goc": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
           "nhanh": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers"}
-MAC_DINH = "goc"
+MAC_DINH = "nhanh"  # 11/12 23h40: doi sang FastWan (anh: "kem hon 1 chut cung duoc"); WAN_MODEL=goc de chay ban cu
 DMD_TS = (1000, 757, 522)
 OUT = "/kaggle/working/out"
 LAT = "/kaggle/working/lat"
