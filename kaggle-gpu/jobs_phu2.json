@@ -1,0 +1,142 @@
+{
+ "style": "",
+ "neg": "modern buildings, concrete, glass windows, power lines, electric lights, street lamps, cars, motorbikes, motor boats, plastic, signboards, text, subtitles, watermark, logo, eyeglasses, modern clothing, t-shirt, jeans, tourists, festival, reenactment costumes, spectators, cartoon, anime, 3D render, CGI, low quality, blurry, jpeg artifacts, distorted, deformed, extra limbs, extra fingers, oversaturated, static frame, blood, gore, coins, castles, battlements, stone arches, vaulted ceilings, conical straw hats, ao dai, temple with yellow glazed roofs, Ming or Qing costume, queue hairstyle, samurai, katana, steel plate armour, firearms, cannons, flags with writing, arches, domes, church, modern hats, roof trusses, rafters with metal, square glass windows",
+ "h": 704,
+ "w": 1280,
+ "frames": 121,
+ "steps": 40,
+ "guidance": 5.0,
+ "jobs": [
+  {
+   "id": "inca2_c16_tang-le",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. A funeral procession of Inca nobles in dark cloaks moves slowly along a stone road in a misty Andean valley; bearers carry a covered litter; women follow with their shawls pulled over their heads; drums and conch-shell trumpets. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The procession walks slowly forward, the litter sways, the women walk with bowed heads, mist drifts. Slow lateral tracking shot.",
+   "seed": 3116
+  },
+  {
+   "id": "inca2_c17_quy-toc-ban",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Inca nobles and priests in fine patterned tunics, gold ear spools and long cloaks gather in a council inside a long stone hall with trapezoidal niches and a high thatched roof, standing in a circle, arguing; light falls from the doorways onto the stone floor. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. One noble steps forward and gestures; others turn to each other, some shake their heads; a priest raises his hands. Slow tracking shot around the circle.",
+   "seed": 3117
+  },
+  {
+   "id": "inca2_c28_dan-duong",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Inca envoys sent by Atahualpa, nobles with gold ear spools and patterned tunics, meet the Spanish column on a mountain trail and offer gifts of a llama and woven cloth; one of them points the way down the valley; the Spaniards watch from their horses. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. Spanish conquistadors of the 1530s wear steel morion helmets, steel breastplates over padded leather doublets, puffed breeches and boots, with beards, swords and lances. An Inca envoy bows slightly and points down the valley; a Spaniard on horseback nods; the column starts moving again behind the guides. Slow lateral tracking shot.",
+   "seed": 3128
+  },
+  {
+   "id": "inca2_c31_nhin-trai",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Evening: a group of Spanish soldiers stand at the edge of the deserted town of Cajamarca and stare at the hillsides opposite, covered with countless white tents and camp fires of the Inca army like a city. Spanish conquistadors of the 1530s wear steel morion helmets, steel breastplates over padded leather doublets, puffed breeches and boots, with beards, swords and lances. The soldiers watch in silence; one crosses himself; a horse shakes its head; the fires flicker on the distant slopes. Slow push-in over their shoulders.",
+   "seed": 3131
+  },
+  {
+   "id": "inca2_c36_quang-truong-vang",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Late afternoon, 16 November 1532: the large empty plaza of Cajamarca, surrounded on three sides by long low stone halls with many trapezoidal doorways and thatched roofs; long shadows across the bare earth; no one in sight; a single dog crosses. The shadows lengthen; dust blows across the empty plaza; the dog trots away; a curtain moves in one dark doorway. Slow push-in toward the doorways.",
+   "seed": 3136
+  },
+  {
+   "id": "inca2_c55_huascar",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. A mountain road in the Andes, 1532: the captive Inca prince Huáscar, in a plain tunic, walks with his hands bound, escorted by Inca warriors of Atahualpa's army carrying maces; clouds hang over the mountains. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The column walks slowly along the road; Huáscar looks back once; the guards push him forward. Slow tracking shot. No violence.",
+   "seed": 3155
+  },
+  {
+   "id": "inca2_c63_dong-minh",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. A combined army on the march in the Andes: a small group of Spanish horsemen in steel armour rides at the front, followed by thousands of indigenous allied warriors of the Cañari and Huanca peoples in their own tunics and headbands, carrying spears and slings. Spanish conquistadors of the 1530s wear steel morion helmets, steel breastplates over padded leather doublets, puffed breeches and boots, with beards, swords and lances. The army marches forward; the horsemen ride at a walk; the allied warriors move in long columns with banners of woven cloth. Slow aerial tracking shot.",
+   "seed": 3163
+  },
+  {
+   "id": "inca2_c65_kieu-bo-trong",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. The empty plaza of Cajamarca at dawn: an abandoned golden litter decorated with feathers lies on the bare ground; a single fallen red wool fringe headdress beside it; long stone halls with trapezoidal doorways around; cold mist. Mist drifts across the plaza, feathers on the litter stir in the wind, no one comes. Very slow push-in.",
+   "seed": 3165
+  },
+  {
+   "id": "inca2_c04_duong-da",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Morning mist on a narrow Inca stone road paved with flat stones, climbing a steep green Andean slope with stone retaining walls. A line of Inca porters with loads on their backs and two llamas walk up the road into the mist. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The porters and llamas walk steadily uphill into the mist; mist drifts across the slope. Slow aerial tracking shot following the road.",
+   "seed": 3104
+  },
+  {
+   "id": "inca2_c07_ruong-bac-thang",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Steep green agricultural terraces with fitted stone walls on an Andean mountainside at 3,500 metres. Inca farmers, men and women, break the soil with wooden foot ploughs and plant maize and potatoes; a herd of llamas with woollen ear tassels grazes on the terrace above. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The farmers push their foot ploughs into the soil and lift the earth in rhythm; women drop seeds; the llamas graze and lift their heads. Slow lateral tracking shot along the terrace.",
+   "seed": 3107
+  },
+  {
+   "id": "inca2_c08_nha-kho",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. A row of round stone storehouses with conical thatched roofs on a hillside above an Andean valley. Inca workers carry woven sacks and large clay jars of maize into the storehouses; nearby women weave cloth on backstrap looms; an official in a fine patterned tunic watches with a knotted cord record in his hand. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. Workers walk in and out of the storehouses carrying sacks and jars; the weavers pass the shuttle; the official counts. Slow lateral tracking shot.",
+   "seed": 3108
+  },
+  {
+   "id": "inca2_c12_tho-da",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Inca stonemasons building a wall of huge fitted grey stone blocks in Cusco: workers lever a massive polygonal block into place with long wooden poles and ropes, others pound and shape the stone surface with round hammerstones. The finished part of the wall shows perfectly fitted many-sided joints with no mortar. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The workers strain on ropes and poles and the block slides into place; hammerstones strike the surface and stone dust flies. Slow tracking shot along the wall.",
+   "seed": 3112
+  },
+  {
+   "id": "inca2_c13_machu-picchu",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Machu Picchu in the fifteenth century, fully inhabited: stone houses with steep thatched roofs on a green mountain ridge above clouds, terraces full of crops, Inca people walking along the stone stairways, smoke rising from cooking fires. The sharp peak of Huayna Picchu rises behind. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. People walk along the stairways and terraces, smoke drifts from the roofs, clouds slide across the valley below. Slow aerial orbit around the ridge.",
+   "seed": 3113
+  },
+  {
+   "id": "inca2_c42_hoang-hon",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. Dusk over the plaza of Cajamarca after the battle: smoke hangs in the air, Spanish soldiers stand guard in small groups with lances, horses tied at a wall, an abandoned gilded litter lies tipped over on the ground, the hills beyond dark against a red sky. No bodies visible. Spanish conquistadors of the 1530s wear steel morion helmets, steel breastplates over padded leather doublets, puffed breeches and boots, with beards, swords and lances. Smoke drifts slowly, a soldier walks past the overturned litter, horses shift; the sky darkens. Slow pull-back.",
+   "seed": 3142
+  },
+  {
+   "id": "inca2_c53_seville",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. January 1534, the river port of Seville: a Spanish carrack with square sails moored at a wooden quay on the Guadalquivir; porters carry heavy chests and bars of gold down the gangplank, royal officials in black record them; crowds and stone buildings of the city behind. Porters carry the chests down the gangplank, an official opens one and gold glints; people crowd closer. Slow dolly along the quay.",
+   "seed": 3153
+  },
+  {
+   "id": "inca2_c66_lang-dich",
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, early sixteenth century. An Andean village of stone houses with thatched roofs in the 1500s: an Inca woman in a shawl carries water to a house where sick people lie on blankets inside; an old man sits silent at a doorway; smoke rises; fields left untended. No visible disease marks, no corpses. Inca people wear knee-length woven tunics with small geometric square patterns, cloaks knotted at the shoulder, sandals and woven headbands; women wear long wrapped dresses with belts and shawls fastened with metal pins. The woman walks to the doorway and kneels; smoke drifts; the old man lowers his head. Slow lateral tracking shot.",
+   "seed": 3166
+  },
+  {
+   "id": "inca2_c68_quechua-nay",
+   "seed": 3168,
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Andes today. In a village square of stone houses, present-day Quechua women in bright woven skirts, embroidered jackets and flat round hats spin wool and weave on backstrap looms; an elderly man in a striped poncho talks with them; children play nearby. They speak and laugh, hands working the threads. Slow dolly-in at eye level."
+  },
+  {
+   "id": "inca2_c69_tho-da-machu",
+   "seed": 3169,
+   "prompt": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, rich natural colours, steady camera, lively motion, people moving naturally. Peru, the Inca empire, fifteenth century. On a terrace high on a green mountain ridge, Inca stonemasons in knee-length woven tunics shape large granite blocks with hammerstones and lever a block into place in a dry-stone wall that fits without mortar; a foreman with a measuring cord directs them; other workers carry stones on their backs up a stone stairway. Slow tracking shot along the wall."
+  },
+  {
+   "id": "thd2_c15_tho_nguyen",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. The Mongolian steppe: thousands of Mongol horsemen gallop across a vast grassland under a stormy sky, horse-tail standards raised, dust rising behind them. Low tracking shot alongside the charging riders. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses.",
+   "seed": 4100
+  },
+  {
+   "id": "thd2_c33_qua_deo",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. An immense Yuan army crosses a mountain pass: long columns of horsemen and infantry with crossbows and plain cloth banners wind down a misty valley between steep green limestone hills. High aerial shot following the columns. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses.",
+   "seed": 4101
+  },
+  {
+   "id": "thd2_c41_trai_mua",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. Summer monsoon in the Red River delta: a Yuan army camp in heavy rain, exhausted soldiers in heavy armour sit under dripping tents, horses stand in mud, sick men lie on mats, a swollen brown river behind. Slow lateral tracking shot, rain falling. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses.",
+   "seed": 4102
+  },
+  {
+   "id": "thd2_c44_phuc_kich",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. A long Yuan column retreats through a narrow forested mountain valley; Dai Viet soldiers hidden on the slopes rise and ambush them with crossbows, arrows fly, logs roll down the slope, horses rear and the column breaks into confusion. Wide shot from the slope. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses. Dai Viet soldiers have close-cropped hair, wear short dark brown or indigo tunics and go barefoot, armed with spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps.",
+   "seed": 4103
+  },
+  {
+   "id": "thd2_c57_doan_thuyen",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. A large fleet of heavy wooden Yuan junks with ribbed batten sails sails down a wide brown estuary between mangrove banks on the high tide; ahead, small Dai Viet boats row fast as if fleeing; morning mist. Aerial tracking shot over the fleet. Dai Viet soldiers have close-cropped hair, wear short dark brown or indigo tunics and go barefoot, armed with spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps.",
+   "seed": 4104
+  },
+  {
+   "id": "thd2_c60_rut_chay",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. The defeated Yuan army retreats along a muddy mountain road in the rain through misty limestone mountains; Dai Viet soldiers attack from the ridges with crossbows; abandoned carts and fallen banners. Slow tracking shot. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses. Dai Viet soldiers have close-cropped hair, wear short dark brown or indigo tunics and go barefoot, armed with spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps.",
+   "seed": 4105
+  },
+  {
+   "id": "thd2_c43_chuong_duong",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. Dawn on the Red River: Dai Viet soldiers leap from boats and storm a Yuan riverbank fort of earth ramparts and timber palisades with spears and rattan shields; Yuan soldiers flee; smoke drifts. Tracking shot with the attackers. Dai Viet soldiers have close-cropped hair, wear short dark brown or indigo tunics and go barefoot, armed with spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses.",
+   "seed": 4106
+  },
+  {
+   "id": "thd2_c19_bo_song",
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, dynamic camera, lively motion. Northern Vietnam (Dai Viet) and its borderlands, 13th century, the Mongol and Yuan invasions. A red-earth riverbank in northern Vietnam: Mongol horsemen charge down the bank, arrows in the air; Dai Viet foot soldiers fall back to long wooden boats on the river; dust and smoke. Wide shot. Mongol and Yuan soldiers wear lamellar leather and iron armour, round helmets trimmed with fur and topped with a short spike, carry composite bows, lances and round shields, and ride small sturdy steppe horses. Dai Viet soldiers have close-cropped hair, wear short dark brown or indigo tunics and go barefoot, armed with spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps.",
+   "seed": 4107
+  }
+ ],
+ "hat": 2
+}
