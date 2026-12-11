@@ -25,6 +25,20 @@ PHU_PHI = 10 * 60  # mỗi lần gọi wan_run: tải/kiểm mô hình, mã hóa
 # Số đo sẵn trên 1 T4, group offload 1 khối/nhóm: (giây khử nhiễu 4 bước, giây giải nén 1 cảnh).
 # 8/12/2026 12h13-12h50, phiên tương tác của xưởng, thd_k07_lang_chai: 472 giây/4 bước, giải nén 1340 giây.
 DO_SAN = {("T4", 1280, 704, 121): (472, 1340)}
+# Chế độ nhanh (FastWan 3 bước, không CFG, giải nén fp16), ƯỚC chưa đo (11/12/2026 23h30): mỗi lượt transformer khoảng
+# 60 giây ở cỡ này (phu1 đo 100–131 giây/bước có CFG = 2 lượt) -> 3 bước khoảng 200 giây (ghi dưới dạng giây/4 bước = 267);
+# giải nén fp16 + phần nạp chia cho 4 cảnh/nhóm khoảng 480 giây. Lô thật đầu tiên sẽ cho số đo, sửa lại ở đây.
+DO_SAN_NHANH = {("T4", 1280, 704, 121): (267, 480)}
+
+
+def che_do(cfg):
+    m = os.environ.get("WAN_MODEL") or cfg.get("model")
+    if not m:
+        try:
+            m = re.search(r'^MAC_DINH = "(\w+)"', open(f"{W}/wan_run.py").read(), re.M).group(1)
+        except Exception:
+            m = "goc"
+    return "nhanh" if ("nhanh" in m or "FastWan" in m) else "goc"
 
 
 def ghi(*a):
@@ -107,6 +121,8 @@ def chay_thu(cfg, p):
 
 
 def chon_buoc(c, p, kn, gn):
+    if che_do(c) == "nhanh":
+        c["steps"] = 3
     buoc = int(c.get("steps", 40))
     uoc = kn / 4 * buoc + gn
     if uoc > 90 * 60 and buoc > 20:
@@ -142,11 +158,14 @@ def main():
     ids = [j["id"] for j in cfg["jobs"]]
     ghi("lo", PHIM, len(ids), "canh;", ngpu, "GPU;", ten_gpu.strip().replace("\n", " | ")[:200])
     khoa = ("T4", cfg.get("w", 1280), cfg.get("h", 704), cfg.get("frames", 121))
-    so_san = (os.environ.get("CHAY_THU") != "1" and "T4" in ten_gpu and khoa in DO_SAN
+    nhanh = che_do(cfg) == "nhanh"
+    bang = DO_SAN_NHANH if nhanh else DO_SAN
+    ghi("che do", "nhanh (FastWan 3 buoc)" if nhanh else "goc (Wan 2.2 5B)")
+    so_san = (os.environ.get("CHAY_THU") != "1" and "T4" in ten_gpu and khoa in bang
               and cfg.get("offload", "group") == "group")
     if so_san:
         c = dict(cfg)
-        kn, gn = DO_SAN[khoa]
+        kn, gn = bang[khoa]
         ten = f"{khoa[1]}x{khoa[2]}x{khoa[3]}"
         ghi("dung so do san tren T4:", ten, "khu nhieu", kn, "giay/4 buoc, giai nen", gn, "giay (khong chay thu)")
     else:
@@ -164,6 +183,21 @@ def main():
     them = {"WAN_ONLY": ",".join(lam)} if de_sau else {}
     dong0 = len(open(LOG).read().splitlines())
     rc = chay(p, them) if lam else 1
+    if nhanh and rc != 0 and lam and not video_xong() and not bi_giet(dong0):
+        # FastWan hỏng ngay từ đầu (không ra video nào): tự chuyển về Wan 2.2 5B gốc, chạy lô như cũ.
+        ghi("che do nhanh ma thoat", rc, "va chua ra video nao -> chuyen ve che do goc (Wan 2.2 5B)")
+        os.environ["WAN_MODEL"] = "goc"
+        nhanh = False
+        c = dict(cfg)
+        c.pop("model", None)
+        kn, gn = DO_SAN.get(khoa, (472, 1340))
+        uoc = chon_buoc(c, p, kn, gn)
+        xoa_tam()
+        lam, de_sau = vua_gio(ids, uoc, ngpu)
+        ghi(f"CHON lai goc, {c.get('steps')} buoc, uoc {uoc / 60:.0f} phut/canh; chay {len(lam)} canh")
+        them = {"WAN_ONLY": ",".join(lam)} if de_sau else {}
+        dong0 = len(open(LOG).read().splitlines())
+        rc = chay(p, them) if lam else 1
     giet = bi_giet(dong0)
     if giet:
         ghi("lo chinh: tien trinh bi he thong giet (thieu RAM) -> khong chay thu lai, chay not bang 1 GPU")
