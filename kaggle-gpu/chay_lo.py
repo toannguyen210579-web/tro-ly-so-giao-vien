@@ -60,6 +60,29 @@ def tim_jobs():
     return p
 
 
+def nhan_hat(cfg):
+    # Mỗi cảnh chạy HAT hạt giống (WAN_HAT=2 hoặc "hat": 2 trong tệp việc; mặc định 1) để chọn bản đẹp hơn (11/12/2026).
+    # Bản thêm có id <id>_s2, seed + 7. Xếp mọi hạt giống 1 trước, rồi hạt giống 2: lô thiếu giờ thì bỏ hạt giống thêm trước.
+    hat = int(os.environ.get("WAN_HAT") or cfg.get("hat", 1))
+    if hat > 1:
+        goc = cfg["jobs"]
+        them = []
+        for k in range(2, hat + 1):
+            for j in goc:
+                j2 = dict(j)
+                j2["id"] = f"{j['id']}_s{k}"
+                j2["seed"] = j.get("seed", 1234) + 7 * (k - 1)
+                them.append(j2)
+        cfg["jobs"] = goc + them
+        ghi("moi canh", hat, "hat giong:", len(goc), "canh ->", len(cfg["jobs"]), "ban")
+    return cfg
+
+
+def bo_hat_them(c):
+    c["jobs"] = [j for j in c["jobs"] if not re.search(r"_s\d+$", j["id"])]
+    return c
+
+
 def gpu():
     ten = os.environ.get("GPU_TEN")
     if ten is None:
@@ -152,7 +175,7 @@ def main():
             ghi("LOI: wan_run.py tai ve khong phai ban moi")
             sys.exit(1)
     open(LOG, "a").close()
-    cfg = json.load(open(tim_jobs()))
+    cfg = nhan_hat(json.load(open(tim_jobs())))
     p = f"{W}/jobs_{PHIM}_chay.json"
     ten_gpu, ngpu = gpu()
     ids = [j["id"] for j in cfg["jobs"]]
@@ -188,8 +211,9 @@ def main():
         ghi("che do nhanh ma thoat", rc, "va chua ra video nao -> chuyen ve che do goc (Wan 2.2 5B)")
         os.environ["WAN_MODEL"] = "goc"
         nhanh = False
-        c = dict(cfg)
+        c = bo_hat_them(dict(cfg))  # bản gốc chậm gấp nhiều lần: chỉ chạy 1 hạt giống mỗi cảnh
         c.pop("model", None)
+        ids = [j["id"] for j in c["jobs"]]
         kn, gn = DO_SAN.get(khoa, (472, 1340))
         uoc = chon_buoc(c, p, kn, gn)
         xoa_tam()
