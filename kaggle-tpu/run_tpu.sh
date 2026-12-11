@@ -35,6 +35,9 @@ uv pip install 'jax[tpu]>0.4' -f https://storage.googleapis.com/jax-releases/lib
 echo "cai jax[tpu]: ma thoat $?"; tail -5 $W/cai_tpu.txt
 uv pip install -q --no-deps . hf_transfer >> $W/cai_tpu.txt 2>&1
 export PYTHONPATH=/tmp/md/src
+# Lan 2 (9/12) hong vi MPLBACKEND cua so Kaggle (matplotlib_inline) khong co trong venv, va transformers keo tensorflow.
+export MPLBACKEND=Agg
+export USE_TF=0 TRANSFORMERS_NO_TF=1 USE_TORCH=1
 python -c "import importlib.metadata as m
 for k in ('jax','jaxlib','libtpu','flax','maxdiffusion','torch','transformers'):
     try: print(' ', k, m.version(k))
