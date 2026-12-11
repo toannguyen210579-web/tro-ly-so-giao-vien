@@ -1,0 +1,25 @@
+{
+ "model": "nhanh",
+ "h": 704,
+ "w": 1280,
+ "frames": 121,
+ "style": "Cinematic historical documentary footage, photorealistic, 35mm film look, natural light, muted earthy colors, slow steady camera. Northern Vietnam in the 13th century. ",
+ "neg": "modern buildings, concrete, glass windows, power lines, electric lights, street lamps, cars, motorbikes, motor boats, plastic, signboards, text, subtitles, watermark, logo, eyeglasses, modern clothing, t-shirt, jeans, tourists, European architecture, castle, church, Japanese style, katana, cartoon, anime, 3D render, CGI, low quality, blurry, jpeg artifacts, distorted, deformed, extra limbs, extra fingers, oversaturated, static frame",
+ "jobs": [
+  {
+   "id": "thd_k07_lang_chai",
+   "prompt": "A quiet fishing village on the bank of a wide river at dawn. Wooden fishing boats with curved woven bamboo canopies rest at the shore, fishing nets hang to dry on bamboo poles, small thatched stilt houses, thick morning mist over the water, distant limestone hills. Wide shot, slow sideways camera move. No people in close-up.",
+   "seed": 1000
+  },
+  {
+   "id": "thd_k25_co_mui_thuyen",
+   "prompt": "A plain red silk war banner on a bamboo pole flutters hard in the wind at the bow of a wooden war boat on a wide grey river, other wooden boats with square sails behind, overcast sky, low angle close shot. The banner is plain with no writing.",
+   "seed": 1004
+  },
+  {
+   "id": "thd_k70_cay_lua",
+   "prompt": "Wide shot of farmers in plain brown and indigo clothes and conical palm-leaf hats transplanting green rice seedlings in a flooded paddy field, reflections in the water, morning mist, bamboo groves and thatched roofs in the distance, seen from far away, slow pan.",
+   "seed": 1011
+  }
+ ]
+}
