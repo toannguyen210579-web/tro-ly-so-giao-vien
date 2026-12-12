@@ -1,0 +1,1465 @@
+{
+"phim": "pompeii",
+"so_canh": 75,
+"so_chuong": 11,
+"cau": [
+{
+"id": "c01k001s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 1,
+"giong": "Thiện Minh",
+"goc": "Khoảng một giờ chiều một ngày năm 79, ở Misenum, một căn cứ hải quân La Mã bên vịnh Naples, một cậu thiếu niên mười bảy tuổi được mẹ gọi ra xem một đám mây lạ.",
+"text": "Khoảng một giờ chiều một ngày năm bảy mươi chín, ở Mi-xê-num, một căn cứ hải quân La Mã bên vịnh Na-pô-li, một cậu thiếu niên mười bảy tuổi được mẹ gọi ra xem một đám mây lạ."
+},
+{
+"id": "c01k002s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 2,
+"giong": "Thiện Minh",
+"goc": "Cậu tên là Pliny.",
+"text": "Cậu tên là Pli-ni."
+},
+{
+"id": "c01k002s02",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 2,
+"giong": "Thiện Minh",
+"goc": "Bên kia vịnh, trên một ngọn núi, một cột khói vọt thẳng lên trời, rồi xòe rộng ra ở trên cao.",
+"text": "Bên kia vịnh, trên một ngọn núi, một cột khói vọt thẳng lên trời, rồi xòe rộng ra ở trên cao."
+},
+{
+"id": "c01k002s03",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 2,
+"giong": "Thiện Minh",
+"goc": "Cậu tả rằng nó giống hệt một cây thông.",
+"text": "Cậu tả rằng nó giống hệt một cây thông."
+},
+{
+"id": "c01k003s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 3,
+"giong": "Thiện Minh",
+"goc": "Ngọn núi ấy là Vesuvius.",
+"text": "Ngọn núi ấy là Vê-du-vi-út."
+},
+{
+"id": "c01k003s02",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 3,
+"giong": "Thiện Minh",
+"goc": "Dưới chân nó, ở phía đông nam, là một thành phố sầm uất tên là Pompeii.",
+"text": "Dưới chân nó, ở phía đông nam, là một thành phố sầm uất tên là Pôm-pê."
+},
+{
+"id": "c01k004s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 4,
+"giong": "Thiện Minh",
+"goc": "Chưa tới một ngày sau, thành phố ấy không còn ai sống sót ở lại.",
+"text": "Chưa tới một ngày sau, thành phố ấy không còn ai sống sót ở lại."
+},
+{
+"id": "c01k004s02",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 4,
+"giong": "Thiện Minh",
+"goc": "Nó nằm dưới một lớp đá bọt và tro núi lửa dày sáu, bảy mét.",
+"text": "Nó nằm dưới một lớp đá bọt và tro núi lửa dày sáu, bảy mét."
+},
+{
+"id": "c01k005s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 5,
+"giong": "Thiện Minh",
+"goc": "Và nó nằm đó gần một nghìn bảy trăm năm, cho tới khi người ta đào lên, và thấy một thành phố La Mã còn gần như nguyên vẹn, dừng lại đúng vào ngày cuối cùng.",
+"text": "Và nó nằm đó gần một nghìn bảy trăm năm, cho tới khi người ta đào lên, và thấy một thành phố La Mã còn gần như nguyên vẹn, dừng lại đúng vào ngày cuối cùng."
+},
+{
+"id": "c01k006s01",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 6,
+"giong": "Thiện Minh",
+"goc": "Thước Phim Lịch Sử Thế Giới.",
+"text": "Thước Phim Lịch Sử Thế Giới."
+},
+{
+"id": "c01k006s02",
+"chuong": 1,
+"ten_chuong": "Mở đầu",
+"canh": 6,
+"giong": "Thiện Minh",
+"goc": "Tập ba: Pompeii, thành phố bị vùi lấp trong một ngày.",
+"text": "Tập ba: Pôm-pê, thành phố bị vùi lấp trong một ngày."
+},
+{
+"id": "c02k007s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 7,
+"giong": "Ngọc Linh",
+"goc": "Năm 79, Pompeii là một thành phố cảng nhỏ nhưng giàu, gần cửa sông Sarno.",
+"text": "Năm bảy mươi chín, Pôm-pê là một thành phố cảng nhỏ nhưng giàu, gần cửa sông Xác-nô."
+},
+{
+"id": "c02k007s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 7,
+"giong": "Ngọc Linh",
+"goc": "Sử sách ước có khoảng mười nghìn tới hai mươi nghìn người sống ở đây.",
+"text": "Sử sách ước có khoảng mười nghìn tới hai mươi nghìn người sống ở đây."
+},
+{
+"id": "c02k008s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 8,
+"giong": "Ngọc Linh",
+"goc": "Phố xá lát đá lớn, hai bên là cửa hàng.",
+"text": "Phố xá lát đá lớn, hai bên là cửa hàng."
+},
+{
+"id": "c02k008s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 8,
+"giong": "Ngọc Linh",
+"goc": "Mỗi sáng, tiệm mở cửa, xe la chở vò rượu lọc cọc qua những khối đá kê giữa đường, để người đi bộ bước qua khỏi lội nước bẩn.",
+"text": "Mỗi sáng, tiệm mở cửa, xe la chở vò rượu lọc cọc qua những khối đá kê giữa đường, để người đi bộ bước qua khỏi lội nước bẩn."
+},
+{
+"id": "c02k009s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 9,
+"giong": "Ngọc Linh",
+"goc": "Pompeii buôn rượu vang và garum, một thứ nước mắm làm từ cá ủ muối mà người La Mã rất chuộng.",
+"text": "Pôm-pê buôn rượu vang và ga-rum, một thứ nước mắm làm từ cá ủ muối mà người La Mã rất chuộng."
+},
+{
+"id": "c02k009s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 9,
+"giong": "Ngọc Linh",
+"goc": "Hàng của thành phố theo thuyền đi nhiều nơi quanh Địa Trung Hải.",
+"text": "Hàng của thành phố theo thuyền đi nhiều nơi quanh Địa Trung Hải."
+},
+{
+"id": "c02k010s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 10,
+"giong": "Ngọc Linh",
+"goc": "Các nhà khảo cổ đã tìm thấy mấy chục lò bánh mì.",
+"text": "Các nhà khảo cổ đã tìm thấy mấy chục lò bánh mì."
+},
+{
+"id": "c02k010s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 10,
+"giong": "Ngọc Linh",
+"goc": "Trong lò của một tiệm bánh, tám mươi mốt ổ bánh mì cháy thành than vẫn còn nằm nguyên chỗ.",
+"text": "Trong lò của một tiệm bánh, tám mươi mốt ổ bánh mì cháy thành than vẫn còn nằm nguyên chỗ."
+},
+{
+"id": "c02k011s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 11,
+"giong": "Ngọc Linh",
+"goc": "Dọc phố có những quầy đá khoét lỗ đặt vò, nơi người ta mua đồ ăn nóng, uống rượu ngay trên đường, như hàng quán vỉa hè hôm nay.",
+"text": "Dọc phố có những quầy đá khoét lỗ đặt vò, nơi người ta mua đồ ăn nóng, uống rượu ngay trên đường, như hàng quán vỉa hè hôm nay."
+},
+{
+"id": "c02k012s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 12,
+"giong": "Ngọc Linh",
+"goc": "Trên tường còn chữ viết khắp nơi: lời cổ vũ ứng cử viên trong kỳ bầu chức quan thành phố, quảng cáo trận đấu, lời trêu nhau, cả những dòng tỏ tình.",
+"text": "Trên tường còn chữ viết khắp nơi: lời cổ vũ ứng cử viên trong kỳ bầu chức quan thành phố, quảng cáo trận đấu, lời trêu nhau, cả những dòng tỏ tình."
+},
+{
+"id": "c02k013s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 13,
+"giong": "Ngọc Linh",
+"goc": "Ở lối vào một ngôi nhà, nền khảm đá vẽ hình một con chó dữ đang nhe răng, kèm dòng chữ La-tinh nghĩa là coi chừng chó.",
+"text": "Ở lối vào một ngôi nhà, nền khảm đá vẽ hình một con chó dữ đang nhe răng, kèm dòng chữ La-tinh nghĩa là coi chừng chó."
+},
+{
+"id": "c02k013s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 13,
+"giong": "Ngọc Linh",
+"goc": "Hai nghìn năm trước, người ta cũng lo trộm như bây giờ.",
+"text": "Hai nghìn năm trước, người ta cũng lo trộm như bây giờ."
+},
+{
+"id": "c02k014s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 14,
+"giong": "Ngọc Linh",
+"goc": "Ở góc thành phố có một đấu trường bằng đá, xây từ khoảng năm 70 trước Công nguyên, xưa nhất trong số những đấu trường La Mã còn đứng đến nay.",
+"text": "Ở góc thành phố có một đấu trường bằng đá, xây từ khoảng năm bảy mươi trước Công nguyên, xưa nhất trong số những đấu trường La Mã còn đứng đến nay."
+},
+{
+"id": "c02k015s01",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 15,
+"giong": "Ngọc Linh",
+"goc": "Có nhà tắm công cộng, nhà hát, chợ, đền thờ.",
+"text": "Có nhà tắm công cộng, nhà hát, chợ, đền thờ."
+},
+{
+"id": "c02k015s02",
+"chuong": 2,
+"ten_chuong": "Thành phố bên vịnh",
+"canh": 15,
+"giong": "Ngọc Linh",
+"goc": "Một thành phố bình thường của đế chế La Mã, với những lo toan rất bình thường.",
+"text": "Một thành phố bình thường của đế chế La Mã, với những lo toan rất bình thường."
+},
+{
+"id": "c03k016s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 16,
+"giong": "Thiện Minh",
+"goc": "Người Pompeii nhìn ngọn núi ấy mỗi ngày.",
+"text": "Người Pôm-pê nhìn ngọn núi ấy mỗi ngày."
+},
+{
+"id": "c03k016s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 16,
+"giong": "Thiện Minh",
+"goc": "Sườn núi phủ đầy vườn nho, cho thứ rượu vang có tiếng khắp vùng.",
+"text": "Sườn núi phủ đầy vườn nho, cho thứ rượu vang có tiếng khắp vùng."
+},
+{
+"id": "c03k016s03",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 16,
+"giong": "Thiện Minh",
+"goc": "Không ai nghĩ đó là một núi lửa đang ngủ.",
+"text": "Không ai nghĩ đó là một núi lửa đang ngủ."
+},
+{
+"id": "c03k017s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 17,
+"giong": "Thiện Minh",
+"goc": "Năm 73 trước Công nguyên, Spartacus và những nô lệ nổi dậy theo ông còn đóng trại trên đỉnh núi này.",
+"text": "Năm bảy mươi ba trước Công nguyên, Xpác-ta-cút và những nô lệ nổi dậy theo ông còn đóng trại trên đỉnh núi này."
+},
+{
+"id": "c03k017s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 17,
+"giong": "Thiện Minh",
+"goc": "Một nơi để trốn, không phải một nơi đáng sợ.",
+"text": "Một nơi để trốn, không phải một nơi đáng sợ."
+},
+{
+"id": "c03k018s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 18,
+"giong": "Thiện Minh",
+"goc": "Nhà địa lý Hy Lạp Strabo, sống trước đó vài chục năm, từng tả đỉnh núi màu tro, đá đầy lỗ, đen như bồ hóng, như thể đã bị lửa đốt.",
+"text": "Nhà địa lý Hy Lạp Xtra-bô, sống trước đó vài chục năm, từng tả đỉnh núi màu tro, đá đầy lỗ, đen như bồ hóng, như thể đã bị lửa đốt."
+},
+{
+"id": "c03k018s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 18,
+"giong": "Thiện Minh",
+"goc": "Ông đoán nơi đây xưa từng có lửa.",
+"text": "Ông đoán nơi đây xưa từng có lửa."
+},
+{
+"id": "c03k018s03",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 18,
+"giong": "Thiện Minh",
+"goc": "Nhưng lửa ấy, theo ông, đã tắt từ lâu.",
+"text": "Nhưng lửa ấy, theo ông, đã tắt từ lâu."
+},
+{
+"id": "c03k019s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 19,
+"giong": "Thiện Minh",
+"goc": "Năm 62, có sách ghi năm 63, một trận động đất lớn làm sập nhiều nhà cửa, đền đài ở Pompeii và Herculaneum, thành phố bên kia núi.",
+"text": "Năm sáu mươi hai, có sách ghi năm sáu mươi ba, một trận động đất lớn làm sập nhiều nhà cửa, đền đài ở Pôm-pê và Héc-cu-la-nê-um, thành phố bên kia núi."
+},
+{
+"id": "c03k020s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 20,
+"giong": "Thiện Minh",
+"goc": "Triết gia Seneca có chép về trận động đất ấy.",
+"text": "Triết gia Xê-nê-ca có chép về trận động đất ấy."
+},
+{
+"id": "c03k020s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 20,
+"giong": "Thiện Minh",
+"goc": "Ông kể cả chuyện lạ: một đàn cừu sáu trăm con chết hết, như bị hơi độc dưới đất bốc lên làm ngạt.",
+"text": "Ông kể cả chuyện lạ: một đàn cừu sáu trăm con chết hết, như bị hơi độc dưới đất bốc lên làm ngạt."
+},
+{
+"id": "c03k021s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 21,
+"giong": "Thiện Minh",
+"goc": "Mười bảy năm sau, nhiều chỗ vẫn chưa sửa xong.",
+"text": "Mười bảy năm sau, nhiều chỗ vẫn chưa sửa xong."
+},
+{
+"id": "c03k021s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 21,
+"giong": "Thiện Minh",
+"goc": "Người ta xây lại, sơn lại, sống tiếp.",
+"text": "Người ta xây lại, sơn lại, sống tiếp."
+},
+{
+"id": "c03k022s01",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 22,
+"giong": "Thiện Minh",
+"goc": "Động đất nhỏ thì xảy ra thường xuyên.",
+"text": "Động đất nhỏ thì xảy ra thường xuyên."
+},
+{
+"id": "c03k022s02",
+"chuong": 3,
+"ten_chuong": "Ngọn núi xanh",
+"canh": 22,
+"giong": "Thiện Minh",
+"goc": "Pliny về sau viết rằng chẳng ai lo lắm, vì ở vùng Campania ấy là chuyện thường.",
+"text": "Pli-ni về sau viết rằng chẳng ai lo lắm, vì ở vùng Cam-pa-ni-a ấy là chuyện thường."
+},
+{
+"id": "c04k023s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 23,
+"giong": "Ngọc Linh",
+"goc": "Vụ phun trào xảy ra ngày nào?",
+"text": "Vụ phun trào xảy ra ngày nào?"
+},
+{
+"id": "c04k023s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 23,
+"giong": "Ngọc Linh",
+"goc": "Trong những bản chép tay thư của Pliny còn lại, ngày ấy tương đương với 24 tháng 8.",
+"text": "Trong những bản chép tay thư của Pli-ni còn lại, ngày ấy tương đương với hai mươi tư tháng tám."
+},
+{
+"id": "c04k024s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 24,
+"giong": "Ngọc Linh",
+"goc": "Nhưng năm 2018, các nhà khảo cổ tìm thấy trên một bức tường đang sửa dở một dòng chữ viết bằng than, ghi một ngày tương đương 17 tháng 10.",
+"text": "Nhưng năm hai nghìn không trăm mười tám, các nhà khảo cổ tìm thấy trên một bức tường đang sửa dở một dòng chữ viết bằng than, ghi một ngày tương đương mười bảy tháng mười."
+},
+{
+"id": "c04k024s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 24,
+"giong": "Ngọc Linh",
+"goc": "Than viết trên tường thì không giữ được lâu.",
+"text": "Than viết trên tường thì không giữ được lâu."
+},
+{
+"id": "c04k025s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 25,
+"giong": "Ngọc Linh",
+"goc": "Cùng với lựu, óc chó, những thứ quả của mùa thu tìm thấy trong các ngôi nhà, nhiều nhà sử học nay nghiêng về ngày 24 tháng 10.",
+"text": "Cùng với lựu, óc chó, những thứ quả của mùa thu tìm thấy trong các ngôi nhà, nhiều nhà sử học nay nghiêng về ngày hai mươi tư tháng mười."
+},
+{
+"id": "c04k025s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 25,
+"giong": "Ngọc Linh",
+"goc": "Câu hỏi ấy vẫn chưa khép lại.",
+"text": "Câu hỏi ấy vẫn chưa khép lại."
+},
+{
+"id": "c04k026s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 26,
+"giong": "Ngọc Linh",
+"goc": "Pompeii nằm cách miệng núi chừng mười cây số.",
+"text": "Pôm-pê nằm cách miệng núi chừng mười cây số."
+},
+{
+"id": "c04k026s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 26,
+"giong": "Ngọc Linh",
+"goc": "Herculaneum gần hơn, sát chân núi về phía biển.",
+"text": "Héc-cu-la-nê-um gần hơn, sát chân núi về phía biển."
+},
+{
+"id": "c04k026s03",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 26,
+"giong": "Ngọc Linh",
+"goc": "Misenum, nơi cậu Pliny đứng nhìn, ở tận đầu kia vịnh, cách chừng ba mươi cây số.",
+"text": "Mi-xê-num, nơi cậu Pli-ni đứng nhìn, ở tận đầu kia vịnh, cách chừng ba mươi cây số."
+},
+{
+"id": "c04k027s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 27,
+"giong": "Ngọc Linh",
+"goc": "Khoảng một giờ chiều, Vesuvius nổ tung.",
+"text": "Khoảng một giờ chiều, Vê-du-vi-út nổ tung."
+},
+{
+"id": "c04k027s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 27,
+"giong": "Ngọc Linh",
+"goc": "Cột đá và khí nóng phụt lên cao chừng hai mươi bảy cây số, rồi tới chừng ba mươi ba cây số, cao gấp ba lần máy bay chở khách bay.",
+"text": "Cột đá và khí nóng phụt lên cao chừng hai mươi bảy cây số, rồi tới chừng ba mươi ba cây số, cao gấp ba lần máy bay chở khách bay."
+},
+{
+"id": "c04k028s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 28,
+"giong": "Ngọc Linh",
+"goc": "Gió hôm ấy thổi về phía đông nam.",
+"text": "Gió hôm ấy thổi về phía đông nam."
+},
+{
+"id": "c04k028s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 28,
+"giong": "Ngọc Linh",
+"goc": "Đám mây khổng lồ trôi thẳng về phía Pompeii.",
+"text": "Đám mây khổng lồ trôi thẳng về phía Pôm-pê."
+},
+{
+"id": "c04k029s01",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 29,
+"giong": "Ngọc Linh",
+"goc": "Giữa buổi chiều, trời Pompeii tối sầm như đêm.",
+"text": "Giữa buổi chiều, trời Pôm-pê tối sầm như đêm."
+},
+{
+"id": "c04k029s02",
+"chuong": 4,
+"ten_chuong": "Trưa ngày định mệnh",
+"canh": 29,
+"giong": "Ngọc Linh",
+"goc": "Rồi từ trên cao, đá bắt đầu rơi xuống.",
+"text": "Rồi từ trên cao, đá bắt đầu rơi xuống."
+},
+{
+"id": "c05k030s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 30,
+"giong": "Thiện Minh",
+"goc": "Đó là đá bọt, thứ đá núi lửa đầy lỗ khí, nhẹ tới mức có viên nổi được trên nước.",
+"text": "Đó là đá bọt, thứ đá núi lửa đầy lỗ khí, nhẹ tới mức có viên nổi được trên nước."
+},
+{
+"id": "c05k030s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 30,
+"giong": "Thiện Minh",
+"goc": "Nó rơi xuống như mưa đá, hết giờ này qua giờ khác.",
+"text": "Nó rơi xuống như mưa đá, hết giờ này qua giờ khác."
+},
+{
+"id": "c05k031s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 31,
+"giong": "Thiện Minh",
+"goc": "Người ta che đầu bằng gối, bằng khăn, bằng bất cứ thứ gì, rồi tìm đường ra khỏi thành phố.",
+"text": "Người ta che đầu bằng gối, bằng khăn, bằng bất cứ thứ gì, rồi tìm đường ra khỏi thành phố."
+},
+{
+"id": "c05k031s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 31,
+"giong": "Thiện Minh",
+"goc": "Pliny sau này tả đúng cảnh ấy ở một thị trấn gần đó: người ta buộc gối lên đầu để đỡ đá rơi.",
+"text": "Pli-ni sau này tả đúng cảnh ấy ở một thị trấn gần đó: người ta buộc gối lên đầu để đỡ đá rơi."
+},
+{
+"id": "c05k032s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 32,
+"giong": "Thiện Minh",
+"goc": "Đá bọt chất dần trên mái nhà, mỗi lúc một nặng.",
+"text": "Đá bọt chất dần trên mái nhà, mỗi lúc một nặng."
+},
+{
+"id": "c05k032s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 32,
+"giong": "Thiện Minh",
+"goc": "Từng mái nhà một sụp xuống.",
+"text": "Từng mái nhà một sụp xuống."
+},
+{
+"id": "c05k033s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 33,
+"giong": "Thiện Minh",
+"goc": "Tới tối, đá rơi đổi màu, từ trắng sang xám.",
+"text": "Tới tối, đá rơi đổi màu, từ trắng sang xám."
+},
+{
+"id": "c05k033s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 33,
+"giong": "Thiện Minh",
+"goc": "Núi đang phun ra những lớp đá từ sâu hơn trong lòng nó, nặng hơn và nóng hơn.",
+"text": "Núi đang phun ra những lớp đá từ sâu hơn trong lòng nó, nặng hơn và nóng hơn."
+},
+{
+"id": "c05k034s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 34,
+"giong": "Thiện Minh",
+"goc": "Phần lớn người dân có lẽ đã chạy được ra ngoài trong những giờ này.",
+"text": "Phần lớn người dân có lẽ đã chạy được ra ngoài trong những giờ này."
+},
+{
+"id": "c05k034s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 34,
+"giong": "Thiện Minh",
+"goc": "Những người ở lại, vì già yếu, vì tiếc của, hay vì nghĩ rằng chờ qua đêm sẽ yên, thì không còn cơ hội nữa.",
+"text": "Những người ở lại, vì già yếu, vì tiếc của, hay vì nghĩ rằng chờ qua đêm sẽ yên, thì không còn cơ hội nữa."
+},
+{
+"id": "c05k035s01",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 35,
+"giong": "Thiện Minh",
+"goc": "Lớp đá bọt ở Pompeii dày hơn một mét.",
+"text": "Lớp đá bọt ở Pôm-pê dày hơn một mét."
+},
+{
+"id": "c05k035s02",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 35,
+"giong": "Thiện Minh",
+"goc": "Rồi những lớp tro mịn của các đợt khí nóng phủ tiếp lên trên.",
+"text": "Rồi những lớp tro mịn của các đợt khí nóng phủ tiếp lên trên."
+},
+{
+"id": "c05k035s03",
+"chuong": 5,
+"ten_chuong": "Mưa đá bọt",
+"canh": 35,
+"giong": "Thiện Minh",
+"goc": "Khi mọi thứ dừng lại, lớp vùi dày sáu, bảy mét, cao gấp mấy lần ngôi nhà.",
+"text": "Khi mọi thứ dừng lại, lớp vùi dày sáu, bảy mét, cao gấp mấy lần ngôi nhà."
+},
+{
+"id": "c06k036s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 36,
+"giong": "Ngọc Linh",
+"goc": "Ở Misenum, người chỉ huy hạm đội La Mã là cậu ruột của cậu thiếu niên kia.",
+"text": "Ở Mi-xê-num, người chỉ huy hạm đội La Mã là cậu ruột của cậu thiếu niên kia."
+},
+{
+"id": "c06k036s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 36,
+"giong": "Ngọc Linh",
+"goc": "Ông cũng tên Pliny, người đời sau gọi là Pliny Già.",
+"text": "Ông cũng tên Pli-ni, người đời sau gọi là Pli-ni Già."
+},
+{
+"id": "c06k037s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 37,
+"giong": "Ngọc Linh",
+"goc": "Ông là một học giả nổi tiếng, tác giả bộ Lịch sử tự nhiên, một bộ sách ba mươi bảy cuốn chép đủ thứ về trời đất, cây cỏ, đất đá.",
+"text": "Ông là một học giả nổi tiếng, tác giả bộ Lịch sử tự nhiên, một bộ sách ba mươi bảy cuốn chép đủ thứ về trời đất, cây cỏ, đất đá."
+},
+{
+"id": "c06k037s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 37,
+"giong": "Ngọc Linh",
+"goc": "Thấy đám mây lạ, ông muốn tới gần để xem.",
+"text": "Thấy đám mây lạ, ông muốn tới gần để xem."
+},
+{
+"id": "c06k038s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 38,
+"giong": "Ngọc Linh",
+"goc": "Đúng lúc ấy, ông nhận được thư của một người đàn bà tên Rectina, nhà ở chân núi.",
+"text": "Đúng lúc ấy, ông nhận được thư của một người đàn bà tên Rếch-ti-na, nhà ở chân núi."
+},
+{
+"id": "c06k038s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 38,
+"giong": "Ngọc Linh",
+"goc": "Bà cầu cứu, vì đường thoát duy nhất của bà là đường biển.",
+"text": "Bà cầu cứu, vì đường thoát duy nhất của bà là đường biển."
+},
+{
+"id": "c06k039s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 39,
+"giong": "Ngọc Linh",
+"goc": "Ông đổi ý.",
+"text": "Ông đổi ý."
+},
+{
+"id": "c06k039s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 39,
+"giong": "Ngọc Linh",
+"goc": "Chuyến đi xem trở thành chuyến đi cứu người.",
+"text": "Chuyến đi xem trở thành chuyến đi cứu người."
+},
+{
+"id": "c06k039s03",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 39,
+"giong": "Ngọc Linh",
+"goc": "Ông cho hạ thủy những thuyền chiến lớn, nhiều hàng mái chèo, và tự mình dẫn đầu, lao về phía ngọn núi đang phun.",
+"text": "Ông cho hạ thủy những thuyền chiến lớn, nhiều hàng mái chèo, và tự mình dẫn đầu, lao về phía ngọn núi đang phun."
+},
+{
+"id": "c06k040s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 40,
+"giong": "Ngọc Linh",
+"goc": "Tro nóng và đá rơi xuống boong.",
+"text": "Tro nóng và đá rơi xuống boong."
+},
+{
+"id": "c06k040s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 40,
+"giong": "Ngọc Linh",
+"goc": "Gần bờ, đá bọt dồn thành bãi chặn lối.",
+"text": "Gần bờ, đá bọt dồn thành bãi chặn lối."
+},
+{
+"id": "c06k040s03",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 40,
+"giong": "Ngọc Linh",
+"goc": "Người lái thuyền khuyên quay lại.",
+"text": "Người lái thuyền khuyên quay lại."
+},
+{
+"id": "c06k040s04",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 40,
+"giong": "Ngọc Linh",
+"goc": "Ông chỉ nói một câu: vận may giúp người can đảm.",
+"text": "Ông chỉ nói một câu: vận may giúp người can đảm."
+},
+{
+"id": "c06k040s05",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 40,
+"giong": "Ngọc Linh",
+"goc": "Rồi ông cho thuyền vòng xuống Stabiae, ở phía nam.",
+"text": "Rồi ông cho thuyền vòng xuống Xta-bi-ê, ở phía nam."
+},
+{
+"id": "c06k041s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 41,
+"giong": "Ngọc Linh",
+"goc": "Ở Stabiae, ông vẫn tắm rửa, ăn tối, rồi ngủ, để mọi người bớt sợ.",
+"text": "Ở Xta-bi-ê, ông vẫn tắm rửa, ăn tối, rồi ngủ, để mọi người bớt sợ."
+},
+{
+"id": "c06k041s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 41,
+"giong": "Ngọc Linh",
+"goc": "Sáng hôm sau, biển động, thuyền không ra khơi được.",
+"text": "Sáng hôm sau, biển động, thuyền không ra khơi được."
+},
+{
+"id": "c06k041s03",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 41,
+"giong": "Ngọc Linh",
+"goc": "Ông nằm nghỉ trên bãi biển, gục xuống, và không dậy nữa.",
+"text": "Ông nằm nghỉ trên bãi biển, gục xuống, và không dậy nữa."
+},
+{
+"id": "c06k042s01",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 42,
+"giong": "Ngọc Linh",
+"goc": "Hai ngày sau, khi trời sáng lại, người ta tìm thấy ông, áo quần còn nguyên, trông như một người đang ngủ hơn là đã chết.",
+"text": "Hai ngày sau, khi trời sáng lại, người ta tìm thấy ông, áo quần còn nguyên, trông như một người đang ngủ hơn là đã chết."
+},
+{
+"id": "c06k042s02",
+"chuong": 6,
+"ten_chuong": "Người chỉ huy hạm đội",
+"canh": 42,
+"giong": "Ngọc Linh",
+"goc": "Năm ấy ông năm mươi sáu tuổi.",
+"text": "Năm ấy ông năm mươi sáu tuổi."
+},
+{
+"id": "c07k043s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 43,
+"giong": "Thiện Minh",
+"goc": "Bên kia núi, Herculaneum lúc đầu gặp may.",
+"text": "Bên kia núi, Héc-cu-la-nê-um lúc đầu gặp may."
+},
+{
+"id": "c07k043s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 43,
+"giong": "Thiện Minh",
+"goc": "Gió thổi tro đi nơi khác, nên đá rơi ở đây ít hơn nhiều.",
+"text": "Gió thổi tro đi nơi khác, nên đá rơi ở đây ít hơn nhiều."
+},
+{
+"id": "c07k044s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 44,
+"giong": "Thiện Minh",
+"goc": "Nhưng khoảng một giờ sáng, cột tro khổng lồ không còn đứng vững được nữa.",
+"text": "Nhưng khoảng một giờ sáng, cột tro khổng lồ không còn đứng vững được nữa."
+},
+{
+"id": "c07k044s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 44,
+"giong": "Thiện Minh",
+"goc": "Nó sụp xuống.",
+"text": "Nó sụp xuống."
+},
+{
+"id": "c07k045s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 45,
+"giong": "Thiện Minh",
+"goc": "Từ sườn núi, một khối khí nóng trộn tro và đá lao xuống với tốc độ của một chiếc xe đua, nóng hàng trăm độ.",
+"text": "Từ sườn núi, một khối khí nóng trộn tro và đá lao xuống với tốc độ của một chiếc xe đua, nóng hàng trăm độ."
+},
+{
+"id": "c07k045s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 45,
+"giong": "Thiện Minh",
+"goc": "Các nhà khoa học gọi nó là luồng khí nóng núi lửa.",
+"text": "Các nhà khoa học gọi nó là luồng khí nóng núi lửa."
+},
+{
+"id": "c07k045s03",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 45,
+"giong": "Thiện Minh",
+"goc": "Chỉ chừng bốn phút, nó đã tới Herculaneum.",
+"text": "Chỉ chừng bốn phút, nó đã tới Héc-cu-la-nê-um."
+},
+{
+"id": "c07k046s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 46,
+"giong": "Thiện Minh",
+"goc": "Dưới những hầm vòm chứa thuyền trên bờ biển, gần ba trăm người đang nép vào nhau, chờ thuyền tới cứu.",
+"text": "Dưới những hầm vòm chứa thuyền trên bờ biển, gần ba trăm người đang nép vào nhau, chờ thuyền tới cứu."
+},
+{
+"id": "c07k046s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 46,
+"giong": "Thiện Minh",
+"goc": "Họ không còn thời gian để sợ.",
+"text": "Họ không còn thời gian để sợ."
+},
+{
+"id": "c07k047s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 47,
+"giong": "Thiện Minh",
+"goc": "Herculaneum bị vùi sâu chừng hai mươi mét.",
+"text": "Héc-cu-la-nê-um bị vùi sâu chừng hai mươi mét."
+},
+{
+"id": "c07k047s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 47,
+"giong": "Thiện Minh",
+"goc": "Những hầm thuyền ấy chỉ được đào tới từ những năm 1980.",
+"text": "Những hầm thuyền ấy chỉ được đào tới từ những năm một nghìn chín trăm tám mươi."
+},
+{
+"id": "c07k047s03",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 47,
+"giong": "Thiện Minh",
+"goc": "Trước đó, người ta còn tưởng dân Herculaneum đã chạy thoát gần hết.",
+"text": "Trước đó, người ta còn tưởng dân Héc-cu-la-nê-um đã chạy thoát gần hết."
+},
+{
+"id": "c07k048s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 48,
+"giong": "Thiện Minh",
+"goc": "Khí nóng ở Herculaneum hun gỗ thành than mà không đốt cháy hết.",
+"text": "Khí nóng ở Héc-cu-la-nê-um hun gỗ thành than mà không đốt cháy hết."
+},
+{
+"id": "c07k048s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 48,
+"giong": "Thiện Minh",
+"goc": "Giường gỗ, cửa gỗ, cả thức ăn còn giữ được hình dạng.",
+"text": "Giường gỗ, cửa gỗ, cả thức ăn còn giữ được hình dạng."
+},
+{
+"id": "c07k048s03",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 48,
+"giong": "Thiện Minh",
+"goc": "Ở một biệt thự ven biển, người ta tìm thấy cả một thư viện, hơn một nghìn cuộn giấy cói cháy thành than.",
+"text": "Ở một biệt thự ven biển, người ta tìm thấy cả một thư viện, hơn một nghìn cuộn giấy cói cháy thành than."
+},
+{
+"id": "c07k049s01",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 49,
+"giong": "Thiện Minh",
+"goc": "Những cuộn giấy ấy không thể mở ra mà không vỡ vụn.",
+"text": "Những cuộn giấy ấy không thể mở ra mà không vỡ vụn."
+},
+{
+"id": "c07k049s02",
+"chuong": 7,
+"ten_chuong": "Đêm cuối của Herculaneum",
+"canh": 49,
+"giong": "Thiện Minh",
+"goc": "Năm 2023, các nhà nghiên cứu dùng máy quét và trí tuệ nhân tạo đọc được chữ đầu tiên bên trong một cuộn chưa mở: chữ màu tím, viết bằng tiếng Hy Lạp.",
+"text": "Năm hai nghìn không trăm hai mươi ba, các nhà nghiên cứu dùng máy quét và trí tuệ nhân tạo đọc được chữ đầu tiên bên trong một cuộn chưa mở: chữ màu tím, viết bằng tiếng Hy Lạp."
+},
+{
+"id": "c08k050s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 50,
+"giong": "Ngọc Linh",
+"goc": "Ở Pompeii, đêm đã qua mà trời vẫn tối.",
+"text": "Ở Pôm-pê, đêm đã qua mà trời vẫn tối."
+},
+{
+"id": "c08k050s02",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 50,
+"giong": "Ngọc Linh",
+"goc": "Khoảng bảy giờ rưỡi sáng, một luồng khí nóng tràn tới, rồi thêm một luồng nữa.",
+"text": "Khoảng bảy giờ rưỡi sáng, một luồng khí nóng tràn tới, rồi thêm một luồng nữa."
+},
+{
+"id": "c08k051s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 51,
+"giong": "Ngọc Linh",
+"goc": "Những người còn ở lại trong thành phố, trong nhà, trong ngõ, ngoài cổng thành, đều không qua khỏi.",
+"text": "Những người còn ở lại trong thành phố, trong nhà, trong ngõ, ngoài cổng thành, đều không qua khỏi."
+},
+{
+"id": "c08k052s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 52,
+"giong": "Ngọc Linh",
+"goc": "Ở Misenum, cậu Pliny và mẹ cũng phải chạy, giữa một đám đông hoảng loạn.",
+"text": "Ở Mi-xê-num, cậu Pli-ni và mẹ cũng phải chạy, giữa một đám đông hoảng loạn."
+},
+{
+"id": "c08k052s02",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 52,
+"giong": "Ngọc Linh",
+"goc": "Tro rơi dày tới mức phải đứng dậy rũ đi liên tục cho khỏi bị vùi.",
+"text": "Tro rơi dày tới mức phải đứng dậy rũ đi liên tục cho khỏi bị vùi."
+},
+{
+"id": "c08k053s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 53,
+"giong": "Ngọc Linh",
+"goc": "Cậu tả bóng tối ấy không giống đêm không trăng, mà giống một căn phòng đóng kín rồi tắt đèn.",
+"text": "Cậu tả bóng tối ấy không giống đêm không trăng, mà giống một căn phòng đóng kín rồi tắt đèn."
+},
+{
+"id": "c08k053s02",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 53,
+"giong": "Ngọc Linh",
+"goc": "Người gọi cha mẹ, con cái, vợ chồng, chỉ nhận ra nhau qua tiếng nói.",
+"text": "Người gọi cha mẹ, con cái, vợ chồng, chỉ nhận ra nhau qua tiếng nói."
+},
+{
+"id": "c08k054s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 54,
+"giong": "Ngọc Linh",
+"goc": "Khi trời sáng lại, mọi thứ phủ một lớp tro dày như tuyết.",
+"text": "Khi trời sáng lại, mọi thứ phủ một lớp tro dày như tuyết."
+},
+{
+"id": "c08k054s02",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 54,
+"giong": "Ngọc Linh",
+"goc": "Hai mẹ con sống sót.",
+"text": "Hai mẹ con sống sót."
+},
+{
+"id": "c08k054s03",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 54,
+"giong": "Ngọc Linh",
+"goc": "Nhiều năm sau, Pliny viết lại tất cả trong hai lá thư gửi sử gia Tacitus.",
+"text": "Nhiều năm sau, Pli-ni viết lại tất cả trong hai lá thư gửi sử gia Ta-xi-tút."
+},
+{
+"id": "c08k054s04",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 54,
+"giong": "Ngọc Linh",
+"goc": "Đó là lời kể của nhân chứng duy nhất còn lại tới hôm nay.",
+"text": "Đó là lời kể của nhân chứng duy nhất còn lại tới hôm nay."
+},
+{
+"id": "c08k055s01",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 55,
+"giong": "Ngọc Linh",
+"goc": "Tới nay, các nhà khảo cổ đã tìm thấy hài cốt của hơn một nghìn ba trăm người ở Pompeii.",
+"text": "Tới nay, các nhà khảo cổ đã tìm thấy hài cốt của hơn một nghìn ba trăm người ở Pôm-pê."
+},
+{
+"id": "c08k055s02",
+"chuong": 8,
+"ten_chuong": "Sáng ngày thứ hai",
+"canh": 55,
+"giong": "Ngọc Linh",
+"goc": "Còn bao nhiêu người chết tất cả, ở Pompeii, Herculaneum và quanh vịnh, không ai biết chắc.",
+"text": "Còn bao nhiêu người chết tất cả, ở Pôm-pê, Héc-cu-la-nê-um và quanh vịnh, không ai biết chắc."
+},
+{
+"id": "c09k056s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 56,
+"giong": "Thiện Minh",
+"goc": "Hoàng đế Titus cử hai quan lớn tới lo cứu trợ, lo nơi ở cho người sống sót.",
+"text": "Hoàng đế Ti-tút cử hai quan lớn tới lo cứu trợ, lo nơi ở cho người sống sót."
+},
+{
+"id": "c09k056s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 56,
+"giong": "Thiện Minh",
+"goc": "Nhưng Pompeii đã nằm quá sâu.",
+"text": "Nhưng Pôm-pê đã nằm quá sâu."
+},
+{
+"id": "c09k056s03",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 56,
+"giong": "Thiện Minh",
+"goc": "Không ai xây lại nó.",
+"text": "Không ai xây lại nó."
+},
+{
+"id": "c09k057s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 57,
+"giong": "Thiện Minh",
+"goc": "Năm tháng trôi qua.",
+"text": "Năm tháng trôi qua."
+},
+{
+"id": "c09k057s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 57,
+"giong": "Thiện Minh",
+"goc": "Đất phủ trên tro, cây mọc trên đất.",
+"text": "Đất phủ trên tro, cây mọc trên đất."
+},
+{
+"id": "c09k057s03",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 57,
+"giong": "Thiện Minh",
+"goc": "Người ta trồng nho, làm ruộng ngay bên trên một thành phố mà không biết nó ở đó.",
+"text": "Người ta trồng nho, làm ruộng ngay bên trên một thành phố mà không biết nó ở đó."
+},
+{
+"id": "c09k058s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 58,
+"giong": "Thiện Minh",
+"goc": "Cuối thế kỷ 16, kiến trúc sư Domenico Fontana cho đào một con kênh dẫn nước, xuyên thẳng qua lòng thành phố cũ.",
+"text": "Cuối thế kỷ mười sáu, kiến trúc sư Đô-mê-ni-cô Phôn-ta-na cho đào một con kênh dẫn nước, xuyên thẳng qua lòng thành phố cũ."
+},
+{
+"id": "c09k058s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 58,
+"giong": "Thiện Minh",
+"goc": "Thợ đào chạm vào tường, vào chữ khắc, mà không ai nhận ra mình vừa đi ngang qua Pompeii.",
+"text": "Thợ đào chạm vào tường, vào chữ khắc, mà không ai nhận ra mình vừa đi ngang qua Pôm-pê."
+},
+{
+"id": "c09k059s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 59,
+"giong": "Thiện Minh",
+"goc": "Năm 1738, người ta bắt đầu đào Herculaneum.",
+"text": "Năm một nghìn bảy trăm ba mươi tám, người ta bắt đầu đào Héc-cu-la-nê-um."
+},
+{
+"id": "c09k059s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 59,
+"giong": "Thiện Minh",
+"goc": "Năm 1748, tới lượt Pompeii.",
+"text": "Năm một nghìn bảy trăm bốn mươi tám, tới lượt Pôm-pê."
+},
+{
+"id": "c09k059s03",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 59,
+"giong": "Thiện Minh",
+"goc": "Nhưng phải tới năm 1763, khi đào được một phiến đá có khắc tên thành phố, họ mới chắc mình đang đào đúng Pompeii.",
+"text": "Nhưng phải tới năm một nghìn bảy trăm sáu mươi ba, khi đào được một phiến đá có khắc tên thành phố, họ mới chắc mình đang đào đúng Pôm-pê."
+},
+{
+"id": "c09k060s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 60,
+"giong": "Thiện Minh",
+"goc": "Những gì hiện ra khiến cả châu Âu sững sờ: nhà cửa còn nguyên tranh tường, bàn ăn còn bát đĩa, lò bánh còn bánh.",
+"text": "Những gì hiện ra khiến cả châu Âu sững sờ: nhà cửa còn nguyên tranh tường, bàn ăn còn bát đĩa, lò bánh còn bánh."
+},
+{
+"id": "c09k061s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 61,
+"giong": "Thiện Minh",
+"goc": "Năm 1863, nhà khảo cổ Giuseppe Fiorelli để ý một điều.",
+"text": "Năm một nghìn tám trăm sáu mươi ba, nhà khảo cổ Giu-dép-pê Phi-ô-rê-li để ý một điều."
+},
+{
+"id": "c09k061s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 61,
+"giong": "Thiện Minh",
+"goc": "Trong lớp tro đã đóng cứng có những khoảng rỗng mang hình người.",
+"text": "Trong lớp tro đã đóng cứng có những khoảng rỗng mang hình người."
+},
+{
+"id": "c09k061s03",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 61,
+"giong": "Thiện Minh",
+"goc": "Thân thể đã tan rữa từ lâu, chỉ còn cái khuôn tro bao quanh.",
+"text": "Thân thể đã tan rữa từ lâu, chỉ còn cái khuôn tro bao quanh."
+},
+{
+"id": "c09k062s01",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 62,
+"giong": "Thiện Minh",
+"goc": "Ông cho đổ thạch cao vào những khoảng rỗng ấy.",
+"text": "Ông cho đổ thạch cao vào những khoảng rỗng ấy."
+},
+{
+"id": "c09k062s02",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 62,
+"giong": "Thiện Minh",
+"goc": "Khi đục lớp tro ra, hiện lên dáng người ở đúng tư thế cuối cùng.",
+"text": "Khi đục lớp tro ra, hiện lên dáng người ở đúng tư thế cuối cùng."
+},
+{
+"id": "c09k062s03",
+"chuong": 9,
+"ten_chuong": "Bị lãng quên và tìm lại",
+"canh": 62,
+"giong": "Thiện Minh",
+"goc": "Từ đó tới nay, đã có hơn một trăm tượng như thế.",
+"text": "Từ đó tới nay, đã có hơn một trăm tượng như thế."
+},
+{
+"id": "c10k063s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 63,
+"giong": "Ngọc Linh",
+"goc": "Suốt nhiều thập kỷ, những pho tượng ấy được kể thành chuyện.",
+"text": "Suốt nhiều thập kỷ, những pho tượng ấy được kể thành chuyện."
+},
+{
+"id": "c10k063s02",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 63,
+"giong": "Ngọc Linh",
+"goc": "Một người mẹ bế con.",
+"text": "Một người mẹ bế con."
+},
+{
+"id": "c10k063s03",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 63,
+"giong": "Ngọc Linh",
+"goc": "Hai chị em ôm nhau.",
+"text": "Hai chị em ôm nhau."
+},
+{
+"id": "c10k063s04",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 63,
+"giong": "Ngọc Linh",
+"goc": "Một gia đình chết cùng nhau.",
+"text": "Một gia đình chết cùng nhau."
+},
+{
+"id": "c10k064s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 64,
+"giong": "Ngọc Linh",
+"goc": "Tháng 11 năm 2024, một nhóm nhà khoa học công bố kết quả phân tích DNA của một số người trong các tượng thạch cao.",
+"text": "Tháng mười một năm hai nghìn không trăm hai mươi tư, một nhóm nhà khoa học công bố kết quả phân tích đê-en-a của một số người trong các tượng thạch cao."
+},
+{
+"id": "c10k065s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 65,
+"giong": "Ngọc Linh",
+"goc": "Người lớn đeo vòng vàng bế đứa trẻ, lâu nay gọi là người mẹ, hóa ra là một người đàn ông, và không cùng huyết thống với đứa trẻ.",
+"text": "Người lớn đeo vòng vàng bế đứa trẻ, lâu nay gọi là người mẹ, hóa ra là một người đàn ông, và không cùng huyết thống với đứa trẻ."
+},
+{
+"id": "c10k065s02",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 65,
+"giong": "Ngọc Linh",
+"goc": "Gần hai nghìn năm sau, chúng ta vẫn đang kể sai chuyện của họ.",
+"text": "Gần hai nghìn năm sau, chúng ta vẫn đang kể sai chuyện của họ."
+},
+{
+"id": "c10k066s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 66,
+"giong": "Ngọc Linh",
+"goc": "Năm 1997, Pompeii, Herculaneum và Torre Annunziata cùng được UNESCO công nhận là di sản thế giới.",
+"text": "Năm một nghìn chín trăm chín mươi bảy, Pôm-pê, Héc-cu-la-nê-um và Tô-rê A-nun-di-a-ta cùng được U-nét-xcô công nhận là di sản thế giới."
+},
+{
+"id": "c10k066s02",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 66,
+"giong": "Ngọc Linh",
+"goc": "Pompeii rộng chừng sáu mươi sáu héc-ta, mới đào được khoảng hai phần ba.",
+"text": "Pôm-pê rộng chừng sáu mươi sáu héc-ta, mới đào được khoảng hai phần ba."
+},
+{
+"id": "c10k066s03",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 66,
+"giong": "Ngọc Linh",
+"goc": "Phần còn lại vẫn nằm dưới đất.",
+"text": "Phần còn lại vẫn nằm dưới đất."
+},
+{
+"id": "c10k067s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 67,
+"giong": "Ngọc Linh",
+"goc": "Mỗi năm, những khu mới đào vẫn đưa lên những bức tranh tường, những quầy hàng, những dòng chữ chưa ai đọc.",
+"text": "Mỗi năm, những khu mới đào vẫn đưa lên những bức tranh tường, những quầy hàng, những dòng chữ chưa ai đọc."
+},
+{
+"id": "c10k068s01",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 68,
+"giong": "Ngọc Linh",
+"goc": "Năm 2024, hơn bốn triệu lượt người tới thăm Pompeii.",
+"text": "Năm hai nghìn không trăm hai mươi tư, hơn bốn triệu lượt người tới thăm Pôm-pê."
+},
+{
+"id": "c10k068s02",
+"chuong": 10,
+"ten_chuong": "Kể lại chuyện của họ",
+"canh": 68,
+"giong": "Ngọc Linh",
+"goc": "Từ ngày 15 tháng 11 năm ấy, vé phải ghi tên, và mỗi ngày chỉ được vào tối đa hai mươi nghìn người.",
+"text": "Từ ngày mười lăm tháng mười một năm ấy, vé phải ghi tên, và mỗi ngày chỉ được vào tối đa hai mươi nghìn người."
+},
+{
+"id": "c11k069s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 69,
+"giong": "Thiện Minh",
+"goc": "Vesuvius không ngủ yên sau năm 79.",
+"text": "Vê-du-vi-út không ngủ yên sau năm bảy mươi chín."
+},
+{
+"id": "c11k069s02",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 69,
+"giong": "Thiện Minh",
+"goc": "Nó còn phun nhiều lần nữa.",
+"text": "Nó còn phun nhiều lần nữa."
+},
+{
+"id": "c11k069s03",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 69,
+"giong": "Thiện Minh",
+"goc": "Lần gần nhất là năm 1944.",
+"text": "Lần gần nhất là năm một nghìn chín trăm bốn mươi tư."
+},
+{
+"id": "c11k070s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 70,
+"giong": "Thiện Minh",
+"goc": "Lần phun năm 1631 làm chết hàng nghìn người ở các làng quanh chân núi.",
+"text": "Lần phun năm một nghìn sáu trăm ba mươi mốt làm chết hàng nghìn người ở các làng quanh chân núi."
+},
+{
+"id": "c11k070s02",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 70,
+"giong": "Thiện Minh",
+"goc": "Năm 1841, trên sườn núi, người Ý lập đài quan sát núi lửa đầu tiên trên thế giới.",
+"text": "Năm một nghìn tám trăm bốn mươi mốt, trên sườn núi, người Ý lập đài quan sát núi lửa đầu tiên trên thế giới."
+},
+{
+"id": "c11k071s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 71,
+"giong": "Thiện Minh",
+"goc": "Hôm nay, quanh chân núi là những thị trấn đông đúc.",
+"text": "Hôm nay, quanh chân núi là những thị trấn đông đúc."
+},
+{
+"id": "c11k071s02",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 71,
+"giong": "Thiện Minh",
+"goc": "Vùng nguy hiểm nhất, người Ý gọi là vùng đỏ, có hai mươi lăm xã, khoảng bảy, tám trăm nghìn người.",
+"text": "Vùng nguy hiểm nhất, người Ý gọi là vùng đỏ, có hai mươi lăm xã, khoảng bảy, tám trăm nghìn người."
+},
+{
+"id": "c11k072s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 72,
+"giong": "Thiện Minh",
+"goc": "Nước Ý có sẵn kế hoạch: khi núi có dấu hiệu sắp phun, toàn bộ vùng đỏ phải được đưa đi trong vòng bảy mươi hai giờ.",
+"text": "Nước Ý có sẵn kế hoạch: khi núi có dấu hiệu sắp phun, toàn bộ vùng đỏ phải được đưa đi trong vòng bảy mươi hai giờ."
+},
+{
+"id": "c11k073s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 73,
+"giong": "Thiện Minh",
+"goc": "Các nhà khoa học theo dõi ngọn núi từng ngày.",
+"text": "Các nhà khoa học theo dõi ngọn núi từng ngày."
+},
+{
+"id": "c11k073s02",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 73,
+"giong": "Thiện Minh",
+"goc": "Người Pompeii năm 79 không có ai làm việc ấy cho họ.",
+"text": "Người Pôm-pê năm bảy mươi chín không có ai làm việc ấy cho họ."
+},
+{
+"id": "c11k074s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 74,
+"giong": "Thiện Minh",
+"goc": "Ngọn núi vẫn ở đó, xanh, yên lặng, như năm 79.",
+"text": "Ngọn núi vẫn ở đó, xanh, yên lặng, như năm bảy mươi chín."
+},
+{
+"id": "c11k074s02",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 74,
+"giong": "Thiện Minh",
+"goc": "Và ngay dưới chân nó, những thành phố mới vẫn sống, vẫn trồng nho, vẫn mở cửa hàng mỗi sáng.",
+"text": "Và ngay dưới chân nó, những thành phố mới vẫn sống, vẫn trồng nho, vẫn mở cửa hàng mỗi sáng."
+},
+{
+"id": "c11k075s01",
+"chuong": 11,
+"ten_chuong": "Ngọn núi vẫn ở đó",
+"canh": 75,
+"giong": "Thiện Minh",
+"goc": "Tập sau, chúng ta tới San Francisco năm 1906, nơi một trận động đất kéo dài chưa tới một phút, và ngọn lửa sau đó, đã xóa đi phần lớn một thành phố.",
+"text": "Tập sau, chúng ta tới Xan Phran-xít-xcô năm một nghìn chín trăm linh sáu, nơi một trận động đất kéo dài chưa tới một phút, và ngọn lửa sau đó, đã xóa đi phần lớn một thành phố."
+}
+]
+}
