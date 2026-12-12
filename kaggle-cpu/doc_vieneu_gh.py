@@ -49,7 +49,7 @@ def doc(text, giong, f):
 SR = getattr(tts, "sample_rate", None) or getattr(tts, "sr", None) or 48000
 ghi("sample rate", SR)
 
-viec = sorted((glob.glob("/kaggle/input/**/doc_*.json", recursive=True) + glob.glob("/kaggle/working/viec/doc_*.json")), key=lambda p: (0 if "inca" in p else 1, p))
+viec = sorted(glob.glob("/kaggle/working/viec/doc_*.json"), key=lambda p: (0 if "inca" in p else 1, p))
 ghi("tep viec:", viec)
 for p in viec:
     d = json.load(open(p))
