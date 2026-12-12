@@ -87,7 +87,7 @@ KIEU_CHU = {
     'chuong-ten': (54, 'bold', '#FFFFFF', 0.5, 0.14),
     'the': (86, 'bold', '#FFFFFF', 0.5, 0.435),
     'the-phu': (40, 'normal', '#E0E0E0', 0.5, 0.537),
-    'nhan-ai': (26, 'normal', '#FFFFFF', 0.86, 0.055),
+    'nhan-ai': (30, 'normal', '#FFFFFF', 0.86, 0.06),  # 12/12: chữ to hơn, nền tối mờ để đọc được trên hình sáng
 }
 
 
@@ -97,9 +97,11 @@ def chu_clip(track_id, t0, t1, text, kieu):
         'id': uid(), 'trackId': track_id, 'startTime': round(t0, 3), 'duration': round(t1 - t0, 3), 'text': text,
         'style': {'fontFamily': 'Inter', 'fontSize': size, 'fontWeight': weight, 'fontStyle': 'normal', 'color': color,
                   'strokeColor': '#101010', 'strokeWidth': 3 if size >= 40 else 2, 'textAlign': 'center',
-                  'verticalAlign': 'middle', 'lineHeight': 1.2, 'letterSpacing': 0},
+                  'verticalAlign': 'middle', 'lineHeight': 1.2, 'letterSpacing': 0,
+                  **({'backgroundBox': {'color': 'rgba(0,0,0,0.55)', 'paddingX': 14, 'paddingY': 6, 'radius': 6}}
+                     if kieu == 'nhan-ai' else {})},
         'transform': {'position': {'x': x, 'y': y}, 'scale': {'x': 1, 'y': 1}, 'rotation': 0,
-                      'anchor': {'x': 0.5, 'y': 0.5}, 'opacity': 0.85 if kieu == 'nhan-ai' else 1},
+                      'anchor': {'x': 0.5, 'y': 0.5}, 'opacity': 1},
         'keyframes': [],
     }
 
