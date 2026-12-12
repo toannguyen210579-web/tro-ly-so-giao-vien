@@ -169,4 +169,14 @@ if (UP / dk).is_dir():
     // Không đặt được thì người dùng vẫn tự thêm thư mục trong Cài đặt.
   }
   ledger = new Ledger(''')
+# 12. Xuất phim khi cửa sổ app bị cửa sổ khác che (12/12/2026): thử phim 15 phút thấy app bị che thì xuất chậm khoảng 4 lần
+#     (Windows báo cửa sổ bị che, Chromium ngừng vẽ trang). Tắt dò cửa sổ bị che và giảm nhịp nền để thư mục tự xuất chạy đủ tốc độ
+#     cả khi người dùng đang làm việc khác hay thu nhỏ app.
+if (UP / dk).is_dir():
+    sua(f"{dk}/src/main/index.ts", "registerAppSchemePrivileges();\n",
+        "registerAppSchemePrivileges();\n"
+        "app.commandLine.appendSwitch(\"disable-features\", \"CalculateNativeWinOcclusion\");\n"
+        "app.commandLine.appendSwitch(\"disable-renderer-backgrounding\");\n"
+        "app.commandLine.appendSwitch(\"disable-background-timer-throttling\");\n"
+        "app.commandLine.appendSwitch(\"disable-backgrounding-occluded-windows\");\n")
 print("XONG")
