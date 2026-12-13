@@ -67,6 +67,13 @@
    "seeds": [
     11
    ]
+  },
+  {
+   "id": "cp3-c70_via_he",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Early morning on a tree-shaded sidewalk in a Vietnamese town: small low plastic stools and low tables along the pavement, a few people sitting and chatting over glasses of iced coffee and small metal phin filters, motorbikes passing blurred in the background, soft golden light, seen from a little distance, no signboards, no text on walls.",
+   "seeds": [
+    11
+   ]
   }
  ]
 }
