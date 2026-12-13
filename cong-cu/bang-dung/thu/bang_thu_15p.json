@@ -1,0 +1,3117 @@
+{
+ "ten": "thu-phim-dai-15p",
+ "goc_may": "/home/claude/hf/thu",
+ "goc_d": "D:\\VIET NAM TIEU DIEM\\APP NTS DUNG PHIM\\thu-bang-dung",
+ "tieng": "dung/tieng_dai.m4a",
+ "canh": [
+  {
+   "so": 1,
+   "t0": 0.0,
+   "t1": 8.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 2,
+   "t0": 8.0,
+   "t1": 14.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 3,
+   "t0": 14.0,
+   "t1": 20.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 4,
+   "t0": 20.0,
+   "t1": 28.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 5,
+   "t0": 28.0,
+   "t1": 34.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 6,
+   "t0": 34.0,
+   "t1": 40.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 7,
+   "t0": 40.0,
+   "t1": 48.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 8,
+   "t0": 48.0,
+   "t1": 54.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 9,
+   "t0": 54.0,
+   "t1": 60.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 10,
+   "t0": 60.0,
+   "t1": 68.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 11,
+   "t0": 68.0,
+   "t1": 74.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 12,
+   "t0": 74.0,
+   "t1": 80.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 13,
+   "t0": 80.0,
+   "t1": 88.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 14,
+   "t0": 88.0,
+   "t1": 94.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 15,
+   "t0": 94.0,
+   "t1": 100.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 16,
+   "t0": 100.0,
+   "t1": 108.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 17,
+   "t0": 108.0,
+   "t1": 114.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 18,
+   "t0": 114.0,
+   "t1": 120.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 19,
+   "t0": 120.0,
+   "t1": 128.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 20,
+   "t0": 128.0,
+   "t1": 134.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 21,
+   "t0": 134.0,
+   "t1": 140.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 22,
+   "t0": 140.0,
+   "t1": 148.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 23,
+   "t0": 148.0,
+   "t1": 154.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 24,
+   "t0": 154.0,
+   "t1": 160.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 25,
+   "t0": 160.0,
+   "t1": 168.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 26,
+   "t0": 168.0,
+   "t1": 174.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 27,
+   "t0": 174.0,
+   "t1": 180.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 28,
+   "t0": 180.0,
+   "t1": 188.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 29,
+   "t0": 188.0,
+   "t1": 194.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 30,
+   "t0": 194.0,
+   "t1": 200.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 31,
+   "t0": 200.0,
+   "t1": 208.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 32,
+   "t0": 208.0,
+   "t1": 214.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 33,
+   "t0": 214.0,
+   "t1": 220.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 34,
+   "t0": 220.0,
+   "t1": 228.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 35,
+   "t0": 228.0,
+   "t1": 234.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 36,
+   "t0": 234.0,
+   "t1": 240.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 37,
+   "t0": 240.0,
+   "t1": 248.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 38,
+   "t0": 248.0,
+   "t1": 254.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 39,
+   "t0": 254.0,
+   "t1": 260.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 40,
+   "t0": 260.0,
+   "t1": 268.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 41,
+   "t0": 268.0,
+   "t1": 274.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 42,
+   "t0": 274.0,
+   "t1": 280.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 43,
+   "t0": 280.0,
+   "t1": 288.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 44,
+   "t0": 288.0,
+   "t1": 294.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 45,
+   "t0": 294.0,
+   "t1": 300.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 46,
+   "t0": 300.0,
+   "t1": 308.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 47,
+   "t0": 308.0,
+   "t1": 314.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 48,
+   "t0": 314.0,
+   "t1": 320.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 49,
+   "t0": 320.0,
+   "t1": 328.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 50,
+   "t0": 328.0,
+   "t1": 334.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 51,
+   "t0": 334.0,
+   "t1": 340.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 52,
+   "t0": 340.0,
+   "t1": 348.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 53,
+   "t0": 348.0,
+   "t1": 354.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 54,
+   "t0": 354.0,
+   "t1": 360.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 55,
+   "t0": 360.0,
+   "t1": 368.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 56,
+   "t0": 368.0,
+   "t1": 374.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 57,
+   "t0": 374.0,
+   "t1": 380.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 58,
+   "t0": 380.0,
+   "t1": 388.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 59,
+   "t0": 388.0,
+   "t1": 394.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 60,
+   "t0": 394.0,
+   "t1": 400.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 61,
+   "t0": 400.0,
+   "t1": 408.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 62,
+   "t0": 408.0,
+   "t1": 414.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 63,
+   "t0": 414.0,
+   "t1": 420.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 64,
+   "t0": 420.0,
+   "t1": 428.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 65,
+   "t0": 428.0,
+   "t1": 434.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 66,
+   "t0": 434.0,
+   "t1": 440.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 67,
+   "t0": 440.0,
+   "t1": 448.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 68,
+   "t0": 448.0,
+   "t1": 454.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 69,
+   "t0": 454.0,
+   "t1": 460.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 70,
+   "t0": 460.0,
+   "t1": 468.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 71,
+   "t0": 468.0,
+   "t1": 474.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 72,
+   "t0": 474.0,
+   "t1": 480.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 73,
+   "t0": 480.0,
+   "t1": 488.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 74,
+   "t0": 488.0,
+   "t1": 494.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 75,
+   "t0": 494.0,
+   "t1": 500.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 76,
+   "t0": 500.0,
+   "t1": 508.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 77,
+   "t0": 508.0,
+   "t1": 514.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 78,
+   "t0": 514.0,
+   "t1": 520.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 79,
+   "t0": 520.0,
+   "t1": 528.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 80,
+   "t0": 528.0,
+   "t1": 534.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 81,
+   "t0": 534.0,
+   "t1": 540.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 82,
+   "t0": 540.0,
+   "t1": 548.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 83,
+   "t0": 548.0,
+   "t1": 554.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 84,
+   "t0": 554.0,
+   "t1": 560.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 85,
+   "t0": 560.0,
+   "t1": 568.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 86,
+   "t0": 568.0,
+   "t1": 574.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 87,
+   "t0": 574.0,
+   "t1": 580.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 88,
+   "t0": 580.0,
+   "t1": 588.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 89,
+   "t0": 588.0,
+   "t1": 594.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 90,
+   "t0": 594.0,
+   "t1": 600.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 91,
+   "t0": 600.0,
+   "t1": 608.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 92,
+   "t0": 608.0,
+   "t1": 614.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 93,
+   "t0": 614.0,
+   "t1": 620.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 94,
+   "t0": 620.0,
+   "t1": 628.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 95,
+   "t0": 628.0,
+   "t1": 634.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 96,
+   "t0": 634.0,
+   "t1": 640.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 97,
+   "t0": 640.0,
+   "t1": 648.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 98,
+   "t0": 648.0,
+   "t1": 654.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 99,
+   "t0": 654.0,
+   "t1": 660.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 100,
+   "t0": 660.0,
+   "t1": 668.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 101,
+   "t0": 668.0,
+   "t1": 674.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 102,
+   "t0": 674.0,
+   "t1": 680.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 103,
+   "t0": 680.0,
+   "t1": 688.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 104,
+   "t0": 688.0,
+   "t1": 694.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 105,
+   "t0": 694.0,
+   "t1": 700.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 106,
+   "t0": 700.0,
+   "t1": 708.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 107,
+   "t0": 708.0,
+   "t1": 714.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 108,
+   "t0": 714.0,
+   "t1": 720.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 109,
+   "t0": 720.0,
+   "t1": 728.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 110,
+   "t0": 728.0,
+   "t1": 734.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 111,
+   "t0": 734.0,
+   "t1": 740.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 112,
+   "t0": 740.0,
+   "t1": 748.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 113,
+   "t0": 748.0,
+   "t1": 754.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 114,
+   "t0": 754.0,
+   "t1": 760.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 115,
+   "t0": 760.0,
+   "t1": 768.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 116,
+   "t0": 768.0,
+   "t1": 774.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 117,
+   "t0": 774.0,
+   "t1": 780.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 118,
+   "t0": 780.0,
+   "t1": 788.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 119,
+   "t0": 788.0,
+   "t1": 794.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 120,
+   "t0": 794.0,
+   "t1": 800.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 121,
+   "t0": 800.0,
+   "t1": 808.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 122,
+   "t0": 808.0,
+   "t1": 814.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 123,
+   "t0": 814.0,
+   "t1": 820.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 124,
+   "t0": 820.0,
+   "t1": 828.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 125,
+   "t0": 828.0,
+   "t1": 834.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 126,
+   "t0": 834.0,
+   "t1": 840.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 127,
+   "t0": 840.0,
+   "t1": 848.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 128,
+   "t0": 848.0,
+   "t1": 854.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 129,
+   "t0": 854.0,
+   "t1": 860.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 130,
+   "t0": 860.0,
+   "t1": 868.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 131,
+   "t0": 868.0,
+   "t1": 874.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 132,
+   "t0": 874.0,
+   "t1": 880.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "so": 133,
+   "t0": 880.0,
+   "t1": 888.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "n": 4,
+     "ai": true
+    },
+    {
+     "tep": "kho/b.mp4",
+     "ss": 1,
+     "crop": [
+      0.3,
+      0.6,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "so": 134,
+   "t0": 888.0,
+   "t1": 894.0,
+   "doan": [
+    {
+     "tep": "ai/a.mp4",
+     "ss": 0,
+     "pp": true,
+     "ai": true
+    }
+   ]
+  },
+  {
+   "so": 135,
+   "t0": 894.0,
+   "t1": 900.0,
+   "doan": [
+    {
+     "tep": "kho/b.mp4",
+     "ss": 6,
+     "hold": true
+    }
+   ]
+  }
+ ],
+ "phu_de": [
+  {
+   "t0": 0.1,
+   "t1": 3.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 8.1,
+   "t1": 12,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 20.1,
+   "t1": 23.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 28.1,
+   "t1": 32,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 40.1,
+   "t1": 43.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 48.1,
+   "t1": 52,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 60.1,
+   "t1": 63.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 68.1,
+   "t1": 72,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 80.1,
+   "t1": 83.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 88.1,
+   "t1": 92,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 100.1,
+   "t1": 103.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 108.1,
+   "t1": 112,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 120.1,
+   "t1": 123.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 128.1,
+   "t1": 132,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 140.1,
+   "t1": 143.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 148.1,
+   "t1": 152,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 160.1,
+   "t1": 163.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 168.1,
+   "t1": 172,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 180.1,
+   "t1": 183.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 188.1,
+   "t1": 192,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 200.1,
+   "t1": 203.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 208.1,
+   "t1": 212,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 220.1,
+   "t1": 223.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 228.1,
+   "t1": 232,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 240.1,
+   "t1": 243.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 248.1,
+   "t1": 252,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 260.1,
+   "t1": 263.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 268.1,
+   "t1": 272,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 280.1,
+   "t1": 283.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 288.1,
+   "t1": 292,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 300.1,
+   "t1": 303.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 308.1,
+   "t1": 312,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 320.1,
+   "t1": 323.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 328.1,
+   "t1": 332,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 340.1,
+   "t1": 343.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 348.1,
+   "t1": 352,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 360.1,
+   "t1": 363.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 368.1,
+   "t1": 372,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 380.1,
+   "t1": 383.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 388.1,
+   "t1": 392,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 400.1,
+   "t1": 403.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 408.1,
+   "t1": 412,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 420.1,
+   "t1": 423.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 428.1,
+   "t1": 432,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 440.1,
+   "t1": 443.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 448.1,
+   "t1": 452,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 460.1,
+   "t1": 463.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 468.1,
+   "t1": 472,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 480.1,
+   "t1": 483.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 488.1,
+   "t1": 492,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 500.1,
+   "t1": 503.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 508.1,
+   "t1": 512,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 520.1,
+   "t1": 523.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 528.1,
+   "t1": 532,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 540.1,
+   "t1": 543.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 548.1,
+   "t1": 552,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 560.1,
+   "t1": 563.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 568.1,
+   "t1": 572,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 580.1,
+   "t1": 583.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 588.1,
+   "t1": 592,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 600.1,
+   "t1": 603.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 608.1,
+   "t1": 612,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 620.1,
+   "t1": 623.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 628.1,
+   "t1": 632,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 640.1,
+   "t1": 643.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 648.1,
+   "t1": 652,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 660.1,
+   "t1": 663.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 668.1,
+   "t1": 672,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 680.1,
+   "t1": 683.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 688.1,
+   "t1": 692,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 700.1,
+   "t1": 703.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 708.1,
+   "t1": 712,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 720.1,
+   "t1": 723.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 728.1,
+   "t1": 732,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 740.1,
+   "t1": 743.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 748.1,
+   "t1": 752,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 760.1,
+   "t1": 763.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 768.1,
+   "t1": 772,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 780.1,
+   "t1": 783.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 788.1,
+   "t1": 792,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 800.1,
+   "t1": 803.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 808.1,
+   "t1": 812,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 820.1,
+   "t1": 823.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 828.1,
+   "t1": 832,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 840.1,
+   "t1": 843.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 848.1,
+   "t1": 852,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 860.1,
+   "t1": 863.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 868.1,
+   "t1": 872,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  },
+  {
+   "t0": 880.1,
+   "t1": 883.5,
+   "chu": "Chiều 16/11/1532, ở Cajamarca trên dãy Andes."
+  },
+  {
+   "t0": 888.1,
+   "t1": 892,
+   "chu": "Đây là phụ đề thử tiếng Việt có dấu."
+  }
+ ],
+ "chu": [
+  {
+   "t0": 14.2,
+   "t1": 18.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 14.2,
+   "t1": 18.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 34.2,
+   "t1": 38.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 34.2,
+   "t1": 38.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 54.2,
+   "t1": 58.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 54.2,
+   "t1": 58.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 74.2,
+   "t1": 78.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 74.2,
+   "t1": 78.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 94.2,
+   "t1": 98.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 94.2,
+   "t1": 98.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 114.2,
+   "t1": 118.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 114.2,
+   "t1": 118.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 134.2,
+   "t1": 138.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 134.2,
+   "t1": 138.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 154.2,
+   "t1": 158.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 154.2,
+   "t1": 158.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 174.2,
+   "t1": 178.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 174.2,
+   "t1": 178.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 194.2,
+   "t1": 198.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 194.2,
+   "t1": 198.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 214.2,
+   "t1": 218.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 214.2,
+   "t1": 218.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 234.2,
+   "t1": 238.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 234.2,
+   "t1": 238.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 254.2,
+   "t1": 258.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 254.2,
+   "t1": 258.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 274.2,
+   "t1": 278.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 274.2,
+   "t1": 278.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 294.2,
+   "t1": 298.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 294.2,
+   "t1": 298.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 314.2,
+   "t1": 318.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 314.2,
+   "t1": 318.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 334.2,
+   "t1": 338.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 334.2,
+   "t1": 338.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 354.2,
+   "t1": 358.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 354.2,
+   "t1": 358.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 374.2,
+   "t1": 378.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 374.2,
+   "t1": 378.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 394.2,
+   "t1": 398.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 394.2,
+   "t1": 398.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 414.2,
+   "t1": 418.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 414.2,
+   "t1": 418.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 434.2,
+   "t1": 438.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 434.2,
+   "t1": 438.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 454.2,
+   "t1": 458.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 454.2,
+   "t1": 458.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 474.2,
+   "t1": 478.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 474.2,
+   "t1": 478.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 494.2,
+   "t1": 498.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 494.2,
+   "t1": 498.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 514.2,
+   "t1": 518.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 514.2,
+   "t1": 518.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 534.2,
+   "t1": 538.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 534.2,
+   "t1": 538.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 554.2,
+   "t1": 558.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 554.2,
+   "t1": 558.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 574.2,
+   "t1": 578.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 574.2,
+   "t1": 578.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 594.2,
+   "t1": 598.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 594.2,
+   "t1": 598.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 614.2,
+   "t1": 618.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 614.2,
+   "t1": 618.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 634.2,
+   "t1": 638.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 634.2,
+   "t1": 638.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 654.2,
+   "t1": 658.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 654.2,
+   "t1": 658.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 674.2,
+   "t1": 678.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 674.2,
+   "t1": 678.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 694.2,
+   "t1": 698.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 694.2,
+   "t1": 698.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 714.2,
+   "t1": 718.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 714.2,
+   "t1": 718.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 734.2,
+   "t1": 738.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 734.2,
+   "t1": 738.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 754.2,
+   "t1": 758.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 754.2,
+   "t1": 758.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 774.2,
+   "t1": 778.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 774.2,
+   "t1": 778.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 794.2,
+   "t1": 798.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 794.2,
+   "t1": 798.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 814.2,
+   "t1": 818.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 814.2,
+   "t1": 818.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 834.2,
+   "t1": 838.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 834.2,
+   "t1": 838.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 854.2,
+   "t1": 858.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 854.2,
+   "t1": 858.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 874.2,
+   "t1": 878.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 874.2,
+   "t1": 878.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  },
+  {
+   "t0": 894.2,
+   "t1": 898.5,
+   "chu": "CHƯƠNG 2",
+   "kieu": "chuong-so"
+  },
+  {
+   "t0": 894.2,
+   "t1": 898.5,
+   "chu": "Đế chế trên dãy Andes",
+   "kieu": "chuong-ten"
+  }
+ ]
+}
