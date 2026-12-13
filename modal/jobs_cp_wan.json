@@ -1,0 +1,72 @@
+{
+ "w": 1280,
+ "h": 720,
+ "frames": 81,
+ "steps": 30,
+ "fps": 16,
+ "guidance": 3.5,
+ "guidance_2": 3.5,
+ "neg": "text, subtitles, watermark, logo, signboards, modern buildings, modern clothing, t-shirt, jeans, eyeglasses, plastic, electric lights, cars, cartoon, anime, 3D render, CGI, low quality, blurry, jpeg artifacts, distorted, deformed, extra limbs, extra fingers, morphing faces, oversaturated, static frame, newspaper, photographs",
+ "jobs": [
+  {
+   "id": "cp2-c16_rang_ca_phe_yemen",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c16.jpg",
+   "seed": 6100,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Yemen, 15th century, mountain village: two Yemeni men in white robes and turbans sit cross-legged by a small wood fire; one slowly stirs dark coffee beans in a shallow iron pan with a long ladle, the beans shift and darken, white smoke curls up and drifts, the other man watches and nods; terraced mountains behind. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c20_quan_ca_phe_cairo",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c20.jpg",
+   "seed": 6101,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Cairo, 16th century coffeehouse: a server in a turban walks forward carrying a steaming copper coffee pot and small cups on a tray, steam rising; behind him men in robes and turbans sit on cushions talking, two play a board game, a musician gently strums an oud; light beams through a carved wooden window. Slow lateral dolly. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c17_tu_si_sufi_dem",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c17.jpg",
+   "seed": 6102,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Yemen, 15th century, night: Sufi brothers in white robes and turbans sit in a circle on mats in a mud-walled courtyard lit by small oil lamps; one leans forward and pours dark coffee from a clay jug into a small bowl, steam rising, the others hold their bowls, lamp flames flicker. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c09_tu_si_viet_sach",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c09.jpg",
+   "seed": 6103,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Rome, 1671: an elderly scholar monk in a black habit sits at a wooden desk by candlelight and writes with a feather quill in a large book, he pauses, glances at a small bowl of roasted coffee beans beside the candle, then keeps writing; the candle flame flickers gently. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c25_hieu_thuoc_venice",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c25.jpg",
+   "seed": 6104,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Venice, early 17th century apothecary shop: an apothecary in a black robe and cap carefully weighs roasted coffee beans on a brass balance scale, the pans tip and settle, then he hands a small paper packet to a customer in a dark cloak; shelves of blue and white jars; the canal glitters through the open door. Slow lateral dolly. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c36_de_clieu_vuon_paris",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c36.jpg",
+   "seed": 6105,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Paris, 1720, royal botanical glasshouse: a French naval officer in a blue coat and tricorn hat receives a young coffee plant in a clay pot from a gardener in a brown apron, he lifts it carefully and studies its leaves, light falls through the glass roof, leaves stir slightly. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c33_nha_kinh_amsterdam",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c33.jpg",
+   "seed": 6106,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Amsterdam, 1706, botanical glasshouse: a young Dutch gardener in a linen shirt, leather apron and cap gently presses soil around a coffee plant with red berries in a large clay pot, then turns a leaf to inspect it; sunlight through the glass panes, potted tropical plants around. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c44_san_phoi_brazil",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c44.jpg",
+   "seed": 6107,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Brazil, 19th century coffee estate: workers in straw hats and plain cotton clothes rake red coffee cherries spread across a wide stone drying terrace, the rakes push the cherries in slow waves, baskets beside them; a whitewashed farmhouse with a red tile roof and green rows of coffee trees on the hills behind. Slow aerial drift forward. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c34_tang_vua_louis",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c34.jpg",
+   "seed": 6108,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Marly gardens, France, 1714: a Dutch envoy in a dark coat bows and offers a young coffee plant in a decorated pot to King Louis XIV in a red and gold coat and long curled wig; the king takes the pot in both hands and studies the leaves with interest; courtiers watch from the formal garden paths. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  },
+  {
+   "id": "cp2-c41_trong_cay_martinique",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/cp/c41.jpg",
+   "seed": 6109,
+   "prompt": "Cinematic historical drama film footage, photorealistic, 35mm film look, soft natural light, gentle lifelike motion, slow smooth camera movement. Martinique, 1720s: a French naval officer in a blue coat and a local man kneel on dark volcanic soil on a green hillside and plant a young coffee seedling, pressing the earth around it with their hands; a tall sailing ship rides at anchor in the blue bay below, palm leaves move in the sea breeze. Slow push-in. Keep the faces, costumes, objects and setting exactly as in the first frame. No text, nobody looks at the camera."
+  }
+ ]
+}
