@@ -1,0 +1,65 @@
+{
+ "lo": "cp1b",
+ "w": 1664,
+ "h": 928,
+ "steps": 30,
+ "neg": "text, letters, watermark, logo, modern clothing, modern buildings, cars, electric lights, plastic, cartoon, anime, illustration, painting, 3D render, deformed hands, extra fingers, distorted faces, blurry, low quality, newspaper, photographs, cups with handles, saucers, top hat, clipboard, conical hat, wings, feathers, armor, women soldiers, erupting volcano, lava",
+ "jobs": [
+  {
+   "id": "cp2-c26_quan_ca_phe_london",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. London, 1650s, interior of an early coffeehouse: a long low wooden room with long bare tables, a dozen men in broad-brimmed black felt hats, plain dark wool coats and white linen collars sit on benches talking and arguing animatedly, they drink black coffee from small round brown earthenware bowls without handles, clay tobacco pipes and pipe smoke, a serving woman in a plain dark dress and white linen cap pours from a tall brass coffee pot with a long curved spout, candles, a coal fire in a large brick hearth, dim warm light.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c28_vienna_bao_ca_phe",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Vienna, September 1683, the morning after the Ottoman siege was lifted: inside an abandoned Ottoman army camp of large green and white striped tents, two Habsburg soldiers in long buff leather coats, broad felt hats and bandoliers kneel over heavy jute sacks they have cut open, hard pale green coffee beans spill onto the trampled grass, the soldiers look puzzled; drifting smoke, scattered camp gear, the walled city of Vienna and the tall Gothic spire of Saint Stephen's Cathedral far in the distance, overcast light. Only these men in the scene.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c30_thuong_nhan_ha_lan",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. The port of Mocha, Yemen, 1616: a Dutch merchant with a pointed beard, wearing a black doublet, a white lace ruff collar and a wide-brimmed black felt hat with a low rounded crown, carefully carries a small live coffee plant in a clay pot along a sandy stone quay toward a wooden rowing boat; Yemeni porters in white robes and turbans carry sacks of coffee; tall white mud-brick tower houses behind, a Dutch East India Company sailing ship at anchor in the bay.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c32_java_trong_ca_phe",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Java, around 1700: on a green volcanic hillside, Javanese farmers wearing batik sarongs and batik cloths tied around their heads plant young coffee seedlings in neat rows of dark soil, a Dutch East India Company overseer in a long brown coat, white shirt with cravat and a wide-brimmed black felt hat stands watching with his hands clasped behind his back, a calm volcano cone with a thin wisp of white steam far in the distance, tropical forest and palm trees, soft morning light.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c43_bo_hoa_palheta",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Cayenne, French Guiana, 1727: at a farewell garden reception in front of a whitewashed colonial house with wooden shutters and palm trees, an elegant French lady in a pale blue silk eighteenth century gown with powdered hair hands a large round bouquet of white and pink tropical flowers mixed with glossy green leaves to a Portuguese officer in a dark blue military coat with gold buttons; he receives the bouquet with both hands and a slight bow, looking at her; guests in eighteenth century dress stand in the background.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c52_vuon_ninh_binh",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Ninh Binh, northern Vietnam, 1888: an early coffee garden at the foot of steep karst limestone hills; Vietnamese villagers, men and women in long brown and indigo tunics with black cloth turbans wrapped around their heads, tend rows of young coffee shrubs with red berries; a French planter with a moustache in a white linen suit and a round white colonial cork sun helmet stands watching; rice paddies in the valley below, soft morning mist.",
+   "seeds": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cp2-c58_dong_dien_1920",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Central Highlands of Vietnam, 1920s: on a freshly cleared slope of red basalt soil, local Ede workers in dark handwoven loincloths and Vietnamese workers in brown shirts with cloth head wraps plant long straight rows of young coffee shrubs, tree stumps among the rows, the edge of an old tall tropical forest behind, a long Ede longhouse on stilts with a thatched roof at the forest edge, a French overseer in a white linen suit and a round white colonial cork sun helmet stands with a cane, bright highland sky with white clouds.",
+   "seeds": [
+    11,
+    12
+   ]
+  }
+ ]
+}
