@@ -69,6 +69,8 @@ jobs:
           pnpm exec tsup 2>&1 | tail -10
           # Trạm cảnh AI phải nằm trong phần lõi (mã Python các trạm, bộ Modal)
           grep -c "TokenFlowCreate" dist/main/index.js && grep -c "enable_model_cpu_offload" dist/main/index.js
+          # Xuất nhanh bằng ffmpeg (0.10.3) phải nằm trong phần lõi
+          grep -c "nts-xuat-nhanh" dist/main/index.js && grep -c "fontsdir=phong" dist/main/index.js
       - name: Đóng gói tệp cài
         working-directory: up/apps/desktop
         run: pnpm exec electron-builder --win nsis --x64 --publish never 2>&1 | tail -40

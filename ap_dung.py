@@ -214,6 +214,23 @@ contextBridge.exposeInMainWorld("ntsTram", {
     sua(f"{dk}/tsup.config.ts", '  external: ["electron"],\n',
         '  external: ["electron", "cbor-extract"],\n'
         '  // Trạm cảnh AI: mã Python của trạm đóng kèm thành chuỗi; thư viện Modal tìm ở nts-vendor (cài ngoài pnpm)\n'
-        '  loader: { ".py": "text" },\n'
+        '  loader: { ".py": "text", ".ttf": "base64" },\n'
         '  esbuildOptions(o) {\n    o.nodePaths = [process.cwd() + "/nts-vendor/node_modules"];\n  },\n')
+# 14. Xuất nhanh bằng ffmpeg (13/12/2026, 0.10.3): thư mục tự xuất hang-dung mở dự án trong cửa sổ trình dựng rồi xuất từng
+#     khung bằng trình duyệt; phim cà phê 830 giây hỏng 2/2 lần ("The video export stopped responding") và lần thứ ba chạy quá
+#     90 phút chưa xong. Dự án đơn giản (một rãnh hình, không hiệu ứng, chuyển cảnh, khung khóa; chữ phông Inter) như tệp bảng
+#     dựng của xưởng nay dựng thẳng bằng ffmpeg đi kèm trong phần lõi (nts-desktop/xuat-nhanh, phông Inter OFL đóng kèm), ghi
+#     tiến độ ra hang-dung\xong\<tên>.tien-do.txt và xuất kèm bản xem 720p; dự án khác vẫn xuất qua trình dựng như cũ.
+if (UP / dk).is_dir():
+    shutil.copytree(GOC / "nts-desktop/xuat-nhanh", UP / dk / "src/main/nts-xuat-nhanh", dirs_exist_ok=True)
+    print("đã chép nts-desktop/xuat-nhanh vào", dk + "/src/main/nts-xuat-nhanh")
+    sua(f"{dk}/src/main/watch/editor-handlers.ts",
+        'import { nativeT } from "../language-state";\n',
+        'import { nativeT } from "../language-state";\nimport { thuXuatNhanh } from "../nts-xuat-nhanh";\n')
+    sua(f"{dk}/src/main/watch/editor-handlers.ts",
+        '  const opened = await caller.call("open_project_file", { path: file.path });\n',
+        '  // NTS Dựng Phim: dự án đơn giản (tệp bảng dựng của xưởng) dựng thẳng bằng ffmpeg, không qua cửa sổ trình dựng.\n'
+        '  const nhanh = await thuXuatNhanh({ tepDuAn: file.path, thuMucRa: folder.outputDir, signal, khiTienDo: (f) => context.onProgress(f) });\n'
+        '  if (nhanh) return { outputPath: nhanh };\n'
+        '  const opened = await caller.call("open_project_file", { path: file.path });\n')
 print("XONG")
