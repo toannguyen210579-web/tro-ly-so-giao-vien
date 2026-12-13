@@ -175,7 +175,12 @@ export async function anhChup(): Promise<AnhChup> {
       loi = zerogpu.loiGanNhat;
     } else {
       const coModal = await modal.daNoi();
-      moTa = cd.anhSong !== "may" && coModal ? "Có chiều sâu (máy CPU của Modal, vài xu mỗi cảnh)" : "Chạy trên máy này (đẩy máy quay, không chiều sâu)";
+      moTa =
+        cd.anhSong !== "may" && coModal && modal.conTien()
+          ? "Có chiều sâu (máy CPU của Modal, vài xu mỗi cảnh)"
+          : cd.anhSong !== "may" && coModal
+            ? "Chạy trên máy này (Modal hết tiền tháng này nên tạm không chiều sâu)"
+            : "Chạy trên máy này (đẩy máy quay, không chiều sâu)";
     }
     tram.push({
       id, ten: TEN_TRAM[id], daNoi, tamDung, moTa, choBam, loiGanNhat: loi,

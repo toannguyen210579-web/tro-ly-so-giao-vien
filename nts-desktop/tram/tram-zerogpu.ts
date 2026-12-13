@@ -11,6 +11,7 @@ import { bayGio, chuyenDuPhong, docJson, duongDan, ghiJson, ghiNhatKy, gioVN, lu
 import { MO_HINH_TRAM, type CanhAi } from "./kieu";
 
 const PHAN = "persist:nts-hf";
+const UA_CHROME = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
 const SPACES = ["zerogpu-aoti/wan2-2-fp8da-aoti-faster", "r3gm/wan2-2-fp8da-aoti-preview"];
 const CAM_MAC_DINH =
   "色调艳丽, 过曝, 静态, 细节模糊不清, 字幕, 风格, 作品, 画作, 画面, 静止, 整体发灰, 最差质量, 低质量, JPEG压缩残留, 丑陋的, 残缺的, 杂乱的背景, text, watermark";
@@ -30,8 +31,17 @@ export class TramZeroGpu {
   private cuaSo: BrowserWindow | null = null;
   private tenNguoi: string | null = null;
 
+  private daDatUa = false;
+
+  /** Phiên riêng của app cho Hugging Face. Xưng là Chrome thường: tường lửa CloudFront của Hugging Face chặn (403)
+   *  trang đăng nhập khi thấy chữ "Electron" và tên app trong user agent (gặp 13/12/2026 17h04). */
   private ses() {
-    return session.fromPartition(PHAN);
+    const s = session.fromPartition(PHAN);
+    if (!this.daDatUa) {
+      s.setUserAgent(UA_CHROME);
+      this.daDatUa = true;
+    }
+    return s;
   }
 
   luot(): LuotZg {
@@ -83,11 +93,13 @@ export class TramZeroGpu {
       this.cuaSo.focus();
       return;
     }
+    this.ses();
     const w = new BrowserWindow({
       width: 560, height: 780, title: "Đăng nhập Hugging Face cho NTS Dựng Phim", autoHideMenuBar: true,
       webPreferences: { partition: PHAN, contextIsolation: true, sandbox: true, nodeIntegration: false },
     });
     this.cuaSo = w;
+    w.webContents.setUserAgent(UA_CHROME);
     const kiem = async () => {
       if (await this.daNoi(true)) {
         ghiNhatKy(`ZeroGPU: đã đăng nhập Hugging Face (${this.tenNguoi})`);
@@ -101,7 +113,7 @@ export class TramZeroGpu {
       this.cuaSo = null;
       baoDoi();
     });
-    await w.loadURL("https://huggingface.co/login?next=%2Fsettings%2Fprofile");
+    await w.loadURL("https://huggingface.co/login?next=%2Fsettings%2Fprofile", { userAgent: UA_CHROME });
   }
 
   async ngat(): Promise<void> {
