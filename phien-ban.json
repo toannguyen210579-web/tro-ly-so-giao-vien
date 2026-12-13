@@ -1,0 +1,11 @@
+{
+ "phienBan": "0.10.5",
+ "tep": "NTS-Dung-Phim-0.10.5-x64.exe",
+ "sha256": "df1f7d184726c413787d29be9424364597ecc957521ed2869a098d5391551060",
+ "phan": [
+  "NTS-Dung-Phim-0.10.5-x64.exe.phan00",
+  "NTS-Dung-Phim-0.10.5-x64.exe.phan01",
+  "NTS-Dung-Phim-0.10.5-x64.exe.phan02",
+  "NTS-Dung-Phim-0.10.5-x64.exe.phan03"
+ ]
+}
