@@ -1,0 +1,66 @@
+{
+ "w": 1280,
+ "h": 720,
+ "frames": 81,
+ "steps": 40,
+ "fps": 16,
+ "guidance": 3.5,
+ "guidance_2": 3.5,
+ "neg": "modern buildings, concrete, glass windows, power lines, electric lights, street lamps, cars, motorbikes, motor boats, plastic, signboards, text, subtitles, watermark, logo, eyeglasses, modern clothing, t-shirt, jeans, tourists, festival, reenactment costumes, spectators, cartoon, anime, 3D render, CGI, low quality, blurry, jpeg artifacts, distorted, deformed, extra limbs, extra fingers, oversaturated, static frame, blood, gore, candles, coins, castles, battlements, stone arches, vaulted ceilings, conical straw hats, ao dai, temple with yellow glazed roofs, Ming or Qing costume, queue hairstyle, samurai, katana, steel plate armour, firearms, cannons, flags with writing, japanese armour, european knights, muskets",
+ "jobs": [
+  {
+   "id": "thd3-c35_cong_don",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c35.jpg",
+   "seed": 5200,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. Yuan horsemen storm a Dai Viet wooden palisade fort on a steep earth slope: horses scramble up, riders shoot arrows, Dai Viet defenders thrust long spears through the stakes and push timbers down onto them; smoke and fire on the wall, dust flying. Handheld tracking shot climbing with the attackers. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c42_ham_tu",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c42.jpg",
+   "seed": 5201,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. Battle of Ham Tu on the Red River: Dai Viet soldiers in long wooden boats row hard toward burning Yuan war junks, men raise spears and rattan shields, a junk burns and smoke pours across the water, oars splash. Low tracking shot from the boats. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c19_bo_song",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c19.jpg",
+   "seed": 5202,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. On a red-earth riverbank Mongol horsemen charge down the slope firing arrows while Dai Viet foot soldiers fall back in order to long wooden boats on the river, shields raised; dust and smoke. Wide shot, slow push-in. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c21_rut_dem",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c21.jpg",
+   "seed": 5203,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. Night, torches: Dai Viet soldiers carry torches and weapons, help each other into long wooden boats at a muddy riverbank and push off into the dark river while a camp burns behind them; firelight flickers on faces and water. Slow tracking shot. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c57_doan_thuyen",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c57.jpg",
+   "seed": 5204,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. A fleet of heavy Yuan war junks with ribbed batten sails moves down a wide brown estuary between mangroves at high tide; small Dai Viet boats row fast ahead as if fleeing; morning mist drifts. Slow forward tracking shot over the water. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c60_rut_chay",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c60.jpg",
+   "seed": 5205,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. In rain and mist on a muddy mountain road, the defeated Yuan army retreats with carts and wounded; Dai Viet soldiers rise from the jungle slope and shoot crossbows down at them. Slow tracking shot along the ridge. Dai Viet soldiers have close-cropped hair, short dark brown or indigo tunics, bare feet, spears, crossbows, curved swords and round rattan shields; officers wear dark blue cloth head wraps. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c33_qua_deo",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c33.jpg",
+   "seed": 5206,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. An immense Yuan army crosses a misty mountain pass: long columns of horsemen and infantry with plain cloth banners wind down between steep green limestone hills, banners flutter, horses march. Slow aerial tracking shot following the column. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c15_tho_nguyen",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c15.jpg",
+   "seed": 5207,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. Thousands of Mongol horsemen gallop across a vast grassland under a stormy sky, horse-tail standards raised, dust rising behind them. Low tracking shot alongside the charging riders. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  },
+  {
+   "id": "thd3-c41_trai_mua",
+   "image": "https://raw.githubusercontent.com/toannguyen210579-web/tro-ly-so-giao-vien/canh-ai-kaggle/modal/thd/c41.jpg",
+   "seed": 5208,
+   "prompt": "Cinematic historical war film footage, photorealistic, 35mm film look, dramatic natural light, smoke and dust, lively natural motion. Dai Viet (northern Vietnam), 13th century, the Mongol-Yuan invasions. Summer monsoon in the Red River delta: heavy rain falls on a Yuan army camp; exhausted and sick soldiers sit under dripping tents, horses stand in mud, a swollen brown river behind. Slow lateral tracking shot, rain streaking. Mongol and Yuan soldiers wear lamellar leather and iron armour and round fur-trimmed helmets with a short spike, carry composite bows, lances and round shields, and ride small steppe horses. Keep the faces, costumes, weapons and landscape exactly as in the first frame. No text, no conical straw hats, no plate armour, nobody looks at the camera."
+  }
+ ]
+}
