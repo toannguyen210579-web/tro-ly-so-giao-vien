@@ -1,0 +1,72 @@
+{
+ "lo": "cp1c",
+ "w": 1664,
+ "h": 928,
+ "steps": 30,
+ "neg": "text, letters, watermark, logo, brand names, signboards, cartoon, anime, illustration, painting, 3D render, deformed hands, extra fingers, distorted faces, blurry, low quality, plastic look",
+ "jobs": [
+  {
+   "id": "cp3-c13_qua_voi_chin",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of a robusta coffee branch in the Central Highlands of Vietnam, dense clusters of ripe glossy red and some orange coffee cherries packed tightly along the branch, broad dark green leaves, soft morning sunlight, red basalt soil blurred in the background.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c24_am_cat_nong",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of a traditional small copper Turkish coffee pot (cezve) with a long handle nestled in a tray of hot golden sand, thick dark coffee foaming and rising to the rim, wisps of steam, small porcelain cup beside it, warm dim light of an old coffeehouse.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c45_la_gi_sat",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Macro close-up of the underside of a coffee leaf infected with coffee leaf rust disease, many powdery bright yellow-orange round spots on the green leaf, natural daylight, plantation background blurred.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c53_la_vang_benh",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of a sick coffee shrub on a low hillside, many leaves turning yellow and brown with dry patches and spots, a few leaves fallen, sparse branches, overcast light, early 20th century feel, no people.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c55_dat_bazan",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of a farmer's weathered hands holding a handful of rich crumbly dark red basalt soil above a field of the same red earth, the soil slowly falling through the fingers, coffee shrubs blurred in the background, warm late afternoon light, face not visible.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c57_hoa_ca_phe",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of coffee shrub branches completely covered in clusters of small pure white star-shaped coffee blossoms, a honey bee on a flower, glossy green leaves, bright morning light in a coffee garden in the Central Highlands of Vietnam.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c61_san_phoi",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Wide view of a large concrete drying yard in the Central Highlands of Vietnam covered with red and brown coffee cherries spread out in the sun, two farmers in conical hats seen from far away raking the cherries into rows with wooden rakes, a simple house and coffee hills behind, bright sun, faces not visible.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c66_thu_hoach",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Harvest season in a Vietnamese Central Highlands coffee garden: a coffee shrub heavy with ripe red cherries, a blue tarp spread on the red soil under the shrub with fallen red cherries, a woven bamboo basket nearby, morning light, no people.",
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "id": "cp3-c69_ca_phe_trung",
+   "prompt": "Photorealistic documentary still frame, shot on a full-frame cinema camera, natural light, rich natural colours, shallow depth of field, no text, no lettering, no logos, no brand names. Close-up of a Hanoi egg coffee: a small glass cup of dark coffee topped with a thick velvety pale golden egg cream foam, a small spoon, the cup sitting in a bowl of hot water on an old wooden table, warm soft light, cozy old cafe background blurred, no signs.",
+   "seeds": [
+    11
+   ]
+  }
+ ]
+}
