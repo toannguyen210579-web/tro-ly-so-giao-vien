@@ -1,0 +1,183 @@
+{
+ "lo": "cp1",
+ "w": 1280,
+ "h": 720,
+ "jobs": [
+  {
+   "id": "cp2-c08_kaldi_nem_qua",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Ethiopian highlands of Kaffa, ninth century legend: a barefoot Ethiopian boy goatherd of about twelve in a simple white cotton shamma cloth, curly black hair, crouches beside a wild coffee bush with glossy dark green leaves and clusters of red berries, he is tasting a red berry with a look of surprise; several brown and black goats leap and frolic around him on a grassy hillside, misty green mountains behind, morning light.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c09_tu_si_viet_sach",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Rome, 1671: an elderly scholar in a black cassock with white collar writes in Latin with a goose quill in a thick leather-bound manuscript by candlelight, at a heavy wooden desk with old books, an inkwell and a small dish of roasted coffee beans; plaster walls, a small wooden window shutter, warm candle glow on his face.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c16_rang_ca_phe_yemen",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Yemen, fifteenth century: two Yemeni men in white thobes, belted with curved jambiya daggers and wrapped head cloths, sit cross-legged by a small open charcoal fire on a stone terrace, one roasts coffee beans in a shallow iron pan, stirring them with a long iron spoon, smoke rising; terraced stone mountains and tall mud-brick tower houses with white-painted window trims behind, afternoon sun.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c17_tu_si_sufi_dem",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Yemen, fifteenth century, night: a circle of Sufi monks in long white robes and white turbans sit on woven mats inside a plain mud-brick room lit by small clay oil lamps, they chant with eyes half closed, one pours dark coffee from a clay jar into small clay cups passed hand to hand; deep shadows, warm lamplight.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c20_quan_ca_phe_cairo",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Cairo, early sixteenth century: a crowded coffee house in a vaulted mud-brick and stone room, Egyptian and Arab men in turbans and long robes sit on low benches and carpets, two play a board game, a musician plays an oud, a server carries a copper tray of small cups; sunlight through a carved wooden mashrabiya lattice window, steam from a copper pot.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c22_nguoi_aleppo_den",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Constantinople, 1555: two Syrian merchants from Aleppo and Damascus in striped silk robes and large white turbans arrive at a busy Ottoman market street with a donkey carrying sacks of coffee beans, wooden two-storey houses with overhanging upper floors, porters and townsmen in kaftans watch; minarets of a mosque in the hazy distance.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c25_hieu_thuoc_venice",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Venice, early seventeenth century: inside a dim apothecary shop with wooden shelves of ceramic albarello jars, a Venetian apothecary in a dark robe and black cap weighs roasted coffee beans on a brass balance and hands a small paper packet to a nobleman in a black cloak and ruff collar; light from a canal window.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c26_quan_ca_phe_london",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. London, 1650s coffeehouse: a long wooden room with long tables, men in broad-brimmed black hats, plain wool coats and white collars read printed news sheets, argue and drink black coffee from small handleless dishes, a woman behind the bar pours from a tall tin coffee pot, clay tobacco pipes, smoke, candles, a fire in the hearth.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c27_quan_lloyd",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. London, 1690s, Edward Lloyd's coffeehouse: ship owners and merchants in long periwigs, long coats and tricorn hats sit at wooden booths, examining papers listing ships, one signs a document with a quill, coffee pots and small cups on the tables, a painting of a sailing ship on the wall, warm daylight.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c28_vienna_bao_ca_phe",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Vienna, September 1683, after the siege: a Viennese soldier in a buff coat and a Polish winged hussar look into an abandoned Ottoman army camp of large striped tents, opening heavy jute sacks spilling green coffee beans, curious; smoke drifting, the city walls and a Gothic spire in the distance.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c30_thuong_nhan_ha_lan",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. The port of Mocha, Yemen, 1616: a Dutch merchant in a black doublet, white lace collar and tall black hat carefully carries a small live coffee plant in a clay pot down a stone quay toward a wooden rowing boat, Arab porters in white robes carry sacks, tall white mud-brick houses and a Dutch sailing ship at anchor behind.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c32_java_trong_ca_phe",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Java, around 1710: Javanese farmers in batik sarongs and conical woven bamboo hats plant young coffee seedlings in neat rows on a green volcanic slope, a Dutch overseer in a white shirt and wide brimmed felt hat holds a ledger, a smoking volcano and clouds behind, tropical forest edges.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c33_nha_kinh_amsterdam",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Amsterdam botanical garden, 1706: a Dutch gardener in a leather apron, linen shirt and woollen cap tends a small coffee tree in a large terracotta pot inside an early wooden greenhouse with small glass panes, other tropical plants in pots, soft light through the glass.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c34_tang_vua_louis",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Marly, France, 1714: in a formal palace garden with clipped hedges and a gravel path, a Dutch envoy in a dark coat bows and presents a young coffee tree in a decorated pot to King Louis XIV of France, an elderly king in a long curled dark wig, embroidered red and gold coat, surrounded by courtiers and gardeners.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c36_de_clieu_vuon_paris",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Paris, early 1720s, the Royal Botanical Garden: a French naval officer in a blue naval coat with gold buttons and a tricorn hat stands in a glass greenhouse looking intently at a small coffee seedling in a pot held by a gardener; potted tropical plants, sunlight through the glass panes.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c41_trong_cay_martinique",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Martinique, Caribbean, around 1723: a French naval officer in shirtsleeves and breeches kneels with a gardener to plant a small coffee seedling in dark volcanic soil on a green hillside, palms and tropical forest, the blue sea and a sailing ship far below, bright tropical light.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c43_bo_hoa_palheta",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Cayenne, French Guiana, 1727: at a colonial garden party, the governor's wife in a pale blue silk gown hands a large bouquet of tropical flowers to a Portuguese-Brazilian officer, Francisco de Melo Palheta, in a dark military coat; hidden among the flowers are green coffee cherries; whitewashed colonial house with wooden shutters, palm trees, guests in eighteenth century dress.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c44_san_phoi_brazil",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Brazil, mid nineteenth century coffee fazenda: many workers spread and rake coffee beans across a huge stone drying terrace in the sun, a white colonial farmhouse with a red tiled roof, rolling hills covered with rows of coffee trees behind, workers in plain cotton clothes and straw hats.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c47_rung_congo",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Congo River basin, 1890s: a European botanist in a white linen suit and pith helmet and two Congolese guides in simple cloth wraps stop in a humid lowland rainforest beside a wild robusta coffee shrub with dense clusters of green and red berries, the botanist examines a branch and writes in a notebook, sunlight in the green canopy.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c51_giao_si_trong_ca_phe",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Northern Vietnam, 1857: a French Catholic missionary priest in a long black cassock and a wide straw hat shows Vietnamese villagers how to plant small coffee seedlings beside a village church of brick and tile; the villagers wear brown ao tu than and indigo clothes, men with hair in a topknot under a black turban; bamboo hedges, rice fields and low green hills behind.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c52_vuon_ninh_binh",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Ninh Binh, Vietnam, 1888: Vietnamese workers in brown and indigo clothes and black head wraps tend rows of young coffee shrubs on a low slope at the foot of steep karst limestone hills, a French planter in a white suit and pith helmet watches, rice paddies and a river in the valley, soft morning mist.",
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "cp2-c58_dong_dien_1920",
+   "prompt": "Photorealistic still frame from a high-budget historical drama film, shot on 35mm film, natural light, rich natural colours, detailed faces and period costumes, cinematic wide composition, no text, no lettering, no logos, no modern objects. Central Highlands of Vietnam near Buon Ma Thuot, 1920s: on newly cleared red basalt soil, Ede and Vietnamese workers in simple clothes plant rows of young coffee shrubs, tree stumps and the edge of old tall forest behind, a wooden plantation house on stilts, a French overseer in a white suit and pith helmet, bright highland sky.",
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}
