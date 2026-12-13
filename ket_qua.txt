@@ -1,0 +1,220 @@
+thời điểm: 2026-12-13 23:02:39
+commit: 12055676cdbd1123f5dd771f95a76ed4a86ec123
+đóng gói: success
+triển khai: success
+=== log_up
+b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f 2026-11-30 00:59:47 +0000 Refine editing terminology and protect file formats in translations
+=== log_ap_dung
+đã sửa apps/web/index.html
+đã sửa apps/web/src/components/welcome/WelcomeScreen.tsx
+đã sửa apps/web/src/pages/SharePage.tsx
+đã sửa apps/web/src/components/editor/Toolbar.tsx
+đã sửa apps/web/index.html
+đã sửa manifest.json
+đã sửa apps/web/src/config/api-endpoints.ts
+đã sửa apps/web/src/config/api-endpoints.ts
+đã sửa apps/web/src/hooks/useAnalytics.ts
+đã sửa packages/i18n/src/index.ts
+đã sửa packages/i18n/src/index.ts
+đã sửa packages/i18n/src/index.ts
+đã sửa vi.json: 32 câu
+đã bỏ public/_redirects
+đã thêm giấy phép
+đã chép nts/: ['BanDoPanel.tsx', 'CanhAiO.tsx', 'GiongVietPanel.tsx', 'PhimDeTaiPanel.tsx', 'TramAiPanel.tsx', 'ban-do/bach-dang.ts', 'ban-do/kich-ban.ts', 'ban-do/xuat-phim.ts', 'canh-ai.ts', 'giong-viet.ts', 'khoa-gemini.ts', 'phim-de-tai.ts', 'tram-ai.ts']
+đã chép nts-public/ vào public/nts/
+đã sửa apps/web/src/components/editor/inspector/TextToSpeechPanel.tsx
+đã sửa apps/web/src/components/editor/inspector/TextToSpeechPanel.tsx
+đã sửa apps/web/src/components/editor/WorkspaceTextPanel.tsx
+đã sửa apps/web/src/components/editor/inspector/useAutoCaptions.ts
+đã sửa apps/web/src/components/editor/WorkspaceGeneratePanel.tsx
+đã sửa apps/web/src/components/editor/WorkspaceGeneratePanel.tsx
+đã sửa apps/web/src/components/editor/WorkspaceGeneratePanel.tsx
+đã sửa apps/web/src/components/editor/WorkspaceGeneratePanel.tsx
+đã sửa apps/desktop/electron-builder.yml
+đã sửa apps/desktop/electron-builder.yml
+đã sửa apps/desktop/electron-builder.yml
+đã sửa apps/desktop/electron-builder.yml
+đã sửa apps/desktop/electron-builder.yml
+đã sửa apps/desktop/package.json, phiên bản 0.10.5
+đã thay biểu tượng
+đã sửa apps/desktop/src/main/updater.ts
+đã sửa apps/desktop/src/main/crash-reporter.ts
+đã sửa apps/desktop/src/preload/index.ts
+đã sửa apps/desktop/src/main/watch/ipc.ts
+đã sửa apps/desktop/src/main/index.ts
+đã chép nts-desktop/tram vào apps/desktop/src/main/nts-tram
+đã sửa apps/desktop/src/main/index.ts
+đã sửa apps/desktop/src/main/index.ts
+đã sửa apps/desktop/src/main/index.ts
+đã thêm cầu nối ntsTram vào preload
+đã sửa apps/desktop/tsup.config.ts
+đã chép nts-desktop/xuat-nhanh vào apps/desktop/src/main/nts-xuat-nhanh
+đã sửa apps/desktop/src/main/watch/editor-handlers.ts
+đã sửa apps/desktop/src/main/watch/editor-handlers.ts
+đã chép nts-desktop/cap-nhat vào apps/desktop/src/main/nts-cap-nhat
+đã sửa apps/desktop/src/main/index.ts
+đã sửa apps/desktop/src/main/index.ts
+đã sửa apps/desktop/src/main/index.ts
+XONG
+=== log_dist
+56M	up/apps/web/dist
+889
+tệp trên 24 MB:
+=== log_thu
+--- tiêu đề
+<title>NTS Dựng Phim · Nguyen Toan Studio</title>
+--- header
+cross-origin-embedder-policy: require-corp
+cross-origin-opener-policy: same-origin
+referrer-policy: strict-origin-when-cross-origin
+--- trang con
+200
+=== log_cai
+Scope: all 17 workspace projects
+? Verifying lockfile against supply-chain policies (1145 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +997
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 997, reused 0, downloaded 149, added 8
+Progress: resolved 997, reused 0, downloaded 319, added 20
+Progress: resolved 997, reused 0, downloaded 507, added 35
+Progress: resolved 997, reused 0, downloaded 676, added 47
+Progress: resolved 997, reused 0, downloaded 876, added 63
+✓ Lockfile passes supply-chain policies (1145 entries in 5.8s)
+Progress: resolved 997, reused 0, downloaded 994, added 117
+Progress: resolved 997, reused 0, downloaded 996, added 993
+Progress: resolved 997, reused 0, downloaded 996, added 995
+Progress: resolved 997, reused 0, downloaded 996, added 996
+Progress: resolved 997, reused 0, downloaded 996, added 997, done
+
+dependencies:
++ @ffmpeg/core 0.12.6
++ @ffmpeg/core-mt 0.12.6
++ mediabunny 1.25.3
+
+devDependencies:
++ @astryxdesign/cli 0.1.1
+
+Done in 11.3s using pnpm v11.7.0
+=== log_build
+[2mdist/[22m[2massets/[22m[36mGraphicInspector-DW-FHHmu.js            [39m[1m[2m    16.10 kB[22m[1m[22m[2m │ gzip:   5.97 kB[22m
+[2mdist/[22m[2massets/[22m[36mrender-cache-service-dd930nPV.js        [39m[1m[2m    16.40 kB[22m[1m[22m[2m │ gzip:   5.79 kB[22m
+[2mdist/[22m[2massets/[22m[36mDesktopApp-CB8fXe3r.js                  [39m[1m[2m    16.47 kB[22m[1m[22m[2m │ gzip:   6.04 kB[22m
+[2mdist/[22m[2massets/[22m[36mffmpeg-fallback-C8Orm4AL.js             [39m[1m[2m    16.48 kB[22m[1m[22m[2m │ gzip:   5.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mRichTextSection-D7R35mhq.js             [39m[1m[2m    16.50 kB[22m[1m[22m[2m │ gzip:   5.90 kB[22m
+[2mdist/[22m[2massets/[22m[36msmart-render-B_Zh5flz.js                [39m[1m[2m    16.58 kB[22m[1m[22m[2m │ gzip:   6.48 kB[22m
+[2mdist/[22m[2massets/[22m[36mRackPluginsPanel-Cgszua2V.js            [39m[1m[2m    16.95 kB[22m[1m[22m[2m │ gzip:   6.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mbin-tools-DxNEg5rh.js                   [39m[1m[2m    17.12 kB[22m[1m[22m[2m │ gzip:   5.95 kB[22m
+[2mdist/[22m[2massets/[22m[36mplugin-host-Brw8pvpB.js                 [39m[1m[2m    17.47 kB[22m[1m[22m[2m │ gzip:   6.55 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-OC1bYXtj.js                       [39m[1m[2m    17.49 kB[22m[1m[22m[2m │ gzip:   7.61 kB[22m
+[2mdist/[22m[2massets/[22m[36mMobileEditorTools-C2sRFILb.js           [39m[1m[2m    17.77 kB[22m[1m[22m[2m │ gzip:   6.98 kB[22m
+[2mdist/[22m[2massets/[22m[36mTourHost-D7KlDPjm.js                    [39m[1m[2m    18.17 kB[22m[1m[22m[2m │ gzip:   5.26 kB[22m
+[2mdist/[22m[2massets/[22m[36mMarkersPanel-Bw6I3vTZ.js                [39m[1m[2m    18.54 kB[22m[1m[22m[2m │ gzip:   6.44 kB[22m
+[2mdist/[22m[2massets/[22m[36mcreation-product-motion-CKFgttXU.js     [39m[1m[2m    18.66 kB[22m[1m[22m[2m │ gzip:   6.15 kB[22m
+[2mdist/[22m[2massets/[22m[36mlinked-comps-DXSELtIZ.js                [39m[1m[2m    18.66 kB[22m[1m[22m[2m │ gzip:   6.08 kB[22m
+[2mdist/[22m[2massets/[22m[36mcollab-session-DcKN7uoc.js              [39m[1m[2m    18.69 kB[22m[1m[22m[2m │ gzip:   6.94 kB[22m
+[2mdist/[22m[2massets/[22m[36mSubtitleInspector-DrsOG-ny.js           [39m[1m[2m    18.74 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+[2mdist/[22m[2massets/[22m[36mbuilt-in-templates-FeXkAO80.js          [39m[1m[2m    18.94 kB[22m[1m[22m[2m │ gzip:   5.12 kB[22m
+[2mdist/[22m[2massets/[22m[36mMusicLibraryPanel-DOg_dc-L.js           [39m[1m[2m    19.83 kB[22m[1m[22m[2m │ gzip:   7.91 kB[22m
+[2mdist/[22m[2massets/[22m[36mMediaBrowserPanel-BBs-8VbQ.js           [39m[1m[2m    19.86 kB[22m[1m[22m[2m │ gzip:   7.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mStickerPickerPanel-D5MIEu0E.js          [39m[1m[2m    20.14 kB[22m[1m[22m[2m │ gzip:   7.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mexport-presets-C4urD1-s.js              [39m[1m[2m    20.14 kB[22m[1m[22m[2m │ gzip:   4.23 kB[22m
+[2mdist/[22m[2massets/[22m[36mcomparison-service-Bc7w6RwU.js          [39m[1m[2m    20.38 kB[22m[1m[22m[2m │ gzip:   7.16 kB[22m
+[2mdist/[22m[2massets/[22m[36mediting-tools-K3HrXp17.js               [39m[1m[2m    20.81 kB[22m[1m[22m[2m │ gzip:   7.46 kB[22m
+[2mdist/[22m[2massets/[22m[36mmotion-track-data-BYYcjnFE.js           [39m[1m[2m    21.01 kB[22m[1m[22m[2m │ gzip:   7.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mexport-options-B_NrXsJY.js              [39m[1m[2m    21.80 kB[22m[1m[22m[2m │ gzip:   8.03 kB[22m
+[2mdist/[22m[2massets/[22m[36mexport-queue-runner-CSv5rvhv.js         [39m[1m[2m    22.16 kB[22m[1m[22m[2m │ gzip:   8.31 kB[22m
+[2mdist/[22m[2massets/[22m[36mproject-templates-ByIDN-xC.js           [39m[1m[2m    22.29 kB[22m[1m[22m[2m │ gzip:   7.95 kB[22m
+[2mdist/[22m[2massets/[22m[36mmediabunny-engine-BjpQw8jy.js           [39m[1m[2m    22.83 kB[22m[1m[22m[2m │ gzip:   7.75 kB[22m
+[2mdist/[22m[2massets/[22m[36mvr-runtime-DQlYU3R3.js                  [39m[1m[2m    23.05 kB[22m[1m[22m[2m │ gzip:   7.74 kB[22m
+[2mdist/[22m[2massets/[22m[36mediting-session-BvjnNWoT.js             [39m[1m[2m    23.45 kB[22m[1m[22m[2m │ gzip:   8.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mSourceTranscriptPanel-Cj3si_kl.js       [39m[1m[2m    23.51 kB[22m[1m[22m[2m │ gzip:   8.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mnative-ffmpeg-backend-Cho8VQyg.js       [39m[1m[2m    23.56 kB[22m[1m[22m[2m │ gzip:   7.81 kB[22m
+[2mdist/[22m[2massets/[22m[36mMultiClipInspector-E6SlVi4I.js          [39m[1m[2m    23.76 kB[22m[1m[22m[2m │ gzip:   6.90 kB[22m
+[2mdist/[22m[2massets/[22m[36mLooksAndLutsSection-BSRgkU8b.js         [39m[1m[2m    24.00 kB[22m[1m[22m[2m │ gzip:   8.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mStyleTab-DiUUupzi.js                    [39m[1m[2m    24.50 kB[22m[1m[22m[2m │ gzip:   8.31 kB[22m
+[2mdist/[22m[2massets/[22m[36mgraphics-engine-DOT3P1Eq.js             [39m[1m[2m    24.84 kB[22m[1m[22m[2m │ gzip:   8.18 kB[22m
+[2mdist/[22m[2massets/[22m[36mWorkspaceGraphicsPanel--XHjrBn7.js      [39m[1m[2m    25.27 kB[22m[1m[22m[2m │ gzip:   8.82 kB[22m
+[2mdist/[22m[2massets/[22m[36mEssentialGraphicsPanel-BrrNgDvv.js      [39m[1m[2m    25.71 kB[22m[1m[22m[2m │ gzip:   8.23 kB[22m
+[2mdist/[22m[2massets/[22m[36maudio-spectral-tools-ClSEzWTC.js        [39m[1m[2m    26.24 kB[22m[1m[22m[2m │ gzip:   8.56 kB[22m
+[2mdist/[22m[2massets/[22m[36mtransition-gpu-renderer-C3fsGbMN.js     [39m[1m[2m    26.30 kB[22m[1m[22m[2m │ gzip:   8.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mnative-plugin-rack-BQf8X1uq.js          [39m[1m[2m    26.34 kB[22m[1m[22m[2m │ gzip:   8.87 kB[22m
+[2mdist/[22m[2massets/[22m[36mmotion-three-renderer-CnDdAu4O.js       [39m[1m[2m    26.91 kB[22m[1m[22m[2m │ gzip:   9.68 kB[22m
+[2mdist/[22m[2massets/[22m[36mAutoCutSilenceSection-BMXOqPzn.js       [39m[1m[2m    27.63 kB[22m[1m[22m[2m │ gzip:   9.48 kB[22m
+[2mdist/[22m[2massets/[22m[36mruntime-DIDMhx39.js                     [39m[1m[2m    28.03 kB[22m[1m[22m[2m │ gzip:   8.61 kB[22m
+[2mdist/[22m[2massets/[22m[36mWorkspaceRecipesPanel-hP1rlSlP.js       [39m[1m[2m    28.62 kB[22m[1m[22m[2m │ gzip:  10.07 kB[22m
+[2mdist/[22m[2massets/[22m[36mtemplate-engine-HSr9k6f6.js             [39m[1m[2m    29.17 kB[22m[1m[22m[2m │ gzip:   7.24 kB[22m
+[2mdist/[22m[2massets/[22m[36mAiTab-hSM06s9Q.js                       [39m[1m[2m    29.37 kB[22m[1m[22m[2m │ gzip:   9.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mKeyframeEditorPanel-DYglI0XO.js         [39m[1m[2m    29.55 kB[22m[1m[22m[2m │ gzip:  11.20 kB[22m
+[2mdist/[22m[2massets/[22m[36meffect-parameter-units-MNaiqkS2.js      [39m[1m[2m    30.38 kB[22m[1m[22m[2m │ gzip:   7.88 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CH3eJoJs.js                       [39m[1m[2m    31.63 kB[22m[1m[22m[2m │ gzip:  10.08 kB[22m
+[2mdist/[22m[2massets/[22m[36mScreenRecorder-kL0jquFw.js              [39m[1m[2m    31.79 kB[22m[1m[22m[2m │ gzip:   9.11 kB[22m
+[2mdist/[22m[2massets/[22m[36mTemplateGallery-2K4FsGTX.js             [39m[1m[2m    33.18 kB[22m[1m[22m[2m │ gzip:  11.19 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-i0eLBzkc.js                       [39m[1m[2m    33.38 kB[22m[1m[22m[2m │ gzip:  11.26 kB[22m
+[2mdist/[22m[2massets/[22m[36mAnimateTab-Bg5IPAHk.js                  [39m[1m[2m    34.25 kB[22m[1m[22m[2m │ gzip:  10.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mmotion-shader-renderer-VxjJpabc.js      [39m[1m[2m    35.41 kB[22m[1m[22m[2m │ gzip:  22.36 kB[22m
+[2mdist/[22m[2massets/[22m[36mproxy-ingest-CTDx1fHS.js                [39m[1m[2m    35.61 kB[22m[1m[22m[2m │ gzip:  11.55 kB[22m
+[2mdist/[22m[2massets/[22m[36mtransition-luma-limits-BKKIT2RO.js      [39m[1m[2m    37.68 kB[22m[1m[22m[2m │ gzip:  12.25 kB[22m
+[2mdist/[22m[2massets/[22m[36mSpeedTab-cJRE3ZY5.js                    [39m[1m[2m    38.47 kB[22m[1m[22m[2m │ gzip:  11.53 kB[22m
+[2mdist/[22m[2massets/[22m[36mTranscriptPanel-B6wFIIhV.js             [39m[1m[2m    38.69 kB[22m[1m[22m[2m │ gzip:  13.69 kB[22m
+[2mdist/[22m[2massets/[22m[36mMultiCameraPanel-D4hr5a7F.js            [39m[1m[2m    39.75 kB[22m[1m[22m[2m │ gzip:  13.61 kB[22m
+[2mdist/[22m[2massets/[22m[36mmogrt-import-CzhdnfhH.js                [39m[1m[2m    41.46 kB[22m[1m[22m[2m │ gzip:  15.30 kB[22m
+[2mdist/[22m[2massets/[22m[36mwebgpu-renderer-impl-D5iRp1LR.js        [39m[1m[2m    42.34 kB[22m[1m[22m[2m │ gzip:  10.21 kB[22m
+[2mdist/[22m[2massets/[22m[36mEffectPreviewRuntime-Bk6DQFce.js        [39m[1m[2m    42.38 kB[22m[1m[22m[2m │ gzip:  14.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mSpectralEditor-Do4g9KCc.js              [39m[1m[2m    43.16 kB[22m[1m[22m[2m │ gzip:  13.98 kB[22m
+[2mdist/[22m[2massets/[22m[36midle-render-scheduler-CuI4pOdA.js       [39m[1m[2m    43.83 kB[22m[1m[22m[2m │ gzip:  14.62 kB[22m
+[2mdist/[22m[2massets/[22m[36mtitle-engine-jAzBReXg.js                [39m[1m[2m    44.80 kB[22m[1m[22m[2m │ gzip:  13.02 kB[22m
+[2mdist/[22m[2massets/[22m[36mmedia-memory-budget-C260QKf2.js         [39m[1m[2m    45.69 kB[22m[1m[22m[2m │ gzip:  12.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mfigma-json-importer-Dz82K4WX.js         [39m[1m[2m    47.29 kB[22m[1m[22m[2m │ gzip:  15.04 kB[22m
+[2mdist/[22m[2massets/[22m[36mmarker-nav-gnzR3PBc.js                  [39m[1m[2m    48.96 kB[22m[1m[22m[2m │ gzip:  19.36 kB[22m
+[2mdist/[22m[2massets/[22m[36mSettingsDialog-BZc6HTCG.js              [39m[1m[2m    52.32 kB[22m[1m[22m[2m │ gzip:  13.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mprproj-CgSVGkvw.js                      [39m[1m[2m    54.42 kB[22m[1m[22m[2m │ gzip:  19.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mScriptViewDialog-DFDcAKpc.js            [39m[1m[2m    54.76 kB[22m[1m[22m[2m │ gzip:  18.16 kB[22m
+[2mdist/[22m[2massets/[22m[36mhost-singleton-Dop68NSF.js              [39m[1m[2m    55.18 kB[22m[1m[22m[2m │ gzip:  18.62 kB[22m
+[2mdist/[22m[2massets/[22m[36moptional-engine-modules-suLxy5yW.js     [39m[1m[2m    56.50 kB[22m[1m[22m[2m │ gzip:  14.38 kB[22m
+[2mdist/[22m[2massets/[22m[36mgpu-grade-chain-CB0-py0h.js             [39m[1m[2m    57.03 kB[22m[1m[22m[2m │ gzip:  17.62 kB[22m
+[2mdist/[22m[2massets/[22m[36mcaption-formats-EoMurczD.js             [39m[1m[2m    57.09 kB[22m[1m[22m[2m │ gzip:  22.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mpro-edit-tools-CkGKz1Dq.js              [39m[1m[2m    59.17 kB[22m[1m[22m[2m │ gzip:  18.18 kB[22m
+[2mdist/[22m[2massets/[22m[36mresolver-BOvQxtj6.js                    [39m[1m[2m    61.96 kB[22m[1m[22m[2m │ gzip:  13.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-BkD1fL_7.js                       [39m[1m[2m    67.30 kB[22m[1m[22m[2m │ gzip:  20.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mvideo-effects-engine-BiKiUmTs.js        [39m[1m[2m    74.84 kB[22m[1m[22m[2m │ gzip:  20.94 kB[22m
+[2mdist/[22m[2massets/[22m[36mAudioTab-DjephK4D.js                    [39m[1m[2m    76.02 kB[22m[1m[22m[2m │ gzip:  20.99 kB[22m
+[2mdist/[22m[2massets/[22m[36mruntime-Bhk5mpJZ.js                     [39m[1m[2m    77.24 kB[22m[1m[22m[2m │ gzip:  25.77 kB[22m
+[2mdist/[22m[2massets/[22m[36mpro-effects-C3uM3nJq.js                 [39m[1m[2m    92.10 kB[22m[1m[22m[2m │ gzip:  32.02 kB[22m
+[2mdist/[22m[2massets/[22m[36mEffectsTab-Xpprh54V.js                  [39m[1m[2m   103.35 kB[22m[1m[22m[2m │ gzip:  29.31 kB[22m
+[2mdist/[22m[2massets/[22m[36mMotionPathSection-BC7oqkOx.js           [39m[1m[2m   108.17 kB[22m[1m[22m[2m │ gzip:  42.74 kB[22m
+[2mdist/[22m[2massets/[22m[36mExportDialog-CDEzouZ_.js                [39m[1m[2m   108.45 kB[22m[1m[22m[2m │ gzip:  29.70 kB[22m
+[2mdist/[22m[2massets/[22m[36motio-DyrDqNJe.js                        [39m[1m[2m   108.76 kB[22m[1m[22m[2m │ gzip:  34.69 kB[22m
+[2mdist/[22m[2massets/[22m[36mproxy-DK6nMXOo.js                       [39m[1m[2m   112.14 kB[22m[1m[22m[2m │ gzip:  36.87 kB[22m
+[2mdist/[22m[2massets/[22m[36mproxy-CM9FVQLU.js                       [39m[1m[2m   115.43 kB[22m[1m[22m[2m │ gzip:  37.86 kB[22m
+[2mdist/[22m[2massets/[22m[36mvision_bundle-vJ7ggGnL.js               [39m[1m[2m   124.97 kB[22m[1m[22m[2m │ gzip:  38.05 kB[22m
+[2mdist/[22m[2massets/[22m[36mWorkspaceGeneratePanel-DT5CVqd-.js      [39m[1m[2m   136.23 kB[22m[1m[22m[2m │ gzip:  46.90 kB[22m
+[2mdist/[22m[2massets/[22m[36msplit-edit-Dz0112rW.js                  [39m[1m[2m   145.20 kB[22m[1m[22m[2m │ gzip:  46.70 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-qbLl49R7.js                       [39m[1m[2m   155.69 kB[22m[1m[22m[2m │ gzip:  56.21 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CB5N9TqL.js                       [39m[1m[2m   171.13 kB[22m[1m[22m[2m │ gzip:  86.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-BzYm6Qkv.js                       [39m[1m[2m   177.54 kB[22m[1m[22m[2m │ gzip:  38.18 kB[22m
+[2mdist/[22m[2massets/[22m[36mmotion-ui-builder-CjJ2q9Ex.js           [39m[1m[2m   179.57 kB[22m[1m[22m[2m │ gzip:  42.15 kB[22m
+[2mdist/[22m[2massets/[22m[36mreact-Cu4EqNcC.js                       [39m[1m[2m   193.27 kB[22m[1m[22m[2m │ gzip:  60.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mChatPanel-B8vbne7A.js                   [39m[1m[2m   205.12 kB[22m[1m[22m[2m │ gzip:  62.46 kB[22m
+[2mdist/[22m[2massets/[22m[36mradix-JO5DaHQi.js                       [39m[1m[2m   220.03 kB[22m[1m[22m[2m │ gzip:  67.45 kB[22m
+[2mdist/[22m[2massets/[22m[36meffect-instance-keyframes-CuDEdLyP.js   [39m[1m[2m   253.73 kB[22m[1m[22m[2m │ gzip:  78.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mzh-CN-BdtUlsZH.js                       [39m[1m[2m   297.51 kB[22m[1m[22m[2m │ gzip: 157.13 kB[22m
+[2mdist/[22m[2massets/[22m[36mort.min-RbACjf1c.js                     [39m[1m[2m   352.88 kB[22m[1m[22m[2m │ gzip:  94.19 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex--reuRy5y.js                       [39m[1m[2m   423.71 kB[22m[1m[22m[2m │ gzip: 102.99 kB[22m
+[2mdist/[22m[2massets/[22m[36mcs-CaQCCciM.js                          [39m[1m[2m   444.15 kB[22m[1m[22m[2m │ gzip: 165.88 kB[22m
+[2mdist/[22m[2massets/[22m[36mvi-wFO1qC9s.js                          [39m[1m[2m   444.91 kB[22m[1m[22m[2m │ gzip: 165.55 kB[22m
+[2mdist/[22m[2massets/[22m[36mtr-B69KgvkB.js                          [39m[1m[2m   446.64 kB[22m[1m[22m[2m │ gzip: 162.13 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CH-3xUid.js                       [39m[1m[2m   473.09 kB[22m[1m[22m[2m │ gzip: 146.58 kB[22m
+[2mdist/[22m[2massets/[22m[36mfr-BfzKgtGe.js                          [39m[1m[2m   477.89 kB[22m[1m[22m[2m │ gzip: 162.89 kB[22m
+[2mdist/[22m[2massets/[22m[36mexport-engine-CwE49wU-.js               [39m[1m[33m   536.93 kB[39m[22m[2m │ gzip: 170.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mregistry-Br-eexpU.js                    [39m[1m[33m   647.20 kB[39m[22m[2m │ gzip: 164.78 kB[22m
+[2mdist/[22m[2massets/[22m[36mthree-BxEfgpgu.js                       [39m[1m[33m   985.30 kB[39m[22m[2m │ gzip: 296.80 kB[22m
+[2mdist/[22m[2massets/[22m[36mmediabunny-aac-encoder-DGkaInfB.js      [39m[1m[33m   991.74 kB[39m[22m[2m │ gzip: 256.61 kB[22m
+[2mdist/[22m[2massets/[22m[36mEditorInterface-DQowHVGY.js             [39m[1m[33m 1,490.94 kB[39m[22m[2m │ gzip: 433.20 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 47.03s[39m
