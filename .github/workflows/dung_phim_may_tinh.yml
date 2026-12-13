@@ -71,6 +71,7 @@ jobs:
           grep -c "TokenFlowCreate" dist/main/index.js && grep -c "enable_model_cpu_offload" dist/main/index.js
           # Xuất nhanh bằng ffmpeg (0.10.3) phải nằm trong phần lõi
           grep -c "nts-xuat-nhanh" dist/main/index.js && grep -c "fontsdir=phong" dist/main/index.js
+          grep -c "phien-ban.json" dist/main/index.js
       - name: Đóng gói tệp cài
         working-directory: up/apps/desktop
         run: pnpm exec electron-builder --win nsis --x64 --publish never 2>&1 | tail -40
@@ -104,6 +105,10 @@ jobs:
         shell: bash
         run: |
           cd ban && f=$(ls NTS-Dung-Phim-*-x64.exe) && sha256sum "$f" > "$f.sha256" && split -b 45m -d -a 2 "$f" "$f.phan" && rm "$f" && ls -la
+          # Tệp cho bộ tự cập nhật trong app (nts-desktop/cap-nhat): phiên bản, tên tệp cài, mã băm, các phần
+          v=$(echo "$f" | sed -E 's/^NTS-Dung-Phim-(.*)-x64\.exe$/\1/')
+          python3 -c "import json,sys,glob; f=sys.argv[1]; json.dump({'phienBan':sys.argv[2],'tep':f,'sha256':open(f+'.sha256').read().split()[0],'phan':sorted(glob.glob(f+'.phan*'))},open('phien-ban.json','w'),indent=1)" "$f" "$v"
+          cat phien-ban.json
           git init -q && git checkout -q -b dung-phim-ban-windows
           git config user.name "dung-phim-bot"; git config user.email "dung-phim-bot@users.noreply.github.com"
           git add . && git commit -qm "Bản Windows ${GITHUB_SHA::7}"

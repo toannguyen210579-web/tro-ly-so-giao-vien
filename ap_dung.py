@@ -233,4 +233,17 @@ if (UP / dk).is_dir():
         '  const nhanh = await thuXuatNhanh({ tepDuAn: file.path, thuMucRa: folder.outputDir, signal, khiTienDo: (f) => context.onProgress(f) });\n'
         '  if (nhanh) return { outputPath: nhanh };\n'
         '  const opened = await caller.call("open_project_file", { path: file.path });\n')
+# 15. Tự cập nhật (13/12/2026, 0.10.4): anh dặn "tự làm, tôi không bấm mà cũng không ở máy bàn để bấm. Làm nút tự động hoàn
+#     toàn đi". App tự hỏi nhánh dung-phim-ban-windows (tệp phien-ban.json do bản dựng ghi), có bản mới thì tự tải, kiểm mã
+#     băm, chờ lúc rảnh (hàng dựng trống, không cảnh AI đang làm, máy không ai đụng 10 phút; hoặc có tệp cai-ngay.txt) rồi tự
+#     cài im lặng và mở lại. Bộ cập nhật gốc của OpenReel vẫn tắt (mục 3).
+if (UP / dk).is_dir():
+    shutil.copytree(GOC / "nts-desktop/cap-nhat", UP / dk / "src/main/nts-cap-nhat", dirs_exist_ok=True)
+    print("đã chép nts-desktop/cap-nhat vào", dk + "/src/main/nts-cap-nhat")
+    sua(f"{dk}/src/main/index.ts",
+        'import { batDauTramAi, dungTramAi } from "./nts-tram";\n',
+        'import { batDauTramAi, dungTramAi } from "./nts-tram";\nimport { batDauTuCapNhat, dungTuCapNhat } from "./nts-cap-nhat";\n')
+    sua(f"{dk}/src/main/index.ts", "  setTimeout(() => batDauTramAi(), 3000);\n",
+        "  setTimeout(() => batDauTramAi(), 3000);\n  batDauTuCapNhat();\n")
+    sua(f"{dk}/src/main/index.ts", "  dungTramAi();\n", "  dungTramAi();\n  dungTuCapNhat();\n")
 print("XONG")
