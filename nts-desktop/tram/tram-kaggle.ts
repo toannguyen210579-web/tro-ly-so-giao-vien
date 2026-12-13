@@ -287,11 +287,13 @@ export class TramKaggle {
     const s = await goi<{ status?: string; failureMessage?: string }>(
       "kernels.KernelsApiService/GetKernelSessionStatus", { userName: ten, kernelSlug: SLUG_SO }, auth,
     );
-    const st = String(s.status ?? "").toUpperCase();
+    // Kaggle trả JSON kiểu proto3: trạng thái QUEUED là giá trị 0 nên bị bỏ khỏi câu trả lời (trống = đang xếp hàng).
+    // Chỉ coi là xong khi thấy COMPLETE, ERROR hoặc CANCEL.
+    const st = String(s.status ?? "").toUpperCase() || "QUEUED";
     lo.trangThai = st;
     lo.lanHoi = bayGio();
     this.luuTT({ ...this.trangThai(), lo });
-    if (st.includes("QUEUED") || st.includes("RUNNING") || st.includes("NEW")) {
+    if (!/COMPLETE|ERROR|CANCEL/.test(st)) {
       baoDoi();
       return;
     }
