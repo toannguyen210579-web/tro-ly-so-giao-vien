@@ -49,6 +49,11 @@ jobs:
       - name: Cài thư viện
         working-directory: up
         run: pnpm install --frozen-lockfile 2>&1 | tail -30
+      - name: Cài thư viện riêng của Trạm cảnh AI (Modal cho JavaScript, ngoài lockfile pnpm)
+        working-directory: up/apps/desktop
+        run: |
+          mkdir -p nts-vendor && cp ../../../ta/nts-desktop/tram-vendor/package.json ../../../ta/nts-desktop/tram-vendor/package-lock.json nts-vendor/
+          cd nts-vendor && npm ci --no-audit --no-fund 2>&1 | tail -5 && ls node_modules/modal/dist
       - name: Dựng tệp wasm
         working-directory: up
         run: pnpm build:wasm 2>&1 | tail -20
@@ -60,7 +65,10 @@ jobs:
         run: node scripts/fetch-ffmpeg.mjs 2>&1 | tail -10
       - name: Dựng phần lõi
         working-directory: up/apps/desktop
-        run: pnpm exec tsup 2>&1 | tail -10
+        run: |
+          pnpm exec tsup 2>&1 | tail -10
+          # Trạm cảnh AI phải nằm trong phần lõi (mã Python các trạm, bộ Modal)
+          grep -c "TokenFlowCreate" dist/main/index.js && grep -c "enable_model_cpu_offload" dist/main/index.js
       - name: Đóng gói tệp cài
         working-directory: up/apps/desktop
         run: pnpm exec electron-builder --win nsis --x64 --publish never 2>&1 | tail -40

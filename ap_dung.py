@@ -105,14 +105,14 @@ sua(f"{web}/src/components/editor/inspector/useAutoCaptions.ts", 'initialLanguag
 # 9. Thẻ "Bản đồ" (bản đồ trận đánh) trong mục Tạo
 gp = f"{web}/src/components/editor/WorkspaceGeneratePanel.tsx"
 sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
-    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\n')
+    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\nimport { TramAiPanel } from "../../nts/TramAiPanel";\n')
 # hai thẻ của mình đứng đầu hàng thẻ (hàng thẻ hẹp, thẻ cuối hay bị khuất)
 sua(gp, '        options={[\n          { value: "image", label: "Image" },',
-    '        options={[\n          { value: "detai", label: "Đề tài" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
+    '        options={[\n          { value: "detai", label: "Đề tài" },\n          { value: "tram", label: "Trạm AI" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
 # mở mục Tạo AI là thấy ngay thẻ Đề tài
 sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("detai");')
 sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
-    '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
+    '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "tram" ? (\n            <TramAiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
 # 10. Bản chạy trên máy tính (Electron, thư mục apps/desktop của OpenReel): tên, biểu tượng, tắt tự cập nhật
 #     và tắt gửi báo lỗi về máy chủ OpenReel. Không ảnh hưởng bản trang web.
 dk = "apps/desktop"
@@ -179,4 +179,41 @@ if (UP / dk).is_dir():
         "app.commandLine.appendSwitch(\"disable-renderer-backgrounding\");\n"
         "app.commandLine.appendSwitch(\"disable-background-timer-throttling\");\n"
         "app.commandLine.appendSwitch(\"disable-backgrounding-occluded-windows\");\n")
+# 13. Trạm cảnh AI (13/12/2026): app tự lấy cảnh từ các trạm. Phần lõi (Electron) ở nts-desktop/tram/ chép vào
+#     apps/desktop/src/main/nts-tram/: kho cảnh trên ổ D (canh-ai\), nhận phiếu việc của xưởng, nhặt video tải về
+#     (Flow, Firefly, fal, Vids...), tự chạy Modal (Wan 2.2 A14B), Kaggle (FastWan), Hugging Face ZeroGPU, ảnh sống.
+#     Thư viện Modal cho JavaScript cài riêng ở apps/desktop/nts-vendor (npm ci theo nts-desktop/tram-vendor) để không đổi
+#     lockfile pnpm của OpenReel; tsup gói thẳng vào phần lõi. Giao diện: thẻ "Trạm AI" trong mục Tạo AI (nts/TramAiPanel.tsx).
+if (UP / dk).is_dir():
+    shutil.copytree(GOC / "nts-desktop/tram", UP / dk / "src/main/nts-tram", dirs_exist_ok=True)
+    print("đã chép nts-desktop/tram vào", dk + "/src/main/nts-tram")
+    sua(f"{dk}/src/main/index.ts",
+        'import { registerWatchFoldersIpc, startWatchFolders, stopWatchFolders } from "./watch/ipc";\n',
+        'import { registerWatchFoldersIpc, startWatchFolders, stopWatchFolders } from "./watch/ipc";\n'
+        'import { batDauTramAi, dungTramAi } from "./nts-tram";\n')
+    sua(f"{dk}/src/main/index.ts", "  setTimeout(() => startWatchFolders(), 1500);\n",
+        "  setTimeout(() => startWatchFolders(), 1500);\n  setTimeout(() => batDauTramAi(), 3000);\n")
+    sua(f"{dk}/src/main/index.ts", "  stopWatchFolders();\n", "  stopWatchFolders();\n  dungTramAi();\n")
+    pl = UP / dk / "src/preload/index.ts"
+    pl.write_text(pl.read_text(encoding="utf-8") + '''
+// Trạm cảnh AI của NTS Dựng Phim (mã riêng Nguyen Toan Studio): thẻ "Trạm AI" gọi phần lõi qua các kênh nts-tram:*.
+const NTS_TRAM_KENH = ["anh-chup", "chay-ngay", "noi", "ngat", "tam-dung", "anh-song-kieu", "them", "lenh", "doc-tep", "chon-tep", "mo-kho", "mo-link"];
+contextBridge.exposeInMainWorld("ntsTram", {
+  goi: (kenh: string, du?: unknown) => {
+    if (!NTS_TRAM_KENH.includes(kenh)) return Promise.reject(new Error("kênh lạ"));
+    return ipcRenderer.invoke(`nts-tram:${kenh}`, du);
+  },
+  khiDoi: (fn: () => void) => {
+    const h = () => fn();
+    ipcRenderer.on("nts-tram:doi", h);
+    return () => ipcRenderer.removeListener("nts-tram:doi", h);
+  },
+});
+''', encoding="utf-8")
+    print("đã thêm cầu nối ntsTram vào preload")
+    sua(f"{dk}/tsup.config.ts", '  external: ["electron"],\n',
+        '  external: ["electron", "cbor-extract"],\n'
+        '  // Trạm cảnh AI: mã Python của trạm đóng kèm thành chuỗi; thư viện Modal tìm ở nts-vendor (cài ngoài pnpm)\n'
+        '  loader: { ".py": "text" },\n'
+        '  esbuildOptions(o) {\n    o.nodePaths = [process.cwd() + "/nts-vendor/node_modules"];\n  },\n')
 print("XONG")

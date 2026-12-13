@@ -1,0 +1,8 @@
+{
+  "name": "nts-tram-vendor",
+  "private": true,
+  "description": "Thư viện riêng của Trạm cảnh AI (NTS Dựng Phim), cài ngoài pnpm để không đổi lockfile của OpenReel; tsup gói vào phần lõi.",
+  "dependencies": {
+    "modal": "0.12.0"
+  }
+}

@@ -28,11 +28,21 @@ BẢNG DỰNG (JSON):
 (dùng với fit, hold); fit = co giãn [ss, ee] cho vừa n; hold = hết nguồn thì giữ khung cuối; pp = xuôi rồi ngược;
 rev = phát ngược; crop = [tâm x, tâm y, phóng] (0..1); ai = cảnh tạo bằng AI (gắn nhãn).
 Kiểu chữ: tit-nho, tit-lon, tit-phu, chuong-so, chuong-ten, the, the-phu (vị trí, cỡ chữ đặt sẵn dưới đây).
+
+CẢNH AI TỪ TRẠM AI CỦA APP (13/12/2026): "tep": "ai:<mã cảnh>" lấy video app đã nhận vào kho cảnh
+(D:\\VIET NAM TIEU DIEM\\APP NTS DUNG PHIM\\canh-ai), bản đã chọn hoặc bản mới nhất. Cần thêm khóa
+"kho_canh_may": thư mục ở máy làm việc có bản sao các tệp canh-ai\\canh\\<mã>.json (chỉ cần JSON, không cần chép video:
+độ dài, cỡ khung, cỡ tệp đã ghi sẵn trong JSON). Đoạn "ai:" tự gắn nhãn AI dù không ghi "ai": true.
 """
 import json, os, subprocess, sys, time, uuid
 
 SCHEMA_VERSION = "1.2.0"
 READER_VERSION = "1.3.0"
+
+
+def ntpath_dir(p):
+    """Thư mục chứa của một đường dẫn Windows (D:\\a\\b.mp4 -> D:\\a)."""
+    return p.replace('/', '\\').rsplit('\\', 1)[0]
 
 
 def uid():
@@ -63,6 +73,19 @@ def do_tep(f):
                     channels=a.get('channels', 2) if a else 2, fileSize=st.st_size, hasVideo=bool(v), hasAudio=bool(a),
                     mtime=int(st.st_mtime * 1000))
     return _meta[f]
+
+
+def doc_canh_ai(kho, ma):
+    """Bản video sẽ dựng của cảnh <ma> trong kho cảnh AI của app (JSON do app ghi)."""
+    f = os.path.join(kho, 'canh', ma + '.json')
+    if not os.path.isfile(f):
+        f = os.path.join(kho, ma + '.json')
+    j = json.load(open(f, encoding='utf-8-sig'))
+    kq = j.get('ketQua') or []
+    k = next((x for x in kq if x.get('tep') == j.get('chon')), None) or (kq[-1] if kq else None)
+    if not k:
+        sys.exit('canh AI %s chua co video (trang thai %s)' % (ma, j.get('trangThai')))
+    return k
 
 
 def bien_doi(crop, w, h):
@@ -113,20 +136,34 @@ def main(vao, ra):
     now = int(time.time() * 1000)
     media = {}
 
+    kho_ai = B.get('kho_canh_may', '')
+
+    def do_nguon(rel):
+        """Số đo nguồn và đường dẫn trên ổ D: tệp vật liệu thường, hoặc cảnh AI 'ai:<mã>' trong kho cảnh của app."""
+        if rel.startswith('ai:'):
+            if not kho_ai:
+                sys.exit('bang dung dung "ai:" thi phai co "kho_canh_may"')
+            k = doc_canh_ai(kho_ai, rel[3:])
+            d_path = k['tep']
+            m = dict(duration=float(k['giay']), width=int(k['rong']), height=int(k['cao']), frameRate=float(k.get('fps') or 30),
+                     codec='h264', sampleRate=48000, channels=2, fileSize=int(k.get('byte') or 0), hasVideo=True,
+                     hasAudio=bool(k.get('coTieng')), mtime=int(k.get('sua') or 0))
+            return m, d_path, ntpath_dir(d_path)
+        return do_tep(os.path.join(goc_may, rel)), goc_d + '\\' + rel.replace('/', '\\'), os.path.dirname(rel).replace('/', '\\')
+
     def media_id(rel, kind):
         if rel in media:
             return media[rel]['id']
-        f = os.path.join(goc_may, rel)
-        m = do_tep(f)
+        m, d_path, thu = do_nguon(rel)
         mid = uid()
-        ten = os.path.basename(rel)
+        ten = d_path.replace('/', '\\').split('\\')[-1]
         media[rel] = {
             'id': mid, 'name': ten, 'type': kind, 'fileHandle': None, 'blob': None, 'thumbnailUrl': None,
             'waveformData': None,
             'metadata': {k: m[k] for k in ('duration', 'width', 'height', 'frameRate', 'codec', 'sampleRate',
                                             'channels', 'fileSize', 'hasVideo', 'hasAudio')},
             'sourceFile': {'name': ten, 'size': m['fileSize'], 'lastModified': m['mtime'],
-                           'path': goc_d + '\\' + rel.replace('/', '\\'), 'folder': os.path.dirname(rel).replace('/', '\\')},
+                           'path': d_path, 'folder': thu},
             'importedAt': now, 'isPlaceholder': True,
         }
         return mid
@@ -162,12 +199,12 @@ def main(vao, ra):
                 canh_bao.append('canh %s: doan %s qua ngan, bo' % (cn['so'], s['tep']))
                 continue
             rel = s['tep']
-            D = do_tep(os.path.join(goc_may, rel))['duration']
+            D = do_nguon(rel)[0]['duration']
             ss = float(s.get('ss', 0))
             ee = s.get('ee')
             sp = float(s.get('sp', 1.0))
             avail = (ee if ee else D) - ss
-            crop, ai, rev = s.get('crop'), bool(s.get('ai')), bool(s.get('rev'))
+            crop, ai, rev = s.get('crop'), bool(s.get('ai')) or rel.startswith('ai:'), bool(s.get('rev'))
             if s.get('fit'):
                 them_doan(rel, t, L, ss, avail / L, rev, crop, ai)
             elif s.get('pp'):
