@@ -261,7 +261,9 @@ def ghep(v, cau, thu):
 def nghe_do(cau, thu):
     try:
         from transformers import pipeline
-        asr = pipeline("automatic-speech-recognition", model="vinai/PhoWhisper-small", device=-1)
+        # PhoWhisper nay bi khoa (gated) tren Hugging Face: dung Whisper small cua OpenAI (mo), nghe tieng Viet
+        asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1,
+                       generate_kwargs={"language": "vietnamese", "task": "transcribe"})
         with open(os.path.join(RA, "do.txt"), "w") as g:
             for c in cau[:12]:
                 f = os.path.join(thu, c["id"] + ".wav")

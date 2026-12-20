@@ -174,6 +174,10 @@ export class TramGiong {
     if (ok) ghiJson(path.join(g, "xong", `${d.ten}.ket-qua.json`), tom);
     else fs.writeFileSync(path.join(g, "loi", `${d.ten}.loi.txt`), `${bayGio()} ${loi}\n`, "utf8");
     ghiJson(path.join(g, ok ? "da-lam" : "loi", `${d.ten}-${Date.now()}.json`), d.viec);
+    // bỏ bản tệp việc đã chuyển vào dang\ lúc gửi
+    for (const f of fs.readdirSync(path.join(g, "dang"))) {
+      if (f.startsWith(`${d.ten}-`) && f.endsWith(".json")) fs.rmSync(path.join(g, "dang", f), { force: true });
+    }
     fs.rmSync(tepDang(), { force: true });
     this.loiGanNhat = ok ? undefined : loi;
     ghiNhatKy(`Giọng: ${d.ten} ${ok ? "XONG" : "HỎNG"}: ${loi}`);
