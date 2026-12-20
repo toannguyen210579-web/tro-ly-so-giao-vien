@@ -10,6 +10,8 @@ import { TramKaggle } from "./tram-kaggle";
 import { docTien, TramModal } from "./tram-modal";
 import { quetTaiVe, thuMucTaiVe } from "./tram-tai-ve";
 import { TramZeroGpu } from "./tram-zerogpu";
+import { TramClaude, thuMucViec } from "./tram-claude";
+import { ViecApp } from "./viec";
 
 interface CaiDat {
   tamDung: TramId[];
@@ -17,11 +19,15 @@ interface CaiDat {
   anhSong?: "modal" | "may";
   /** Số cảnh tối đa mỗi lô Modal. */
   loModal?: number;
+  /** Claude tự soát video cảnh AI mới (mặc định bật khi có khóa). */
+  claudeTuSoat?: boolean;
 }
 
 export const modal = new TramModal();
 export const kaggle = new TramKaggle();
 export const zerogpu = new TramZeroGpu();
+export const claude = new TramClaude();
+export const viec = new ViecApp(claude, kaggle);
 
 const dang = new Set<TramId>();
 let lanHoiKaggle = 0;
@@ -73,7 +79,10 @@ export async function motLuot(): Promise<void> {
     await nhanPhieu().catch((e) => ghiNhatKy(`đọc phiếu lỗi: ${(e as Error).message}`));
     await quetTaiVe().catch((e) => ghiNhatKy(`quét tải về lỗi: ${(e as Error).message}`));
     await kaggle.nhanKaggleJson().catch(() => false);
+    await claude.nhanTepKhoa().catch(() => false);
     const cd = caiDat();
+    // Việc giao app (Claude, giọng, tải tư liệu) chạy nền, không giữ lượt điều phối
+    if (!viec.dangLam) void viec.motLuot(baoDoi, cd.claudeTuSoat !== false).catch((e) => ghiNhatKy(`Việc app lỗi: ${(e as Error).message}`));
     const dung = new Set(cd.tamDung);
 
     // Modal (Wan 2.2 A14B)
@@ -196,7 +205,20 @@ export async function anhChup(): Promise<AnhChup> {
       moTa: n ? `${n} cảnh chờ tải về (tên tệp có mã cảnh)` : "Tải video về thư mục Tải về, tên tệp có mã cảnh", dangChay: 0,
     });
   }
-  return { kho: khoGoc(), taiVe: thuMucTaiVe(), tram, canh: ds };
+  const claudeNoi = await claude.daNoi();
+  return {
+    kho: khoGoc(), taiVe: thuMucTaiVe(), tram, canh: ds,
+    troLy: {
+      claudeNoi,
+      claudeMoTa: claudeNoi ? claude.moTa() : "Chưa có khóa Claude API",
+      claudeLoi: claude.loiGanNhat,
+      giongMoTa: viec.giong.moTa(),
+      giongLoi: viec.giong.loiGanNhat,
+      viecCho: viec.demCho(),
+      thuMucViec: thuMucViec(),
+      tuSoat: cd.claudeTuSoat !== false,
+    },
+  };
 }
 
 /** Thêm cảnh từ giao diện (ghi thành phiếu để đi đúng một đường với xưởng). */

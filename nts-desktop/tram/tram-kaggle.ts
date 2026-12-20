@@ -83,7 +83,7 @@ export class TramKaggle {
   }
 
   /** Đầu mục Authorization: mã truy cập OAuth (làm mới khi gần hết hạn) hoặc khóa kaggle.json. */
-  private async xacThuc(): Promise<string> {
+  async xacThuc(): Promise<string> {
     const ks = getKeyStore();
     const refresh = await ks.get(KHOA_REFRESH);
     if (refresh) {
@@ -211,7 +211,7 @@ export class TramKaggle {
     return false;
   }
 
-  private async nguoiDung(): Promise<string> {
+  async nguoiDung(): Promise<string> {
     const t = this.trangThai();
     if (t.nguoiDung) return t.nguoiDung;
     await this.xacThuc();

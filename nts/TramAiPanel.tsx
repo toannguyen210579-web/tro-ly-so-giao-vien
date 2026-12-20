@@ -10,7 +10,7 @@ import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay
 import { NHAN_AI } from "./canh-ai";
 import {
   MOI_TRAM, TEN_TRAM, TEN_TRANG_THAI, TRAM_MAY, cauNoi, goiTram, tenTep, videoDung,
-  type AnhChup, type CanhAi, type TramId, type TrangThai, type TrangThaiTram,
+  type AnhChup, type CanhAi, type TramId, type TrangThai, type TrangThaiTram, type TroLy,
 } from "./tram-ai";
 
 const oNhap =
@@ -52,6 +52,57 @@ const TamGhep: React.FC<{ tep?: string }> = ({ tep }) => {
   }, [tep]);
   if (!tep) return null;
   return url ? <img src={url} alt="Tấm ghép 4 khung" className="block w-full rounded-[5px] border border-border" /> : <div className="h-16 rounded-[5px] bg-bg-3" />;
+};
+
+/** Trợ lý Claude (khóa API của tổ chức Console nối với gói Max), trạm giọng, thư mục việc giao app. */
+const OTroLy: React.FC<{ t: TroLy; lam: (f: () => Promise<unknown>) => void }> = ({ t, lam }) => {
+  const [khoa, setKhoa] = useState("");
+  const [bao, setBao] = useState("");
+  const luu = () =>
+    lam(async () => {
+      const kq = await goiTram<{ ok: boolean; loi?: string }>("claude-khoa", { khoa });
+      setKhoa("");
+      setBao(kq.ok ? "Đã lưu khóa, app bắt đầu dùng." : kq.loi ?? "Khóa không dùng được");
+    });
+  return (
+    <div className="rounded-[7px] border border-border p-1.5 space-y-1">
+      <div className="flex items-center gap-1.5">
+        <span className={`h-2 w-2 shrink-0 rounded-full ${t.claudeNoi ? "bg-emerald-400" : "bg-amber-400"}`} />
+        <span className="text-[11px] font-semibold text-fg">Trợ lý Claude (tín dụng API của gói Max)</span>
+        <span className="flex-1" />
+        {t.claudeNoi && (
+          <button type="button" className="text-[10px] text-fg-3 hover:underline" onClick={() => lam(() => goiTram("claude-ngat"))}>Xóa khóa</button>
+        )}
+      </div>
+      <span className="block text-[10px] text-fg-3">{t.claudeMoTa}</span>
+      {t.claudeLoi && <span className="block text-[10px] text-red-400">{t.claudeLoi}</span>}
+      {!t.claudeNoi && (
+        <>
+          <span className="block text-[10px] text-fg-3">
+            Nhận tín dụng: claude.ai → Cài đặt → Thanh toán → Tín dụng API, chọn tổ chức Console. Tạo khóa ở platform.claude.com → API Keys, dán vào đây.
+          </span>
+          <div className="flex gap-1.5">
+            <input type="password" autoComplete="off" className={oNhap} value={khoa} placeholder="sk-ant-..."
+              onChange={(e) => { const v = e.currentTarget.value; setKhoa(v); }} />
+            <Button type="button" className="h-8 px-3 text-[11px]" disabled={khoa.trim().length < 20} onClick={luu}>Lưu</Button>
+          </div>
+        </>
+      )}
+      {bao && <span className="block text-[10px] text-fg-2">{bao}</span>}
+      {t.claudeNoi && (
+        <label className="flex items-center gap-1.5 text-[10px] text-fg-2">
+          <input type="checkbox" checked={t.tuSoat} onChange={(e) => { const b = e.currentTarget.checked; lam(() => goiTram("claude-tu-soat", { bat: b })); }} />
+          Tự soát lịch sử mỗi video cảnh AI mới
+        </label>
+      )}
+      <span className="block text-[10px] text-fg-3">Giọng (VieNeu, Kokoro trên Kaggle CPU): {t.giongMoTa}</span>
+      {t.giongLoi && <span className="block text-[10px] text-red-400">{t.giongLoi}</span>}
+      <span className="block text-[10px] text-fg-3 break-all">
+        Thư mục việc ({t.viecCho} việc chờ): {t.thuMucViec}{" "}
+        <button type="button" className={nutNho} onClick={() => lam(() => goiTram("mo-viec"))}>Mở</button>
+      </span>
+    </div>
+  );
 };
 
 const DongTram: React.FC<{ t: TrangThaiTram; anhSongModal: boolean; lam: (f: () => Promise<unknown>) => void }> = ({ t, anhSongModal, lam }) => {
@@ -239,6 +290,7 @@ export const TramAiPanel: React.FC = () => {
         {moTram && (ac?.tram ?? []).filter((t) => (TRAM_MAY as readonly string[]).includes(t.id)).map((t) => (
           <DongTram key={t.id} t={t} anhSongModal={anhSongModal} lam={lam} />
         ))}
+        {moTram && ac?.troLy && <OTroLy t={ac.troLy} lam={lam} />}
         {moTram && ac && (
           <div className="rounded-[7px] border border-border p-1.5 space-y-1">
             <div className="flex items-center gap-1.5">
@@ -341,6 +393,12 @@ export const TramAiPanel: React.FC = () => {
                   <span className="block text-[10px] text-fg-3">
                     {tenTep(k.tep)} · {k.giay.toFixed(1)} giây · {k.rong}×{k.cao}
                   </span>
+                  {k.soat && (
+                    <span className={`block text-[10px] ${k.soat.dat ? "text-emerald-400" : "text-red-400"}`}>
+                      Claude soát: {k.soat.dat ? "ĐẠT" : "SAI"}
+                      {k.soat.dungDuocDenGiay != null ? ` · dùng được đến giây ${k.soat.dungDuocDenGiay}` : ""} · {k.soat.tomTat}
+                    </span>
+                  )}
                 </>
               )}
               {xem?.id === c.id && <video src={xem.url} controls autoPlay muted className="block w-full rounded-[5px] bg-black" />}

@@ -3,7 +3,8 @@
 import { BrowserWindow, dialog, ipcMain, shell } from "electron";
 import fs from "node:fs";
 import path from "node:path";
-import { anhChup, batDau, caiDat, dung, kaggle, luuCaiDat, modal, motLuot, themTuGiaoDien, zerogpu } from "./dieu-phoi";
+import { anhChup, batDau, caiDat, claude, dung, kaggle, luuCaiDat, modal, motLuot, themTuGiaoDien, zerogpu } from "./dieu-phoi";
+import { thuMucViec } from "./tram-claude";
 import { duongDan, ghiNhatKy, khiKhoDoi, khoGoc, tenAnToan } from "./kho";
 import { MOI_TRAM, type TramId } from "./kieu";
 
@@ -43,6 +44,23 @@ export function batDauTramAi(): void {
   khiKhoDoi(baoGiaoDien);
 
   ipcMain.handle("nts-tram:anh-chup", () => anhChup());
+  // Trợ lý Claude: người dùng dán khóa Claude API (tổ chức Console đã nối với gói Max) ngay trong app
+  ipcMain.handle("nts-tram:claude-khoa", async (_e, a: { khoa?: unknown }) => {
+    const kq = await claude.luuKhoa(String(a?.khoa ?? ""));
+    baoGiaoDien();
+    return kq;
+  });
+  ipcMain.handle("nts-tram:claude-ngat", async () => {
+    await claude.ngat();
+    baoGiaoDien();
+    return {};
+  });
+  ipcMain.handle("nts-tram:claude-tu-soat", (_e, a: { bat?: unknown }) => {
+    luuCaiDat({ ...caiDat(), claudeTuSoat: !!a?.bat });
+    baoGiaoDien();
+    return {};
+  });
+  ipcMain.handle("nts-tram:mo-viec", () => shell.openPath(thuMucViec()));
   ipcMain.handle("nts-tram:chay-ngay", async () => {
     await motLuot();
     return anhChup();

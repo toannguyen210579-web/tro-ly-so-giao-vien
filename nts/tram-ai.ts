@@ -41,6 +41,17 @@ export const MO_HINH_TRAM: Record<TramId, string> = {
  *  xong: có video; loi: hỏng hết các trạm; bo: bỏ. */
 export type TrangThai = "cho" | "dang" | "cho-tai" | "xong" | "loi" | "bo";
 
+/** Kết quả Claude soát lịch sử một video (6 khung trải đều). */
+export interface SoatClaude {
+  dat: boolean;
+  muc: Record<string, { dat?: boolean; ghi_chu?: string }>;
+  khungLoi: number[];
+  dungDuocDenGiay: number | null;
+  tomTat: string;
+  luc: string;
+  moHinh: string;
+}
+
 export interface KetQua {
   /** Đường dẫn đầy đủ của video trong kho. */
   tep: string;
@@ -61,6 +72,9 @@ export interface KetQua {
   /** Tên tệp gốc (tệp tải về) để khỏi nhận trùng. */
   nguon?: string;
   ghiChu?: string;
+  /** Claude soát (tự động khi có khóa Claude API). */
+  soat?: SoatClaude;
+  tamGhep6?: string;
 }
 
 export interface TuyChon {
@@ -123,15 +137,29 @@ export interface TrangThaiTram {
   loiGanNhat?: string;
 }
 
+/** Trợ lý Claude, trạm giọng, thư mục việc (20/12/2026). */
+export interface TroLy {
+  claudeNoi: boolean;
+  claudeMoTa: string;
+  claudeLoi?: string;
+  giongMoTa: string;
+  giongLoi?: string;
+  viecCho: number;
+  thuMucViec: string;
+  tuSoat: boolean;
+}
+
 export interface AnhChup {
   kho: string;
   taiVe: string[];
   tram: TrangThaiTram[];
   canh: CanhAi[];
+  troLy?: TroLy;
 }
 
 export type KenhTram =
-  | "anh-chup" | "chay-ngay" | "noi" | "ngat" | "tam-dung" | "anh-song-kieu" | "them" | "lenh" | "doc-tep" | "chon-tep" | "mo-kho" | "mo-link";
+  | "anh-chup" | "chay-ngay" | "noi" | "ngat" | "tam-dung" | "anh-song-kieu" | "them" | "lenh" | "doc-tep" | "chon-tep" | "mo-kho" | "mo-link"
+  | "claude-khoa" | "claude-ngat" | "claude-tu-soat" | "mo-viec";
 
 interface CauNoi {
   goi(kenh: KenhTram, du?: unknown): Promise<unknown>;
