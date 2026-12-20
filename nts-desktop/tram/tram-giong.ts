@@ -74,7 +74,7 @@ export class TramGiong {
     const cai =
       nn === "vi"
         ? "!pip install -q vieneu soundfile\n"
-        : "!apt-get -qq install -y espeak-ng > /dev/null 2>&1 || true\n!pip install -q kokoro soundfile 'misaki[en]'\n";
+        : "!apt-get -qq install -y espeak-ng > /dev/null 2>&1 || true\n!pip install -q soundfile\n!pip install -q --ignore-requires-python kokoro 'misaki[en]' || true\n";
     const ma =
       "import os\n" +
       "os.makedirs('/kaggle/working', exist_ok=True)\n" +
@@ -143,7 +143,16 @@ export class TramGiong {
       }
       trang = o.nextPageToken || undefined;
     } while (trang);
-    const ok = da.includes("giong_full.wav") && da.includes("canh_thoi_gian.json");
+    // đạt khi có giọng đầy đủ và mốc cảnh không rỗng; câu hỏng (nếu có) ghi vào ghi chú
+    let soCanh = 0;
+    let hongCau: string[] = [];
+    try {
+      soCanh = (JSON.parse(fs.readFileSync(path.join(dich, "canh_thoi_gian.json"), "utf8")) as unknown[]).length;
+      hongCau = (JSON.parse(fs.readFileSync(path.join(dich, "tom_tat.json"), "utf8")) as { hong?: string[] }).hong ?? [];
+    } catch {
+      // thiếu tệp: coi như hỏng
+    }
+    const ok = da.includes("giong_full.wav") && soCanh > 0;
     if (ok && typeof d.viec.ra === "string") {
       try {
         fs.mkdirSync(d.viec.ra, { recursive: true });
@@ -152,7 +161,10 @@ export class TramGiong {
         ghiNhatKy(`Giọng: chép sang ${d.viec.ra} lỗi: ${(e as Error).message}`);
       }
     }
-    this.ketThuc(d, ok, ok ? `xong, ${da.length} tệp ở viec\\xong\\${d.ten}\\` : `Kaggle ${st}${s.failureMessage ? `: ${s.failureMessage}` : ""}, không có giọng (tệp tải được: ${da.join(", ") || "không"})`, da);
+    const ghiChu = ok
+      ? `xong, ${soCanh} cảnh, ${da.length} tệp ở viec\\xong\\${d.ten}\\${hongCau.length ? `; ${hongCau.length} câu hỏng: ${hongCau.slice(0, 8).join(", ")}` : ""}`
+      : `Kaggle ${st}${s.failureMessage ? `: ${s.failureMessage}` : ""}, không ra giọng (xem log_giong.txt ở viec\\xong\\${d.ten}\\; tệp tải được: ${da.join(", ") || "không"})`;
+    this.ketThuc(d, ok, ghiChu, da);
     return true;
   }
 

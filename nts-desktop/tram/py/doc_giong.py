@@ -89,6 +89,11 @@ class DocViet:
 
     def ten_giong(self, ten):
         for v in self.ds or []:
+            if isinstance(v, (list, tuple)):
+                # ban moi tra (nhan hien thi, ma giong), vd ('⭐ Thiện Minh — Nam · Bắc · ...', 'Thiện Minh')
+                if any(ten in str(x) for x in v):
+                    return v[-1]
+                continue
             s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
             if ten in s:
                 if isinstance(v, str):
@@ -105,12 +110,34 @@ class DocViet:
 
 
 class DocAnh:
+    """Kokoro-82M v1.0: goi kokoro (misaki, giong may xuong dang dung); Kaggle Python moi qua ma goi tu choi thi dung kokoro-onnx."""
+    ONNX = [("kokoro-v1.0.onnx", "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"),
+            ("voices-v1.0.bin", "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin")]
+
     def __init__(self):
-        from kokoro import KPipeline
-        self.p = KPipeline(lang_code="a")
-        ghi("Kokoro san sang")
+        try:
+            from kokoro import KPipeline
+            self.p = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+            self.k = None
+            ghi("Kokoro (goi kokoro) san sang")
+        except Exception:
+            ghi("goi kokoro khong dung duoc, chuyen kokoro-onnx:", traceback.format_exc()[-300:])
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kokoro-onnx"], check=True)
+            import urllib.request
+            for ten, url in self.ONNX:
+                f = os.path.join(W, ten)
+                if not os.path.exists(f):
+                    urllib.request.urlretrieve(url, f)
+            from kokoro_onnx import Kokoro
+            self.k = Kokoro(os.path.join(W, self.ONNX[0][0]), os.path.join(W, self.ONNX[1][0]))
+            self.p = None
+            ghi("Kokoro (kokoro-onnx) san sang")
 
     def doc(self, text, giong, f):
+        if self.k is not None:
+            mau, sr = self.k.create(text, voice=giong or "am_michael", speed=1.0, lang="en-us")
+            sf.write(f, np.asarray(mau, dtype=np.float32), sr)
+            return
         phan = [np.asarray(a, dtype=np.float32) for _, _, a in self.p(text, voice=giong or "am_michael", speed=1.0)]
         if not phan:
             raise RuntimeError("Kokoro khong ra am thanh")
