@@ -8,6 +8,7 @@
 // Chỉ nhận dự án "đơn giản" (một rãnh hình, không hiệu ứng, không chuyển cảnh, không khung khóa) như tệp bảng dựng của xưởng
 // tạo ra; dự án khác trả lý do để app xuất theo cách cũ qua trình dựng.
 import { spawn, type ChildProcess } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -370,6 +371,8 @@ export interface XuatNhanhVao {
   khiTienDo?: (f: number) => void;
   xemTruoc720?: boolean;
   songSong?: number;
+  /** Phim lớn hơn ngưỡng này (MB) thì cắt thêm thành phần để máy làm việc lấy về được (mặc định 390). 0 = không cắt. */
+  chiaPhanTrenMB?: number;
   ghiNhatKy?: (dong: string) => void;
 }
 
@@ -512,6 +515,86 @@ function chay(ffmpeg: string, args: string[], cwd: string, signal: AbortSignal |
   });
 }
 
+/** Cỡ mỗi phần khi cắt phim lớn (240 MB: mỗi lượt lấy tệp 500 MB lấy được 2 phần). */
+export const CO_PHAN = 240 * 1024 * 1024;
+
+/**
+ * Cắt phim thành các phần p000, p001... trong thư mục "<tên>.phan" cạnh phim, kèm phan.txt (tên phim, số byte, SHA-256 cả phim,
+ * cỡ từng phần) để máy làm việc lấy từng phần rồi ghép lại (cat p* > phim.mp4) và kiểm mã băm.
+ * Thư mục phần tự xóa khi có tệp da-lay.txt trong đó hoặc sau 3 ngày (donPhanCu).
+ */
+export async function chiaPhan(tep: string, co = CO_PHAN): Promise<{ thuMuc: string; soPhan: number }> {
+  const thuMuc = tep.replace(/\.mp4$/i, "") + ".phan";
+  await fs.promises.rm(thuMuc, { recursive: true, force: true });
+  await fs.promises.mkdir(thuMuc, { recursive: true });
+  const bam = createHash("sha256");
+  const coPhan: number[] = [];
+  const fd = await fs.promises.open(tep, "r");
+  try {
+    const buf = Buffer.allocUnsafe(8 * 1024 * 1024);
+    let so = 0;
+    let dang: fs.promises.FileHandle | null = null;
+    let daGhi = 0;
+    for (;;) {
+      const { bytesRead } = await fd.read(buf, 0, buf.length, null);
+      if (!bytesRead) break;
+      let o = 0;
+      while (o < bytesRead) {
+        if (!dang || daGhi >= co) {
+          if (dang) { await dang.close(); coPhan.push(daGhi); }
+          dang = await fs.promises.open(path.join(thuMuc, `p${String(so++).padStart(3, "0")}`), "w");
+          daGhi = 0;
+        }
+        const n = Math.min(bytesRead - o, co - daGhi);
+        const manh = buf.subarray(o, o + n);
+        await dang.write(manh);
+        bam.update(manh);
+        daGhi += n;
+        o += n;
+      }
+    }
+    if (dang) { await dang.close(); coPhan.push(daGhi); }
+  } finally {
+    await fd.close();
+  }
+  const tong = coPhan.reduce((a, b) => a + b, 0);
+  await fs.promises.writeFile(path.join(thuMuc, "phan.txt"), [
+    `phim: ${path.basename(tep)}`,
+    `byte: ${tong}`,
+    `sha256: ${bam.digest("hex")}`,
+    ...coPhan.map((b, i) => `p${String(i).padStart(3, "0")}: ${b}`),
+    "Ghép: cat p[0-9][0-9][0-9] > phim.mp4 rồi so sha256. Lấy xong thì tạo tệp da-lay.txt trong thư mục này, app tự xóa thư mục.",
+    "",
+  ].join("\n"), "utf8");
+  return { thuMuc, soPhan: coPhan.length };
+}
+
+/** Xóa thư mục phần đã lấy (có da-lay.txt) hoặc cũ hơn 3 ngày trong thư mục ra. */
+export async function donPhanCu(thuMucRa: string, ngay = 3): Promise<string[]> {
+  const daXoa: string[] = [];
+  let ds: fs.Dirent[] = [];
+  try {
+    ds = await fs.promises.readdir(thuMucRa, { withFileTypes: true });
+  } catch {
+    return daXoa;
+  }
+  for (const d of ds) {
+    if (!d.isDirectory() || !d.name.endsWith(".phan")) continue;
+    const p = path.join(thuMucRa, d.name);
+    try {
+      const daLay = fs.existsSync(path.join(p, "da-lay.txt"));
+      const cu = Date.now() - (await fs.promises.stat(p)).mtimeMs > ngay * 86400e3;
+      if (daLay || cu) {
+        await fs.promises.rm(p, { recursive: true, force: true });
+        daXoa.push(d.name);
+      }
+    } catch {
+      // bỏ qua thư mục đang bận
+    }
+  }
+  return daXoa;
+}
+
 function tenKhongTrung(thuMuc: string, ten: string, duoi: string): string {
   let p = path.join(thuMuc, `${ten}.${duoi}`);
   for (let i = 2; fs.existsSync(p); i++) p = path.join(thuMuc, `${ten}-${i}.${duoi}`);
@@ -649,9 +732,18 @@ export async function xuatNhanh(v: XuatNhanhVao): Promise<{ tepRa: string; tepXe
       await fs.promises.rename(path.join(tam, "xem.mp4"), xem);
       tepXem = xem;
     }
+    // 6. phim lớn: cắt thêm thành phần (công cụ chuyển tệp sang máy làm việc chỉ nhận tệp dưới 400 MB)
+    let ghiChuPhan = "";
+    const nguong = v.chiaPhanTrenMB ?? 390;
+    if (nguong > 0 && (await fs.promises.stat(tepRa)).size > nguong * 1e6) {
+      buoc = "cắt phần để chuyển";
+      ghiTienDo();
+      const p = await chiaPhan(tepRa);
+      ghiChuPhan = `; phần để chuyển: ${path.basename(p.thuMuc)}\\ (${p.soPhan} phần)`;
+    }
     phanSau = 1;
     const giay = (Date.now() - batDau) / 1000;
-    ghiTienDo(`XONG lúc ${gioVN(Date.now())}, mất ${(giay / 60).toFixed(1)} phút. Phim: ${path.basename(tepRa)}${tepXem ? `; bản xem: ${path.basename(tepXem)}` : ""}`);
+    ghiTienDo(`XONG lúc ${gioVN(Date.now())}, mất ${(giay / 60).toFixed(1)} phút. Phim: ${path.basename(tepRa)}${tepXem ? `; bản xem: ${path.basename(tepXem)}` : ""}${ghiChuPhan}`);
     v.ghiNhatKy?.(`xuất nhanh xong ${path.basename(tepRa)} trong ${(giay / 60).toFixed(1)} phút`);
     return { tepRa, tepXem, giay };
   } catch (e) {

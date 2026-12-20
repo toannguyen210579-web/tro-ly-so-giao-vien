@@ -45,6 +45,9 @@ CHÚ THÍCH TƯ LIỆU, MÀU (20/12/2026, cho bảng dựng nhịp nhanh như du
   để không che chữ bản đồ (như kiểu SubLow của dung_may.py).
 - Nguồn là ảnh (.jpg, .png, .webp) thì để ảnh tĩnh (app tự giữ đủ giây), không cần đổi ra video trước.
 - Khóa lạ trong bảng, cảnh, đoạn: công cụ in CANH BAO để biết bảng có thứ app chưa dựng (không âm thầm bỏ qua).
+
+ĐƯA VẬT LIỆU LÊN Ổ D (20/12/2026): sau khi có .oreel, chạy gom_vat_lieu_len_d.py (cùng thư mục) để gom các tệp vật liệu
+cần chép (video lớn chỉ cắt khúc dùng, mỗi tệp dưới 24 MB) và lập danh sách lượt chép device_commit_files.
 """
 import json, os, subprocess, sys, time, uuid
 

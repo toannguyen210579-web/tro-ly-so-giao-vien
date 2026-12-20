@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { resolveFfmpegPath } from "../sidecar/ffmpeg-path";
-import { kiemTra, xuatNhanh, type PhongChu } from "./loi";
+import { donPhanCu, kiemTra, xuatNhanh, type PhongChu } from "./loi";
 import interRegular from "./phong/Inter-Regular.ttf";
 import interBold from "./phong/Inter-Bold.ttf";
 
@@ -43,6 +43,8 @@ export async function thuXuatNhanh(v: ThuXuatNhanhVao): Promise<string | null> {
     }
     return null;
   }
+  const daDon = await donPhanCu(v.thuMucRa);
+  if (daDon.length) console.log(`[nts-xuat-nhanh] đã xóa thư mục phần đã lấy hoặc cũ: ${daDon.join(", ")}`);
   console.log(`[nts-xuat-nhanh] ${ten}: xuất nhanh ${kt.ke.tongKhung} khung, ${kt.ke.manh.length} mảnh`);
   const kq = await xuatNhanh({
     ffmpeg: resolveFfmpegPath(),
