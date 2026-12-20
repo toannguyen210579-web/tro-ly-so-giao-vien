@@ -132,12 +132,12 @@ KIEU_CHU = {
     'nhan-ai': (30, 'normal', '#FFFFFF', 0.86, 0.06, 'center'),  # 12/12: chữ to hơn, nền tối mờ để đọc được trên hình sáng
     # 20/12: chú thích tư liệu góc trên trái như phim xưởng dựng bằng dung_may2.py (Pompeii 17/12)
     'chu-thich': (22, 'bold', '#FFFFFF', 0.025, 0.051, 'left'),
-    'nguon': (16, 'normal', '#DCDCDC', 0.025, 0.098, 'left'),
+    'nguon': (18, 'normal', '#E6E6E6', 0.025, 0.098, 'left'),
 }
 HOP_CHU = {  # nền tối mờ sau chữ
     'nhan-ai': {'color': 'rgba(0,0,0,0.55)', 'paddingX': 14, 'paddingY': 6, 'radius': 6},
-    'chu-thich': {'color': 'rgba(0,0,0,0.5)', 'paddingX': 10, 'paddingY': 9, 'radius': 2},
-    'nguon': {'color': 'rgba(0,0,0,0.5)', 'paddingX': 8, 'paddingY': 7, 'radius': 2},
+    'chu-thich': {'color': 'rgba(0,0,0,0.6)', 'paddingX': 10, 'paddingY': 9, 'radius': 2},
+    'nguon': {'color': 'rgba(0,0,0,0.6)', 'paddingX': 8, 'paddingY': 7, 'radius': 2},
 }
 
 
