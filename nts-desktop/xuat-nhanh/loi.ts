@@ -33,6 +33,7 @@ interface Hinh {
   nguoc: boolean;
   sw: number; sh: number; ox: number; oy: number; // khung nguồn sau co giãn và vị trí trên khung phim
   het: boolean; // nằm hẳn ngoài khung → đen
+  mau: string[]; // lọc màu (hiệu ứng contrast, saturation, sharpen của đoạn), áp trước khi đặt vào khung
 }
 interface Manh {
   f0: number;
@@ -129,6 +130,25 @@ const doTrong = (css: unknown): number => {
   return typeof css === "string" && css ? 1 : 0;
 };
 
+/** Hiệu ứng màu của đoạn hình (OpenReel: contrast, saturation là hệ số, mặc định 1; sharpen là mức) → lọc ffmpeg.
+ * 20/12/2026: bảng dựng xưởng "mau" {"tuong_phan", "bao_hoa", "net"} như dung_may2.py (eq + unsharp). Hiệu ứng khác: trả lý do. */
+export function locMau(effects: unknown): string[] | string {
+  if (!Array.isArray(effects) || !effects.length) return [];
+  let tp = 1, bh = 1, net = 0;
+  for (const e of effects as unknown[]) {
+    if (!laObj(e) || e.enabled === false) continue;
+    const pr = laObj(e.params) ? e.params : {};
+    if (e.type === "contrast") tp *= so(pr.value, 1);
+    else if (e.type === "saturation") bh *= so(pr.value, 1);
+    else if (e.type === "sharpen") net += so(pr.amount, 0);
+    else return `đoạn hình có hiệu ứng "${String(e.type)}" (xuất nhanh mới làm contrast, saturation, sharpen)`;
+  }
+  const ra: string[] = [];
+  if (Math.abs(tp - 1) > 1e-4 || Math.abs(bh - 1) > 1e-4) ra.push(`eq=contrast=${tp.toFixed(4)}:saturation=${bh.toFixed(4)}`);
+  if (net > 1e-4) ra.push(`unsharp=5:5:${Math.min(net, 3).toFixed(3)}:5:5:0`);
+  return ra;
+}
+
 /** Cỡ chữ CSS (px) → cỡ chữ ASS: libass lấy cỡ = cao chữ trên + dưới (Inter ≈ 1,21 em). */
 const CO_ASS = 1.21;
 
@@ -214,6 +234,8 @@ export function kiemTra(duLieu: unknown, kiemTep = true): KetQuaKiemTra {
     if (so(an.x, 0.5) !== 0.5 || so(an.y, 0.5) !== 0.5) return sai("đoạn hình đổi tâm xoay");
     const n = nguon(c.mediaId);
     if (typeof n === "string") return sai(n);
+    const mau = locMau(c.effects);
+    if (typeof mau === "string") return sai(mau);
     const t0 = so(c.startTime), dai = so(c.duration);
     if (!(dai > 0)) continue;
     let f0 = Math.round(t0 * FPS);
@@ -238,7 +260,7 @@ export function kiemTra(duLieu: unknown, kiemTep = true): KetQuaKiemTra {
     const sw = chan(fw * so(sc.x, 1)), sh = chan(fh * so(sc.y, 1));
     const ox = Math.round(W / 2 + so(vt.x) - sw / 2), oy = Math.round(H / 2 + so(vt.y) - sh / 2);
     const het = ox >= W || oy >= H || ox + sw <= 0 || oy + sh <= 0;
-    manh.push({ f0, f1, hinh: { duongDan: n.duongDan, laAnh: n.laAnh, ss, srcLen, toc: srcLen / dai, nguoc: c.reversed === true, sw, sh, ox, oy, het } });
+    manh.push({ f0, f1, hinh: { duongDan: n.duongDan, laAnh: n.laAnh, ss, srcLen, toc: srcLen / dai, nguoc: c.reversed === true, sw, sh, ox, oy, het, mau } });
     fCuoi = f1;
   }
   let tong = so(tl.duration);
@@ -280,7 +302,8 @@ export function kiemTra(duLieu: unknown, kiemTep = true): KetQuaKiemTra {
     if ((l = khoaLa(s, KHOA_KIEU_CHU, "kiểu chữ"))) return sai(l);
     if (s.fontFamily && !/^inter$/i.test(String(s.fontFamily))) return sai(`chữ dùng phông "${String(s.fontFamily)}" (xuất nhanh mới có Inter)`);
     if (s.fontStyle && s.fontStyle !== "normal") return sai("chữ nghiêng");
-    if (s.textAlign && s.textAlign !== "center") return sai("chữ căn trái hoặc phải");
+    const canhChu = String(s.textAlign ?? "center");
+    if (!["center", "left", "right"].includes(canhChu)) return sai(`chữ căn "${canhChu}"`);
     const bd = laObj(x.transform) ? x.transform : {};
     if ((l = khoaLa(bd, KHOA_BIEN_DOI, "biến đổi chữ"))) return sai(l);
     const sc = laObj(bd.scale) ? bd.scale : { x: 1, y: 1 };
@@ -295,8 +318,10 @@ export function kiemTra(duLieu: unknown, kiemTep = true): KetQuaKiemTra {
       hop, mauHop: hop ? mauAss((s.backgroundBox as Obj).color, "&H73000000") : "&H00000000",
       bong: 0, mauBong: "&H96000000", canh: 5, le: 0, leDoc: 0,
     });
+    // như trình dựng (title-engine.ts): vị trí là điểm neo; căn trái thì chữ bắt đầu từ đó, căn phải thì kết thúc ở đó
     const px = Math.round(so(vt.x, 0.5) * W), py = Math.round(so(vt.y, 0.5) * H);
-    dong.push({ t0, t1, kieu: ten, chu: `{\\an5\\pos(${px},${py})}${thoatAss(x.text)}`, lop: hop ? 2 : 1 });
+    const an = canhChu === "left" ? 4 : canhChu === "right" ? 6 : 5;
+    dong.push({ t0, t1, kieu: ten, chu: `{\\an${an}\\pos(${px},${py})}${thoatAss(x.text)}`, lop: hop ? 2 : 1 });
   }
   for (const x of (Array.isArray(tl.subtitles) ? tl.subtitles : []) as unknown[]) {
     if (!laObj(x) || typeof x.text !== "string" || !x.text.trim()) continue;
@@ -390,7 +415,7 @@ export function lenhKhuc(ke: KeHoach, k: Khuc, tepAss: string | null, tepRa: str
       loc.push(`color=c=black:s=${W}x${H}:r=${FPS},trim=end_frame=${N},setsar=1,setpts=PTS-STARTPTS[s${j}]`);
       return;
     }
-    const hinhHoc: string[] = [`scale=${h.sw}:${h.sh}:flags=bicubic`];
+    const hinhHoc: string[] = [`scale=${h.sw}:${h.sh}:flags=bicubic`, ...h.mau];
     if (!(h.sw === W && h.sh === H && h.ox === 0 && h.oy === 0)) {
       const x0 = Math.max(0, -h.ox), y0 = Math.max(0, -h.oy);
       const x1 = Math.min(h.sw, W - h.ox), y1 = Math.min(h.sh, H - h.oy);

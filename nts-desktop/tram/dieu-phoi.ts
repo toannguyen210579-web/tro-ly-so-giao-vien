@@ -113,6 +113,8 @@ export async function motLuot(): Promise<void> {
       }
     }
 
+    // Kaggle: lô kẹt quá 48 giờ thì bỏ (kể cả khi mất đăng nhập, không hỏi được nữa)
+    if (!dang.has("kaggle")) kaggle.boLoQuaHan(baoDoi);
     // Kaggle: gửi lô khi rảnh; hỏi trạng thái 10 phút một lần
     if (!dung.has("kaggle") && !dang.has("kaggle") && (await kaggle.daNoi())) {
       if (kaggle.dangCoLo()) {

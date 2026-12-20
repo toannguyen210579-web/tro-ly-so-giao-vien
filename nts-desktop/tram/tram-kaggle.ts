@@ -224,6 +224,27 @@ export class TramKaggle {
     return !!this.trangThai().lo;
   }
 
+  /** 20/12/2026: lô gửi 13/12 nằm "xếp hàng" mãi (app thôi hỏi từ 16/12, không ai biết). Lô chưa chạy (QUEUED hoặc chưa
+   * hỏi được) quá 48 giờ từ lúc gửi thì coi là hỏng: bỏ lô, cảnh chuyển trạm dự phòng (không có thì "hỏng"), ghi nhật ký.
+   * Lô đang RUNNING thì để yên (Kaggle tự tắt phiên sau 12 giờ, lần hỏi sau sẽ thấy ERROR hoặc COMPLETE). */
+  boLoQuaHan(baoDoi: () => void, gioToiDa = 48): boolean {
+    const t = this.trangThai();
+    const lo = t.lo;
+    if (!lo) return false;
+    const gio = (Date.now() - Date.parse(lo.gui)) / 3600e3;
+    const tt = (lo.trangThai ?? "QUEUED").toUpperCase();
+    if (!(gio > gioToiDa) || tt.includes("RUNNING")) return false;
+    for (const id of lo.ids) {
+      const c = layCanh(id);
+      if (c && c.trangThai === "dang") chuyenDuPhong(c, `Kaggle lô ${lo.lo} ${tt.toLowerCase()} quá ${gioToiDa} giờ, bỏ lô`);
+    }
+    ghiNhatKy(`Kaggle: bỏ lô ${lo.lo} (${lo.ids.length} cảnh) vì ${tt.toLowerCase()} ${gio.toFixed(0)} giờ từ lúc gửi, lần hỏi cuối ${lo.lanHoi ?? "chưa có"}`);
+    delete t.lo;
+    this.luuTT(t);
+    baoDoi();
+    return true;
+  }
+
   moTaLo(): string {
     const lo = this.trangThai().lo;
     if (!lo) return "";
