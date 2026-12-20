@@ -1,14 +1,18 @@
 // Thư mục việc giao app (20/12/2026): D:\VIET NAM TIEU DIEM\APP NTS DUNG PHIM\viec\. Xưởng thả tệp <tên>.json, app làm
 // rồi ghi kết quả vào viec\xong\<tên>.ket-qua.json (lỗi: viec\loi\<tên>.loi.txt), tệp việc chuyển sang da-lam\ hoặc loi\.
-// Các loại: soat-canh, dich, cau-lenh, tu-do (Claude API); giong (VieNeu, Kokoro trên Kaggle CPU); tai (tải tư liệu về ổ D).
+// Các loại: soat-canh, dich, cau-lenh, tu-do (Claude API); giong (VieNeu, Kokoro trên Kaggle CPU); tai (tải tư liệu về ổ D);
+// to-mau (tô màu ảnh, phim đen trắng trên Kaggle CPU); dung (đổi bảng dựng thành .oreel rồi tự xuất); ban-do (vẽ bản đồ động ra MP4).
 // Việc nào chưa đủ điều kiện (chưa có khóa Claude, chưa nối Kaggle, đang đọc giọng việc khác) thì nằm chờ, không bỏ.
 // Mã riêng của Nguyen Toan Studio.
 import { net } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { bayGio, ghiJson, ghiNhatKy } from "./kho";
+import { viecBanDo } from "./ban-do";
+import { viecDung } from "./bang-dung";
 import { thuMucViec, VIEC_CLAUDE, type TramClaude, docTienClaude } from "./tram-claude";
 import { TramGiong } from "./tram-giong";
+import { TramToMau } from "./tram-to-mau";
 import type { TramKaggle } from "./tram-kaggle";
 
 const ngu = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -75,9 +79,11 @@ async function tai(v: Record<string, unknown>): Promise<Record<string, unknown>>
 
 export class ViecApp {
   readonly giong: TramGiong;
+  readonly toMau: TramToMau;
   dangLam = false;
   constructor(private claude: TramClaude, private kaggle: TramKaggle) {
     this.giong = new TramGiong(kaggle);
+    this.toMau = new TramToMau(kaggle);
   }
 
   /** Số việc đang chờ trong thư mục (cho giao diện). */
@@ -98,6 +104,12 @@ export class ViecApp {
         await this.giong.hoi().catch((e) => {
           this.giong.loiGanNhat = (e as Error).message;
           ghiNhatKy(`Giọng: hỏi Kaggle lỗi: ${(e as Error).message}`);
+        });
+      }
+      if (this.toMau.dang() && (await this.kaggle.daNoi())) {
+        await this.toMau.hoi().catch((e) => {
+          this.toMau.loiGanNhat = (e as Error).message;
+          ghiNhatKy(`Tô màu: hỏi Kaggle lỗi: ${(e as Error).message}`);
         });
       }
       const g = thuMucViec();
@@ -151,6 +163,44 @@ export class ViecApp {
             this.giong.loiGanNhat = (e as Error).message;
             ghiNhatKy(`Giọng: gửi ${f} lỗi (thử lại lượt sau): ${(e as Error).message}`);
           }
+        } else if (loai === "to-mau") {
+          const sai = TramToMau.kiem(v);
+          if (sai) {
+            hong(tep, ten, sai);
+            continue;
+          }
+          if (this.toMau.dang() || !this.toMau.nenGui(ten) || !(await this.kaggle.daNoi())) continue; // mỗi lần tô một việc
+          try {
+            await this.toMau.gui(ten, v);
+            chuyen(tep, "dang", ten);
+          } catch (e) {
+            const m = (e as Error).message;
+            this.toMau.loiGanNhat = m;
+            // tệp sai (không thấy, quá lớn, loại lạ) hoặc lỗi 3 lần thì bỏ việc; lỗi mạng, Kaggle thì 15 phút sau thử lại
+            const lan = this.toMau.ghiLoiGui(ten);
+            if (lan >= 3 || /không thấy tệp|quá lớn|chưa tô được|tải http/i.test(m)) hong(tep, ten, m);
+            else ghiNhatKy(`Tô màu: gửi ${f} lỗi lần ${lan} (15 phút sau thử lại): ${m}`);
+          }
+        } else if (loai === "dung") {
+          try {
+            ghiNhatKy(`Bảng dựng: bắt đầu ${f}`);
+            const ra = await viecDung(v);
+            ghiJson(path.join(g, "xong", `${ten}.ket-qua.json`), { viec: f, loai, xong: bayGio(), ...ra });
+            chuyen(tep, "da-lam", ten);
+            ghiNhatKy(`Bảng dựng: ${f} đã thành ${ra.oreel} (${ra.giay} giây, ${ra.canh_bao.length} cảnh báo)${ra.mp4 ? `, app tự xuất ra ${ra.mp4}` : ""}`);
+          } catch (e) {
+            hong(tep, ten, (e as Error).message);
+          }
+        } else if (loai === "ban-do") {
+          try {
+            ghiNhatKy(`Bản đồ: bắt đầu vẽ ${f}`);
+            const ra = await viecBanDo(ten, v);
+            ghiJson(path.join(g, "xong", `${ten}.ket-qua.json`), { viec: f, loai, xong: bayGio(), ...ra });
+            chuyen(tep, "da-lam", ten);
+            ghiNhatKy(`Bản đồ: xong ${f} -> ${String(ra.ra)} (${String(ra.giay)} giây, ${String(ra.giay_lam)} giây vẽ)`);
+          } catch (e) {
+            hong(tep, ten, (e as Error).message);
+          }
         } else if (loai === "tai") {
           try {
             ghiNhatKy(`Tải tư liệu: bắt đầu ${f}`);
@@ -162,7 +212,7 @@ export class ViecApp {
             hong(tep, ten, (e as Error).message);
           }
         } else {
-          hong(tep, ten, `loại việc lạ "${loai}" (có: ${[...VIEC_CLAUDE, "giong", "tai"].join(", ")})`);
+          hong(tep, ten, `loại việc lạ "${loai}" (có: ${[...VIEC_CLAUDE, "giong", "to-mau", "dung", "ban-do", "tai"].join(", ")})`);
         }
         baoDoi();
       }

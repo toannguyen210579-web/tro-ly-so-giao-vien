@@ -197,7 +197,8 @@ if (UP / dk).is_dir():
     pl = UP / dk / "src/preload/index.ts"
     pl.write_text(pl.read_text(encoding="utf-8") + '''
 // Trạm cảnh AI của NTS Dựng Phim (mã riêng Nguyen Toan Studio): thẻ "Trạm AI" gọi phần lõi qua các kênh nts-tram:*.
-const NTS_TRAM_KENH = ["anh-chup", "chay-ngay", "noi", "ngat", "tam-dung", "anh-song-kieu", "them", "lenh", "doc-tep", "chon-tep", "mo-kho", "mo-link"];
+const NTS_TRAM_KENH = ["anh-chup", "chay-ngay", "noi", "ngat", "tam-dung", "anh-song-kieu", "them", "lenh", "doc-tep", "chon-tep", "mo-kho", "mo-link",
+  "claude-khoa", "claude-ngat", "claude-tu-soat", "mo-viec"];
 contextBridge.exposeInMainWorld("ntsTram", {
   goi: (kenh: string, du?: unknown) => {
     if (!NTS_TRAM_KENH.includes(kenh)) return Promise.reject(new Error("kênh lạ"));
@@ -209,8 +210,23 @@ contextBridge.exposeInMainWorld("ntsTram", {
     return () => ipcRenderer.removeListener("nts-tram:doi", h);
   },
 });
+// Máy vẽ bản đồ ẩn (20/12/2026): cửa sổ ẩn #/nts-ban-do lấy việc, báo tiến độ, trả tệp MP4 cho phần lõi.
+contextBridge.exposeInMainWorld("ntsBanDo", {
+  lay: () => ipcRenderer.invoke("nts-ban-do:lay"),
+  tienDo: (khung: number, tong: number) => ipcRenderer.send("nts-ban-do:tien-do", khung, tong),
+  xong: (du: Uint8Array) => ipcRenderer.invoke("nts-ban-do:xong", du),
+  loi: (chu: string) => ipcRenderer.invoke("nts-ban-do:loi", chu),
+});
 ''', encoding="utf-8")
-    print("đã thêm cầu nối ntsTram vào preload")
+    print("đã thêm cầu nối ntsTram, ntsBanDo vào preload")
+    # Cửa sổ ẩn #/nts-ban-do: chỉ chạy máy vẽ bản đồ (nts/may-ve-ban-do.ts), không dựng trình dựng
+    sua(f"{web}/src/main.tsx", "async function renderApplication(): Promise<void> {\n",
+        "async function renderApplication(): Promise<void> {\n"
+        "  // NTS Dựng Phim: cửa sổ ẩn vẽ bản đồ động cho việc \"ban-do\" của thư mục viec (mã riêng Nguyen Toan Studio)\n"
+        "  if (isDesktop && window.location.hash.startsWith(\"#/nts-ban-do\")) {\n"
+        "    void import(\"./nts/may-ve-ban-do\").then((m) => m.chayMayVeBanDo());\n"
+        "    return;\n"
+        "  }\n")
     sua(f"{dk}/tsup.config.ts", '  external: ["electron"],\n',
         '  external: ["electron", "cbor-extract"],\n'
         '  // Trạm cảnh AI: mã Python của trạm đóng kèm thành chuỗi; thư viện Modal tìm ở nts-vendor (cài ngoài pnpm)\n'

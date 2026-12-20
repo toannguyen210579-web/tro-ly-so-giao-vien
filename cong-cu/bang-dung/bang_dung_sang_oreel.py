@@ -46,6 +46,10 @@ CHÚ THÍCH TƯ LIỆU, MÀU (20/12/2026, cho bảng dựng nhịp nhanh như du
 - Nguồn là ảnh (.jpg, .png, .webp) thì để ảnh tĩnh (app tự giữ đủ giây), không cần đổi ra video trước.
 - Khóa lạ trong bảng, cảnh, đoạn: công cụ in CANH BAO để biết bảng có thứ app chưa dựng (không âm thầm bỏ qua).
 
+TRONG APP (20/12/2026, bản 0.10.11): app tự đổi bảng dựng khi xưởng thả việc {"loai": "dung", "bang": {...}} (hoặc
+"tep_bang": đường dẫn tệp bảng trên máy bàn) vào D:\\VIET NAM TIEU DIEM\\APP NTS DUNG PHIM\\viec\\: đo vật liệu ngay trên ổ D
+(không cần "goc_may"), đặt .oreel vào hang-dung rồi tự xuất. Công cụ này giữ lại để thử ở máy làm việc.
+
 ĐƯA VẬT LIỆU LÊN Ổ D (20/12/2026): sau khi có .oreel, chạy gom_vat_lieu_len_d.py (cùng thư mục) để gom các tệp vật liệu
 cần chép (video lớn chỉ cắt khúc dùng, mỗi tệp dưới 24 MB) và lập danh sách lượt chép device_commit_files.
 """

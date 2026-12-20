@@ -97,6 +97,8 @@ const OTroLy: React.FC<{ t: TroLy; lam: (f: () => Promise<unknown>) => void }> =
       )}
       <span className="block text-[10px] text-fg-3">Giọng (VieNeu, Kokoro trên Kaggle CPU): {t.giongMoTa}</span>
       {t.giongLoi && <span className="block text-[10px] text-red-400">{t.giongLoi}</span>}
+      {t.toMauMoTa && <span className="block text-[10px] text-fg-3">Tô màu ảnh, phim đen trắng (Kaggle CPU): {t.toMauMoTa}</span>}
+      {t.toMauLoi && <span className="block text-[10px] text-red-400">{t.toMauLoi}</span>}
       <span className="block text-[10px] text-fg-3 break-all">
         Thư mục việc ({t.viecCho} việc chờ): {t.thuMucViec}{" "}
         <button type="button" className={nutNho} onClick={() => lam(() => goiTram("mo-viec"))}>Mở</button>

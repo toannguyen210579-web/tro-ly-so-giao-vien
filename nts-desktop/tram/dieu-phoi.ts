@@ -214,6 +214,8 @@ export async function anhChup(): Promise<AnhChup> {
       claudeLoi: claude.loiGanNhat,
       giongMoTa: viec.giong.moTa(),
       giongLoi: viec.giong.loiGanNhat,
+      toMauMoTa: viec.toMau.moTa(),
+      toMauLoi: viec.toMau.loiGanNhat,
       viecCho: viec.demCho(),
       thuMucViec: thuMucViec(),
       tuSoat: cd.claudeTuSoat !== false,

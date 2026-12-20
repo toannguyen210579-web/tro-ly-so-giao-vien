@@ -144,6 +144,8 @@ export interface TroLy {
   claudeLoi?: string;
   giongMoTa: string;
   giongLoi?: string;
+  toMauMoTa?: string;
+  toMauLoi?: string;
   viecCho: number;
   thuMucViec: string;
   tuSoat: boolean;
