@@ -11,6 +11,7 @@ import { toast } from "../stores/notification-store";
 import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
 import { canBangDong, soTieng, tachCau, taoGiongViet, taoSrt, type Cau } from "./giong-viet";
 import { chuanHoa, tuDienRieng } from "./tu-dong/chuan-hoa";
+import { caiGiongMay, coGiongMay, docGiongMay, GIONG_MAY, trangThaiGiongMay, type TrangThaiGiongMay } from "./tu-dong/giong-may";
 import { datKhoaPro, HetLuot, khoaPro, layLuot, nhanLuotThuong, trangPro, trangXemQuangCao, type Luot } from "./tu-dong/may-chu";
 import { thoiGianCanh } from "./phim-de-tai";
 import { napPhong } from "./ban-do/kich-ban";
@@ -87,6 +88,25 @@ export const DungTuDongPanel: React.FC = () => {
   const [hetLuot, setHetLuot] = useState<Luot | null>(null);
   const [oPro, setOPro] = useState(() => khoaPro());
   const hopBao = useRef<HTMLDivElement>(null);
+  const [giongMay, setGiongMay] = useState<TrangThaiGiongMay | null>(null);
+  const giongMayTen = (GIONG_MAY as readonly string[]).includes(mau.giong.ten) ? mau.giong.ten : "Thiện Minh";
+  // bản máy tính: xem giọng trên máy đã cài chưa; đang cài, đang đọc thì cứ 1,5 giây xem lại tiến độ
+  useEffect(() => {
+    if (!coGiongMay()) return;
+    let tat = false;
+    let hen: ReturnType<typeof setTimeout> | null = null;
+    const xem = async () => {
+      const t = await trangThaiGiongMay();
+      if (tat) return;
+      setGiongMay(t);
+      hen = setTimeout(() => void xem(), t?.dangLam ? 1500 : 10000);
+    };
+    void xem();
+    return () => {
+      tat = true;
+      if (hen) clearTimeout(hen);
+    };
+  }, []);
   // lỗi, hết lượt hiện dưới nút Dựng: cuộn tới cho người dùng thấy (điện thoại màn nhỏ)
   useEffect(() => {
     if (loi || hetLuot) hopBao.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -179,6 +199,14 @@ export const DungTuDongPanel: React.FC = () => {
         cau = g.cau;
         tong = g.thoiLuong;
         wav = g.wav;
+      } else if (giongMay?.sanSang) {
+        setBan("Đang đọc giọng trên máy…");
+        const g = await docGiongMay(kb.canh.map((c) => c.loi), giongMayTen);
+        tg = thoiGianCanh(kb.canh.map(sangCanh), g.cauCau, g.thoiLuong);
+        cau = g.cau;
+        tong = g.thoiLuong;
+        wav = g.wav;
+        if (g.nghiHong) toast.error("Có câu đọc chưa chuẩn", `${g.nghiHong} câu đã đọc lại 3 lần mà máy vẫn nghi; nghe lại trước khi đăng.`);
       } else {
         ({ tg, cau, tong } = thoiGianKhongGiong(kb.canh));
       }
@@ -277,7 +305,7 @@ export const DungTuDongPanel: React.FC = () => {
       const thieu = doan.length - 2 - daDungHinh.length;
       toast.success(
         "Đã dựng xong",
-        `${kb.canh.length} cảnh, ${Math.round(TIT + tong + CUOI)} giây${wav ? "" : ", chưa có giọng (cần khóa Gemini)"}${thieu > 0 ? `; ${thieu} cảnh chưa tìm được hình, đang là tấm chữ` : ""}.`,
+        `${kb.canh.length} cảnh, ${Math.round(TIT + tong + CUOI)} giây${wav ? "" : coGiongMay() ? ", chưa có giọng (cài giọng trên máy hoặc dán khóa Gemini)" : ", chưa có giọng (cần khóa Gemini hoặc bản máy tính)"}${thieu > 0 ? `; ${thieu} cảnh chưa tìm được hình, đang là tấm chữ` : ""}.`,
       );
     } catch (e) {
       if (e instanceof HetLuot) {
@@ -379,6 +407,50 @@ export const DungTuDongPanel: React.FC = () => {
           <span className="mt-1 block text-[10px] text-fg-3">
             Máy chỉ lấy hình được phép dùng cho phim (phạm vi công cộng, CC0, CC BY, CC BY-SA, Pexels, Pixabay) và tự ghi nguồn.
           </span>
+        )}
+      </div>
+
+      <div className="rounded-[7px] border border-border p-2 text-[11px] text-fg-2">
+        <span className={nhan}>Giọng đọc</span>
+        {khoaGemini.trim() ? (
+          <span className="block text-[10px] text-fg-3">Giọng Gemini (khóa của bạn).</span>
+        ) : giongMay?.sanSang && !giongMay.dangLam ? (
+          <label className="flex items-center gap-2 text-[11px]">
+            Giọng trên máy
+            <select className={oNhap} value={giongMayTen} onChange={(e) => doiMau({ giong: { ...mau.giong, noi: "may", ten: e.currentTarget.value } })}>
+              {GIONG_MAY.map((g) => (
+                <option key={g} value={g}>{g}</option>
+              ))}
+            </select>
+          </label>
+        ) : giongMay?.dangLam ? (
+          <div className="space-y-1">
+            <div className="text-[10px] text-fg-3">{giongMay.buoc} {giongMay.phanTram}%</div>
+            <div className="h-1.5 w-full rounded bg-bg-1">
+              <div className="h-1.5 rounded bg-accent" style={{ width: `${giongMay.phanTram}%` }} />
+            </div>
+          </div>
+        ) : coGiongMay() ? (
+          <div className="space-y-1">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-8 w-full text-[12px]"
+              onClick={() =>
+                void caiGiongMay()
+                  .then(setGiongMay)
+                  .catch((e: Error) => setLoi(e.message))
+              }
+            >
+              Cài giọng đọc trên máy
+            </Button>
+            <span className="block text-[10px] text-fg-3">
+              Tải một lần khoảng 800 MB (Python, mô hình VieNeu). Sau đó đọc không cần mạng, không cần khóa, miễn phí.
+            </span>
+            {giongMay?.loi && <span className="block text-[10px] text-red-300">Lần cài trước lỗi: {giongMay.loi.slice(-200)}</span>}
+          </div>
+        ) : (
+          <span className="block text-[10px] text-fg-3">Dán khóa Gemini để có giọng đọc, hoặc dùng bản máy tính (giọng đọc trên máy, miễn phí).</span>
         )}
       </div>
 

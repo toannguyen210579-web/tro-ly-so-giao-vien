@@ -42,3 +42,6 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
 ## Hậu kỳ giọng (bước 2 dây chuyền giọng, 21/12/2026 tối)
 - `hau-ky-giong.ts`: `hauKyGiong(cacCau, { tanSo })` cắt lặng đầu cuối từng câu, cân độ to từng câu về mức giữa (±6 dB), chỉnh tốc độ không đổi cao độ (WSOLA) khi ngoài 150–190 tiếng/phút, chèn lặng 0,45 giây giữa câu, 0,9 giây giữa đoạn, cân cả bài về −16 LUFS, giới hạn đỉnh mềm; trả PCM và mốc từng câu. Dùng cho máy đọc từng câu (VieNeu, Piper, máy chủ); Gemini đọc một lượt nên chưa dùng.
 - Thử trên 18 giây giọng phim San Francisco (một câu giảm 6 dB): ba câu ra −15,7/−16,0/−16,0 LUFS, cả bài −16,0 (ffmpeg ebur128 đo −16,5), đỉnh 0,83.
+
+## Giọng trên máy (bản máy tính, 21/12/2026 22h40)
+- `giong-may.ts`: hỏi trạng thái, cài, đọc qua cầu nối `ntsTram`; `chiaPhuDe` cắt câu dài thành dòng phụ đề ngắn theo số tiếng. Thẻ Dựng tự động có khung "Giọng đọc": có khóa Gemini thì dùng Gemini; bản máy tính chưa cài thì nút "Cài giọng đọc trên máy" (thanh tiến độ); đã cài thì chọn Thiện Minh / Ngọc Linh và đọc offline. Lõi: `nts-desktop/tram/giong-may.ts`, ghi chú ở `giong-cong-cong/README.md`.

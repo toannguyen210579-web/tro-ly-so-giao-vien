@@ -198,7 +198,7 @@ if (UP / dk).is_dir():
     pl.write_text(pl.read_text(encoding="utf-8") + '''
 // Trạm cảnh AI của NTS Dựng Phim (mã riêng Nguyen Toan Studio): thẻ "Trạm AI" gọi phần lõi qua các kênh nts-tram:*.
 const NTS_TRAM_KENH = ["anh-chup", "chay-ngay", "noi", "ngat", "tam-dung", "anh-song-kieu", "them", "lenh", "doc-tep", "chon-tep", "mo-kho", "mo-link",
-  "claude-khoa", "claude-ngat", "claude-tu-soat", "mo-viec"];
+  "claude-khoa", "claude-ngat", "claude-tu-soat", "mo-viec", "giong-may-trang-thai", "giong-may-cai", "giong-may-doc"];
 contextBridge.exposeInMainWorld("ntsTram", {
   goi: (kenh: string, du?: unknown) => {
     if (!NTS_TRAM_KENH.includes(kenh)) return Promise.reject(new Error("kênh lạ"));

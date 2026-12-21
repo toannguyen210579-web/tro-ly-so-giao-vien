@@ -272,6 +272,7 @@ def main():
         r = doc_mot_cau(may, text, may_nghe)
         cac.append(r["y"])
         kq.append({"text": c["text"], "lan_doc": r["lan"], "nghi_hong": r["ly_do"], "sai_chu": r["cer"], "giay_doc": round(time.time() - t0, 2)})
+        print(f"TIEN_DO {i + 1}/{len(cau)}", flush=True)  # app máy tính đọc dòng này để hiện tiến độ
         if r["lan"] > 1 or r["ly_do"]:
             ghi(f"câu {i + 1}: đọc {r['lan']} lần", "; ".join(r["ly_do"]) or "đạt")
     y, moc = ghep(cac, [bool(c.get("hetDoan")) for c in cau])

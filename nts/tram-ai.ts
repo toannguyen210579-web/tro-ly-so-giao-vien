@@ -161,7 +161,8 @@ export interface AnhChup {
 
 export type KenhTram =
   | "anh-chup" | "chay-ngay" | "noi" | "ngat" | "tam-dung" | "anh-song-kieu" | "them" | "lenh" | "doc-tep" | "chon-tep" | "mo-kho" | "mo-link"
-  | "claude-khoa" | "claude-ngat" | "claude-tu-soat" | "mo-viec";
+  | "claude-khoa" | "claude-ngat" | "claude-tu-soat" | "mo-viec"
+  | "giong-may-trang-thai" | "giong-may-cai" | "giong-may-doc";
 
 interface CauNoi {
   goi(kenh: KenhTram, du?: unknown): Promise<unknown>;

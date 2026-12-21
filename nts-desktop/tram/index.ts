@@ -7,6 +7,7 @@ import { anhChup, batDau, caiDat, claude, dung, kaggle, luuCaiDat, modal, motLuo
 import { thuMucViec } from "./tram-claude";
 import { duongDan, ghiNhatKy, khiKhoDoi, khoGoc, tenAnToan } from "./kho";
 import { MOI_TRAM, type TramId } from "./kieu";
+import { caiGiongMay, docGiongMay, khiGiongMayDoi, trangThaiGiongMay, type CauCanDoc } from "./giong-may";
 
 let henBao: NodeJS.Timeout | null = null;
 function baoGiaoDien(): void {
@@ -42,6 +43,23 @@ export function batDauTramAi(): void {
     return;
   }
   khiKhoDoi(baoGiaoDien);
+  khiGiongMayDoi(baoGiaoDien);
+
+  // Giọng đọc trên máy (bản công cộng): cài một lần, đọc offline bằng VieNeu, không cần khóa
+  ipcMain.handle("nts-tram:giong-may-trang-thai", () => trangThaiGiongMay());
+  ipcMain.handle("nts-tram:giong-may-cai", async () => {
+    caiGiongMay().catch(() => undefined); // chạy nền; giao diện xem tiến độ qua trạng thái
+    return trangThaiGiongMay();
+  });
+  ipcMain.handle("nts-tram:giong-may-doc", async (_e, a: { cau?: unknown; giong?: unknown }) => {
+    const cau = (Array.isArray(a?.cau) ? a.cau : [])
+      .filter((c): c is CauCanDoc => !!c && typeof (c as CauCanDoc).text === "string" && !!(c as CauCanDoc).text.trim())
+      .slice(0, 2000)
+      .map((c) => ({ text: c.text.slice(0, 1000), doc: typeof c.doc === "string" ? c.doc.slice(0, 1500) : undefined, hetDoan: !!c.hetDoan }));
+    if (!cau.length) throw new Error("Chưa có lời đọc.");
+    const giong = typeof a?.giong === "string" && /^[\p{L} ]{2,30}$/u.test(a.giong) ? a.giong : "Thiện Minh";
+    return docGiongMay(cau, giong);
+  });
 
   ipcMain.handle("nts-tram:anh-chup", () => anhChup());
   // Trợ lý Claude: người dùng dán khóa Claude API (tổ chức Console đã nối với gói Max) ngay trong app
