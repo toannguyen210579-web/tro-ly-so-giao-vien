@@ -32,3 +32,8 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
 - Chỉ đổi chữ gửi cho máy đọc, phụ đề vẫn giữ chữ gốc (`taoGiongViet({ docThanh })`).
 - "Kênh của tôi" có ô "Cách đọc riêng" (mỗi dòng `chữ viết = chữ đọc`), lưu ở máy người dùng (`nts-tu-dien-doc`), áp trước mọi quy tắc khác.
 - Đã thử trên bộ 50 câu khó (`thi-giong/bo-de-50-cau.json`): đúng hết phần số, ngày, viết tắt.
+
+## Máy chủ viết kịch bản, lượt, Pro (21/12/2026 tối)
+- `may-chu.ts`: mã máy ngẫu nhiên, `layLuot`, `vietKichBanMayChu` (không có khóa Gemini thì gõ chủ đề đi qua máy chủ của studio), `HetLuot`, `nhanLuotThuong` (trang quảng cáo quay về kèm `?phieu=`), khóa Pro lưu ở máy. Openverse đi qua máy chủ trước, lỗi thì gọi thẳng.
+- Thẻ Dựng tự động hiện "còn N lượt hôm nay"; hết lượt hiện hộp "Xem quảng cáo, thêm lượt" (tắt tới khi có trang quảng cáo) / "Nâng Pro" / ô "Đã có khóa Pro".
+- Máy chủ ở `server-cong-cong/` (chưa triển khai). Đã thử trong trình duyệt với máy chủ chạy cục bộ: 2 lượt viết kịch bản xong, lượt thứ ba hiện hộp hết lượt.

@@ -5,6 +5,8 @@
 // Anh chốt 21/12/2026: "quét tất cả các nguồn có thể quét... riêng app của mình mới hạn chế bản quyền".
 // Mã riêng của Nguyen Toan Studio (NTS Dựng Phim), không thuộc OpenReel.
 
+import { diaChiMayChu } from "./may-chu";
+
 export type LoaiTuLieu = "anh" | "video";
 
 export interface TuLieu {
@@ -72,9 +74,20 @@ interface OvKetQua {
 
 export async function timOpenverseAnh(q: string, soLuong = 12, signal?: AbortSignal): Promise<TuLieu[]> {
   // chỉ xin đúng giấy phép dùng được: cc0, pdm, by, by-sa
-  const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&mature=false&page_size=${soLuong}&size=large,medium`;
-  const r = await fetch(u, { signal, headers: { Accept: "application/json" } });
-  if (!r.ok) return [];
+  // đi qua máy chủ của mình trước (Openverse hay chặn gọi thẳng từ trang lạ), lỗi thì gọi thẳng
+  const quaMay = `${diaChiMayChu()}/openverse?q=${encodeURIComponent(q)}&n=${soLuong}`;
+  const thang = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&mature=false&page_size=${soLuong}&size=large,medium`;
+  let r: Response | null = null;
+  for (const u of [quaMay, thang]) {
+    try {
+      r = await fetch(u, { signal, headers: { Accept: "application/json" } });
+      if (r.ok) break;
+    } catch (e) {
+      if ((e as Error).name === "AbortError") throw e;
+      r = null;
+    }
+  }
+  if (!r?.ok) return [];
   const j = (await r.json()) as { results?: OvKetQua[] };
   return (j.results ?? []).flatMap((k) => {
     if (k.mature || TRANH.test(k.title ?? "")) return [];

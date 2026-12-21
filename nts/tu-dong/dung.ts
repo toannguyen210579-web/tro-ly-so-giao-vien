@@ -8,6 +8,7 @@ import { soanKichBan, type Canh } from "../phim-de-tai";
 import { chiaCanhTho, lamKyBangGemini, tuKhoaTho, tuKhoaTim, type CanhTuDong, type KichBanTuDong } from "./kich-ban";
 import { timAnh, type KhoaNguon, type TuLieu } from "./nguon-hinh";
 import type { MauKenh } from "./mau-kenh";
+import { vietKichBanMayChu } from "./may-chu";
 
 export type CheDoHinh = MauKenh["nguonHinh"];
 
@@ -36,7 +37,8 @@ export async function lapKichBan(
       return kb; // AI lỗi thì vẫn dựng được bằng từ khóa thô
     }
   }
-  if (!khoaGemini.trim()) throw new Error("Cần khóa Gemini để AI viết kịch bản từ một dòng chủ đề (hoặc dán sẵn kịch bản).");
+  // không có khóa riêng: AI của studio viết (có hạn lượt mỗi ngày, hết lượt thì HetLuot)
+  if (!khoaGemini.trim()) return vietKichBanMayChu(vao.trim(), phut, khung, signal);
   const k = await soanKichBan(khoaGemini, vao.trim(), phut, khung, signal);
   return {
     tieuDe: k.tieuDe,

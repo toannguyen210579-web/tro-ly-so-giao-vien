@@ -1,0 +1,20 @@
+# Máy chủ NTS Dựng Phim bản công cộng: AI viết kịch bản có hạn lượt, lượt thưởng, khóa Pro, tìm ảnh Openverse.
+# CHƯA TRIỂN KHAI. Trước khi `wrangler deploy`: tạo KV "nts-cong-cong-luot" rồi điền id; đặt bí mật
+# ANTHROPIC_API_KEY (khóa riêng cho máy chủ này, đặt trần trên Console), GEMINI_API_KEY (tùy chọn), THUONG_BI_MAT (khi có trang quảng cáo).
+name = "nts-cong-cong"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "LUOT"
+id = "DIEN_ID_KV_KHI_TAO"
+
+[vars]
+LUOT_NGAY = "3"
+LUOT_IP_NGAY = "12"
+THUONG_NGAY = "3"
+TRAN_THANG_USD = "20"
+MAU_CLAUDE = "claude-haiku-5-5"
+GIA_VAO_USD = "1"
+GIA_RA_USD = "5"
+NGUON_CHO_PHEP = "https://dungphim.nguyentoanstudio.com,https://dung-phim.toannguyen210579.workers.dev"

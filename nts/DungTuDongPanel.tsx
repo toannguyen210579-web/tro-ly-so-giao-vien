@@ -3,7 +3,7 @@
 // Điện thoại: phim dọc ngắn tối đa 3 phút. Máy tính: phim dài. Sửa tay sau đó trên dòng thời gian như thường.
 // Mã riêng của Nguyen Toan Studio (NTS Dựng Phim), không thuộc OpenReel.
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Card, Textarea } from "@openreel/ui";
 import { useProjectStore } from "../stores/project-store";
 import { useTimelineStore } from "../stores/timeline-store";
@@ -11,6 +11,7 @@ import { toast } from "../stores/notification-store";
 import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
 import { canBangDong, soTieng, tachCau, taoGiongViet, taoSrt, type Cau } from "./giong-viet";
 import { chuanHoa, tuDienRieng } from "./tu-dong/chuan-hoa";
+import { datKhoaPro, HetLuot, khoaPro, layLuot, nhanLuotThuong, trangPro, trangXemQuangCao, type Luot } from "./tu-dong/may-chu";
 import { thoiGianCanh } from "./phim-de-tai";
 import { napPhong } from "./ban-do/kich-ban";
 import { laBanMayTinh, useKhoaGemini } from "./khoa-gemini";
@@ -82,11 +83,36 @@ export const DungTuDongPanel: React.FC = () => {
   const [anhCuaToi, setAnhCuaToi] = useState<TuLieu[]>([]);
   const [ban, setBan] = useState("");
   const [loi, setLoi] = useState("");
+  const [luot, setLuot] = useState<Luot | null>(null);
+  const [hetLuot, setHetLuot] = useState<Luot | null>(null);
+  const [oPro, setOPro] = useState(() => khoaPro());
   const [kq, setKq] = useState<{ kb: KichBanTuDong; nguon: string; giay: number } | null>(null);
   const dung = useRef<AbortController | null>(null);
   const chonTep = useRef<HTMLInputElement>(null);
   const { khoa: khoaGemini } = useKhoaGemini();
   const laDan = laKichBanDan(vao);
+
+  // lượt AI viết kịch bản còn hôm nay; trang xem quảng cáo quay về kèm ?phieu= thì nhận lượt thưởng
+  useEffect(() => {
+    const ac = new AbortController();
+    const xem = () => void layLuot(ac.signal).then((l) => l && setLuot(l));
+    const u = new URL(window.location.href);
+    const phieu = u.searchParams.get("phieu");
+    if (phieu) {
+      u.searchParams.delete("phieu");
+      window.history.replaceState(null, "", u.toString());
+      nhanLuotThuong(phieu)
+        .then(() => toast.success("Đã thêm một lượt AI", "Cảm ơn bạn đã xem quảng cáo."))
+        .catch((e: Error) => toast.error("Chưa thêm được lượt", e.message))
+        .finally(xem);
+    } else xem();
+    // quay lại từ trang quảng cáo, trang Pro (mở ở thẻ khác) thì xem lại lượt
+    window.addEventListener("focus", xem);
+    return () => {
+      ac.abort();
+      window.removeEventListener("focus", xem);
+    };
+  }, []);
 
   const doiMau = (m: Partial<MauKenh>) => {
     const moi = { ...mau, ...m };
@@ -112,6 +138,7 @@ export const DungTuDongPanel: React.FC = () => {
 
   const dungPhim = async () => {
     setLoi("");
+    setHetLuot(null);
     setKq(null);
     const ac = new AbortController();
     dung.current = ac;
@@ -122,6 +149,8 @@ export const DungTuDongPanel: React.FC = () => {
       const H = doc ? 1920 : 1080;
       setBan(laDan ? "Đang chia kịch bản thành cảnh…" : "AI đang viết kịch bản…");
       const kb = await lapKichBan(vao, phut, mau.khung, khoaGemini, sig);
+      const luotMoi = (kb as { luot?: Luot }).luot;
+      if (luotMoi) setLuot(luotMoi);
       await napPhong("/nts/ban-do/");
 
       // giọng đọc và thời lượng từng cảnh
@@ -246,7 +275,10 @@ export const DungTuDongPanel: React.FC = () => {
         `${kb.canh.length} cảnh, ${Math.round(TIT + tong + CUOI)} giây${wav ? "" : ", chưa có giọng (cần khóa Gemini)"}${thieu > 0 ? `; ${thieu} cảnh chưa tìm được hình, đang là tấm chữ` : ""}.`,
       );
     } catch (e) {
-      if ((e as Error).name !== "AbortError") setLoi((e as Error).message);
+      if (e instanceof HetLuot) {
+        setHetLuot(e.luot);
+        setLuot(e.luot);
+      } else if ((e as Error).name !== "AbortError") setLoi((e as Error).message);
     } finally {
       setBan("");
       dung.current = null;
@@ -285,6 +317,11 @@ export const DungTuDongPanel: React.FC = () => {
           onChange={(e) => setVao(e.currentTarget.value)}
           className="w-full min-h-[4.5rem] resize-y rounded-[7px] border border-border bg-bg-1 px-2.5 py-1.5 text-[13px] leading-5 text-fg-2 outline-none focus:border-accent"
         />
+        {!laDan && !khoaGemini.trim() && luot && (
+          <span className="mt-1 block text-[10px] text-fg-3">
+            {luot.pro ? "Pro: AI viết kịch bản không giới hạn." : `AI viết kịch bản: còn ${luot.con} lượt hôm nay. Dán sẵn kịch bản thì không tốn lượt.`}
+          </span>
+        )}
       </label>
 
       <div className="grid grid-cols-2 gap-2">
@@ -396,6 +433,50 @@ export const DungTuDongPanel: React.FC = () => {
       )}
 
       {loi && <div className="rounded-[7px] border border-red-500/30 bg-red-500/10 p-2 text-[11px] text-red-300">{loi}</div>}
+
+      {hetLuot && (
+        <div className="space-y-1.5 rounded-[7px] border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-fg-2">
+          <div>Hôm nay bạn đã dùng hết {hetLuot.mienPhi + hetLuot.thuong} lượt AI viết kịch bản. Dán sẵn kịch bản vẫn dựng được, không tốn lượt.</div>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-8 text-[12px]"
+              disabled={!hetLuot.coQuangCao || hetLuot.thuongCon <= 0}
+              title={!hetLuot.coQuangCao ? "Sắp có" : hetLuot.thuongCon <= 0 ? "Hôm nay đã nhận đủ lượt thưởng" : ""}
+              onClick={() => window.open(trangXemQuangCao(), "_blank", "noopener")}
+            >
+              Xem quảng cáo, thêm lượt
+            </Button>
+            <Button type="button" className="h-8 text-[12px]" onClick={() => window.open(trangPro(), "_blank", "noopener")}>
+              Nâng Pro
+            </Button>
+          </div>
+          <label className="flex items-center gap-2 text-[10px] text-fg-3">
+            Đã có khóa Pro
+            <input className={oNhap} value={oPro} onChange={(e) => setOPro(e.currentTarget.value)} />
+            <Button
+              type="button"
+              variant="outline"
+              className="h-8 text-[11px]"
+              disabled={!oPro.trim()}
+              onClick={() => {
+                datKhoaPro(oPro);
+                void layLuot().then((l) => {
+                  if (!l) return;
+                  setLuot(l);
+                  if (l.pro) {
+                    setHetLuot(null);
+                    toast.success("Đã bật Pro", "Bấm Dựng phim lại.");
+                  } else toast.error("Khóa Pro không đúng hoặc đã hết hạn", "");
+                });
+              }}
+            >
+              Dùng
+            </Button>
+          </label>
+        </div>
+      )}
 
       {kq && (
         <div className="space-y-1.5 rounded-[7px] border border-border p-2 text-[10px] text-fg-3">
