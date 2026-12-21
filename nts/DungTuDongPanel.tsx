@@ -86,6 +86,11 @@ export const DungTuDongPanel: React.FC = () => {
   const [luot, setLuot] = useState<Luot | null>(null);
   const [hetLuot, setHetLuot] = useState<Luot | null>(null);
   const [oPro, setOPro] = useState(() => khoaPro());
+  const hopBao = useRef<HTMLDivElement>(null);
+  // lỗi, hết lượt hiện dưới nút Dựng: cuộn tới cho người dùng thấy (điện thoại màn nhỏ)
+  useEffect(() => {
+    if (loi || hetLuot) hopBao.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [loi, hetLuot]);
   const [kq, setKq] = useState<{ kb: KichBanTuDong; nguon: string; giay: number } | null>(null);
   const dung = useRef<AbortController | null>(null);
   const chonTep = useRef<HTMLInputElement>(null);
@@ -432,6 +437,7 @@ export const DungTuDongPanel: React.FC = () => {
         </Button>
       )}
 
+      <div ref={hopBao} />
       {loi && <div className="rounded-[7px] border border-red-500/30 bg-red-500/10 p-2 text-[11px] text-red-300">{loi}</div>}
 
       {hetLuot && (
