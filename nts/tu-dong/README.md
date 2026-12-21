@@ -38,3 +38,7 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
 - Thẻ Dựng tự động hiện "còn N lượt hôm nay"; hết lượt hiện hộp "Xem quảng cáo, thêm lượt" (tắt tới khi có trang quảng cáo) / "Nâng Pro" / ô "Đã có khóa Pro".
 - Máy chủ ở `server-cong-cong/` (chưa triển khai). Đã thử trong trình duyệt với máy chủ chạy cục bộ: 2 lượt viết kịch bản xong, lượt thứ ba hiện hộp hết lượt.
 - 21/12 20h25 thử từ Chrome thật (máy bàn, trang example.com): gọi thẳng API Openverse và Commons đều 200; tải ảnh gốc, ảnh nhỏ live.staticflickr.com và ảnh thu nhỏ Commons đều 200 (có CORS), nên "Máy tự tìm" chạy được trong trình duyệt người dùng kể cả khi chưa có máy chủ. Máy chủ vẫn giữ để đệm kết quả và đổi nguồn khi Openverse chặn.
+
+## Hậu kỳ giọng (bước 2 dây chuyền giọng, 21/12/2026 tối)
+- `hau-ky-giong.ts`: `hauKyGiong(cacCau, { tanSo })` cắt lặng đầu cuối từng câu, cân độ to từng câu về mức giữa (±6 dB), chỉnh tốc độ không đổi cao độ (WSOLA) khi ngoài 150–190 tiếng/phút, chèn lặng 0,45 giây giữa câu, 0,9 giây giữa đoạn, cân cả bài về −16 LUFS, giới hạn đỉnh mềm; trả PCM và mốc từng câu. Dùng cho máy đọc từng câu (VieNeu, Piper, máy chủ); Gemini đọc một lượt nên chưa dùng.
+- Thử trên 18 giây giọng phim San Francisco (một câu giảm 6 dB): ba câu ra −15,7/−16,0/−16,0 LUFS, cả bài −16,0 (ffmpeg ebur128 đo −16,5), đỉnh 0,83.
