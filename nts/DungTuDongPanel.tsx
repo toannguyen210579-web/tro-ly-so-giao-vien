@@ -10,6 +10,7 @@ import { useTimelineStore } from "../stores/timeline-store";
 import { toast } from "../stores/notification-store";
 import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
 import { canBangDong, soTieng, tachCau, taoGiongViet, taoSrt, type Cau } from "./giong-viet";
+import { chuanHoa, tuDienRieng } from "./tu-dong/chuan-hoa";
 import { thoiGianCanh } from "./phim-de-tai";
 import { napPhong } from "./ban-do/kich-ban";
 import { laBanMayTinh, useKhoaGemini } from "./khoa-gemini";
@@ -76,6 +77,7 @@ export const DungTuDongPanel: React.FC = () => {
   const dienThoai = useMemo(() => laDienThoai(), []);
   const [mau, setMau] = useState<MauKenh>(() => mauDangDung(dienThoai ? "doc" : "ngang"));
   const [vao, setVao] = useState("");
+  const [tuDien, setTuDien] = useState(() => tuDienRieng().map(([a, b]) => `${a} = ${b}`).join("\n"));
   const [phut, setPhut] = useState(dienThoai ? 1 : 3);
   const [anhCuaToi, setAnhCuaToi] = useState<TuLieu[]>([]);
   const [ban, setBan] = useState("");
@@ -137,6 +139,7 @@ export const DungTuDongPanel: React.FC = () => {
           kieu: mau.giong.kieu,
           signal: sig,
           baoTinh: setBan,
+          docThanh: (c) => chuanHoa(c, tuDienRieng()),
         });
         tg = thoiGianCanh(kb.canh.map(sangCanh), g.cauCau, g.thoiLuong);
         cau = g.cau;
@@ -353,6 +356,28 @@ export const DungTuDongPanel: React.FC = () => {
           </label>
           <label className="flex items-center gap-2">
             Màu nhấn <input type="color" value={mau.mauChinh} onChange={(e) => doiMau({ mauChinh: e.currentTarget.value })} />
+          </label>
+          <label className="block">
+            <span className={nhan}>Cách đọc riêng (mỗi dòng: chữ viết = chữ đọc)</span>
+            <textarea
+              className="h-16 w-full rounded-[7px] border border-border bg-bg-1 p-2 text-[11px] text-fg-2 outline-none focus:border-accent"
+              placeholder={"Ê Đê = Ê-đê\nWHO = Tổ chức Y tế Thế giới"}
+              value={tuDien}
+              onChange={(e) => {
+                const v = e.currentTarget.value;
+                setTuDien(v);
+                const ds = v
+                  .split("\n")
+                  .map((d) => d.split("="))
+                  .filter((d) => d.length === 2 && d[0].trim() && d[1].trim())
+                  .map((d) => [d[0].trim(), d[1].trim()]);
+                try {
+                  localStorage.setItem("nts-tu-dien-doc", JSON.stringify(ds));
+                } catch {
+                  /* trình duyệt chặn lưu: vẫn dùng trong phiên */
+                }
+              }}
+            />
           </label>
         </div>
       </details>

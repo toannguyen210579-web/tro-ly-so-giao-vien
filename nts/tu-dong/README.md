@@ -26,3 +26,9 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
 - Đã thử trên bản dựng OpenReel thật trong trình duyệt không giao diện: ảnh của tôi (ngang), máy tự tìm (dọc), đủ tấm đầu,
   cảnh, phụ đề, tấm cuối. Máy làm việc của Claude không gọi được Openverse, Commons từ trình duyệt nên chưa thử phần tìm hình
   thật trong trình duyệt (hàm tìm đã chạy đúng ở Node).
+
+## Chuẩn hóa chữ trước khi đọc (21/12/2026 tối)
+- `chuan-hoa.ts`: `chuanHoa(cau, tuDienRieng())` đổi số, năm, ngày (d/m/yyyy; d/m chỉ là ngày khi đứng sau từ chỉ thời gian, còn lại là phân số), giờ (8h30, 21:00), tiền, phần trăm, đơn vị, số điện thoại (đọc từng số), tỉ số, khoảng số, số hiệu văn bản (161/2024/NĐ-CP), số La Mã sau "thế kỷ", chữ viết tắt hành chính (UBND, GD&ĐT, TP.HCM...) thành chữ đọc; tên nước ngoài giữ chữ gốc; UNICEF, COVID… viết hoa chữ đầu để máy không đánh vần.
+- Chỉ đổi chữ gửi cho máy đọc, phụ đề vẫn giữ chữ gốc (`taoGiongViet({ docThanh })`).
+- "Kênh của tôi" có ô "Cách đọc riêng" (mỗi dòng `chữ viết = chữ đọc`), lưu ở máy người dùng (`nts-tu-dien-doc`), áp trước mọi quy tắc khác.
+- Đã thử trên bộ 50 câu khó (`thi-giong/bo-de-50-cau.json`): đúng hết phần số, ngày, viết tắt.

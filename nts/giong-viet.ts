@@ -330,6 +330,8 @@ export interface TuyChonGiong {
   kieu: string;
   signal?: AbortSignal;
   baoTinh?: (thongBao: string) => void;
+  /** Đổi chữ trước khi đọc (số, ngày, viết tắt); phụ đề vẫn giữ chữ gốc. */
+  docThanh?: (cau: string) => string;
 }
 
 /** Tạo giọng đọc cho cả lời đọc và thời gian từng câu để làm phụ đề. */
@@ -339,7 +341,8 @@ export async function taoGiongViet(tc: TuyChonGiong): Promise<KetQuaGiong> {
   if (!tc.khoa.trim()) throw new LoiGiong("Chưa có khóa Gemini.");
   let loiCuoi = "";
   for (const mau of MAU_GEMINI) {
-    const noiDung = (MAU_KHONG_DAN.has(mau) ? "" : dongDan(tc.vung, tc.kieu)) + cau.join("\n\n");
+    const doc = tc.docThanh ? cau.map((c) => tc.docThanh!(c)) : cau;
+    const noiDung = (MAU_KHONG_DAN.has(mau) ? "" : dongDan(tc.vung, tc.kieu)) + doc.join("\n\n");
     for (let lan = 0; lan < 2; lan++) {
       tc.baoTinh?.(`Đang tạo giọng (${mau})…`);
       try {
