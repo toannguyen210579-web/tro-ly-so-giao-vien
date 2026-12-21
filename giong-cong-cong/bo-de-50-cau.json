@@ -1,0 +1,305 @@
+{
+ "ten": "Bộ đề thi giọng tiếng Việt, 50 câu khó (21/12/2026)",
+ "cau": [
+  {
+   "id": "so01",
+   "nhom": "so",
+   "text": "Năm 1906, trận động đất kéo dài gần một phút và phá hủy hơn 28.000 tòa nhà.",
+   "doc": "Năm một nghìn chín trăm linh sáu, trận động đất kéo dài gần một phút và phá hủy hơn hai mươi tám nghìn tòa nhà."
+  },
+  {
+   "id": "so02",
+   "nhom": "so",
+   "text": "Giá cà phê nhân hôm nay là 128.500 đồng một ký, tăng 3,5% so với tuần trước.",
+   "doc": "Giá cà phê nhân hôm nay là một trăm hai mươi tám nghìn năm trăm đồng một ký, tăng ba phẩy năm phần trăm so với tuần trước."
+  },
+  {
+   "id": "so03",
+   "nhom": "so",
+   "text": "Ngày 22 tháng 12 năm 2026, lúc 8 giờ 30 phút sáng, phim sẽ lên trang.",
+   "doc": "Ngày hai mươi hai tháng mười hai năm hai nghìn không trăm hai mươi sáu, lúc tám giờ ba mươi phút sáng, phim sẽ lên trang."
+  },
+  {
+   "id": "so04",
+   "nhom": "so",
+   "text": "Mức lương cơ sở từ ngày 1/7/2024 là 2.340.000 đồng mỗi tháng.",
+   "doc": "Mức lương cơ sở từ ngày mùng một tháng bảy năm hai nghìn không trăm hai mươi tư là hai triệu ba trăm bốn mươi nghìn đồng mỗi tháng."
+  },
+  {
+   "id": "so05",
+   "nhom": "so",
+   "text": "Quãng đường dài 1.250 km, xe chạy trung bình 60 km/h thì mất gần 21 giờ.",
+   "doc": "Quãng đường dài một nghìn hai trăm năm mươi ki-lô-mét, xe chạy trung bình sáu mươi ki-lô-mét một giờ thì mất gần hai mươi mốt giờ."
+  },
+  {
+   "id": "so06",
+   "nhom": "so",
+   "text": "Thế kỷ XIII, quân Nguyên Mông ba lần đánh Đại Việt vào các năm 1258, 1285 và 1288.",
+   "doc": "Thế kỷ mười ba, quân Nguyên Mông ba lần đánh Đại Việt vào các năm một nghìn hai trăm năm mươi tám, một nghìn hai trăm tám mươi lăm và một nghìn hai trăm tám mươi tám."
+  },
+  {
+   "id": "so07",
+   "nhom": "so",
+   "text": "Nhiệt độ ban đêm xuống còn 12°C, độ ẩm khoảng 85%.",
+   "doc": "Nhiệt độ ban đêm xuống còn mười hai độ C, độ ẩm khoảng tám mươi lăm phần trăm."
+  },
+  {
+   "id": "so08",
+   "nhom": "so",
+   "text": "Lớp 9A có 42 học sinh, trong đó 1/3 là nữ.",
+   "doc": "Lớp chín A có bốn mươi hai học sinh, trong đó một phần ba là nữ."
+  },
+  {
+   "id": "so09",
+   "nhom": "so",
+   "text": "Số điện thoại tổng đài là 1900 1234, làm việc từ thứ Hai đến thứ Sáu.",
+   "doc": "Số điện thoại tổng đài là một chín không không một hai ba bốn, làm việc từ thứ Hai đến thứ Sáu."
+  },
+  {
+   "id": "so10",
+   "nhom": "so",
+   "text": "Tỉ số chung cuộc là 2-1, bàn thắng quyết định đến ở phút 90+3.",
+   "doc": "Tỉ số chung cuộc là hai một, bàn thắng quyết định đến ở phút chín mươi cộng ba."
+  },
+  {
+   "id": "so11",
+   "nhom": "so",
+   "text": "Dự án được giao 15,7 tỷ đồng, đã giải ngân 9,2 tỷ.",
+   "doc": "Dự án được giao mười lăm phẩy bảy tỷ đồng, đã giải ngân chín phẩy hai tỷ."
+  },
+  {
+   "id": "so12",
+   "nhom": "so",
+   "text": "Từ năm 2020 đến 2025, dân số tăng thêm khoảng 4,6 triệu người.",
+   "doc": "Từ năm hai nghìn không trăm hai mươi đến hai nghìn không trăm hai mươi lăm, dân số tăng thêm khoảng bốn phẩy sáu triệu người."
+  },
+  {
+   "id": "vt01",
+   "nhom": "viet-tat",
+   "text": "UBND tỉnh vừa ban hành kế hoạch tuyển sinh lớp 10 THPT năm học 2027-2028.",
+   "doc": "Ủy ban nhân dân tỉnh vừa ban hành kế hoạch tuyển sinh lớp mười trung học phổ thông năm học hai nghìn không trăm hai mươi bảy đến hai nghìn không trăm hai mươi tám."
+  },
+  {
+   "id": "vt02",
+   "nhom": "viet-tat",
+   "text": "Bộ GD&ĐT yêu cầu các trường hoàn thành báo cáo trước ngày 31/12.",
+   "doc": "Bộ giáo dục và đào tạo yêu cầu các trường hoàn thành báo cáo trước ngày ba mươi mốt tháng mười hai."
+  },
+  {
+   "id": "vt03",
+   "nhom": "viet-tat",
+   "text": "Đại dịch COVID-19 làm GDP năm 2020 chỉ tăng 2,9%.",
+   "doc": "Đại dịch Covid mười chín làm GDP năm hai nghìn không trăm hai mươi chỉ tăng hai phẩy chín phần trăm."
+  },
+  {
+   "id": "vt04",
+   "nhom": "viet-tat",
+   "text": "Đoàn công tác làm việc tại TP.HCM và Hà Nội trong tuần này.",
+   "doc": "Đoàn công tác làm việc tại thành phố Hồ Chí Minh và Hà Nội trong tuần này."
+  },
+  {
+   "id": "vt05",
+   "nhom": "viet-tat",
+   "text": "Giáo viên THCS phải có bằng cử nhân sư phạm theo Luật Giáo dục.",
+   "doc": "Giáo viên trung học cơ sở phải có bằng cử nhân sư phạm theo Luật Giáo dục."
+  },
+  {
+   "id": "vt06",
+   "nhom": "viet-tat",
+   "text": "Theo WHO và Unicef, trẻ em cần được tiêm đủ các mũi vắc-xin.",
+   "doc": "Theo WHO và Unicef, trẻ em cần được tiêm đủ các mũi vắc-xin."
+  },
+  {
+   "id": "vt07",
+   "nhom": "viet-tat",
+   "text": "Hội đồng nhân dân, viết tắt là HĐND, họp kỳ cuối năm vào tháng 12.",
+   "doc": "Hội đồng nhân dân, viết tắt là hội đồng nhân dân, họp kỳ cuối năm vào tháng mười hai."
+  },
+  {
+   "id": "vt08",
+   "nhom": "viet-tat",
+   "text": "Nghị định 161/2024/NĐ-CP quy định về tiền thưởng cho cán bộ, công chức.",
+   "doc": "Nghị định số một trăm sáu mươi mốt năm hai nghìn không trăm hai mươi tư nghị định chính phủ quy định về tiền thưởng cho cán bộ, công chức."
+  },
+  {
+   "id": "tn01",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "San Francisco là thành phố lớn nhất bờ Tây nước Mỹ lúc bấy giờ.",
+   "doc": "San Francisco là thành phố lớn nhất bờ Tây nước Mỹ lúc bấy giờ."
+  },
+  {
+   "id": "tn02",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Danh ca Enrico Caruso đã hát vở Carmen ở nhà hát lớn đêm hôm trước.",
+   "doc": "Danh ca Enrico Caruso đã hát vở Carmen ở nhà hát lớn đêm hôm trước."
+  },
+  {
+   "id": "tn03",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Tháp Eiffel được kỹ sư Gustave Eiffel xây cho Hội chợ Paris năm 1889.",
+   "doc": "Tháp Eiffel được kỹ sư Gustave Eiffel xây cho Hội chợ Paris năm một nghìn tám trăm tám mươi chín."
+  },
+  {
+   "id": "tn04",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Hoàng đế Atahualpa bị Francisco Pizarro bắt ở Cajamarca.",
+   "doc": "Hoàng đế Atahualpa bị Francisco Pizarro bắt ở Cajamarca."
+  },
+  {
+   "id": "tn05",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Thành Pompeii bị chôn vùi khi núi lửa Vesuvius phun trào.",
+   "doc": "Thành Pompeii bị chôn vùi khi núi lửa Vesuvius phun trào."
+  },
+  {
+   "id": "tn06",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Bức Mona Lisa của Leonardo da Vinci bị đánh cắp khỏi bảo tàng Louvre năm 1911.",
+   "doc": "Bức Mona Lisa của Leonardo da Vinci bị đánh cắp khỏi bảo tàng Louvre năm một nghìn chín trăm mười một."
+  },
+  {
+   "id": "tn07",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Đoàn thám hiểm của Roald Amundsen đến Nam Cực trước Robert Scott.",
+   "doc": "Đoàn thám hiểm của Roald Amundsen đến Nam Cực trước Robert Scott."
+  },
+  {
+   "id": "tn08",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Đứt gãy San Andreas chạy dọc bờ biển California.",
+   "doc": "Đứt gãy San Andreas chạy dọc bờ biển California."
+  },
+  {
+   "id": "tn09",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Thành Machu Picchu nằm trên dãy Andes của Peru.",
+   "doc": "Thành Machu Picchu nằm trên dãy Andes của Peru."
+  },
+  {
+   "id": "tn10",
+   "nhom": "ten-nuoc-ngoai",
+   "text": "Thành Cát Tư Hãn lập nên đế quốc Mông Cổ rộng lớn nhất lịch sử.",
+   "doc": "Thành Cát Tư Hãn lập nên đế quốc Mông Cổ rộng lớn nhất lịch sử."
+  },
+  {
+   "id": "ta01",
+   "nhom": "tieng-anh-xen",
+   "text": "Hôm nay team mình sẽ livestream lúc 8 giờ tối, nhớ đặt deadline cho clip mới.",
+   "doc": "Hôm nay team mình sẽ livestream lúc tám giờ tối, nhớ đặt deadline cho clip mới."
+  },
+  {
+   "id": "ta02",
+   "nhom": "tieng-anh-xen",
+   "text": "Bạn mở app, bấm nút Export rồi chọn định dạng MP4.",
+   "doc": "Bạn mở app, bấm nút Export rồi chọn định dạng MP bốn."
+  },
+  {
+   "id": "ta03",
+   "nhom": "tieng-anh-xen",
+   "text": "Cô giáo dùng Google Form để khảo sát học sinh sau mỗi tiết học.",
+   "doc": "Cô giáo dùng Google Form để khảo sát học sinh sau mỗi tiết học."
+  },
+  {
+   "id": "ta04",
+   "nhom": "tieng-anh-xen",
+   "text": "Video này được đăng trên YouTube và Facebook cùng lúc.",
+   "doc": "Video này được đăng trên YouTube và Facebook cùng lúc."
+  },
+  {
+   "id": "ta05",
+   "nhom": "tieng-anh-xen",
+   "text": "Chương trình được tài trợ bởi Microsoft và Samsung.",
+   "doc": "Chương trình được tài trợ bởi Microsoft và Samsung."
+  },
+  {
+   "id": "ta06",
+   "nhom": "tieng-anh-xen",
+   "text": "Anh ấy làm marketing cho một startup về AI ở Singapore.",
+   "doc": "Anh ấy làm marketing cho một startup về AI ở Singapore."
+  },
+  {
+   "id": "tk01",
+   "nhom": "tu-kho",
+   "text": "Ly cà phê phin nhôm nhỏ giọt từng giọt trên bàn gỗ.",
+   "doc": "Ly cà phê phin nhôm nhỏ giọt từng giọt trên bàn gỗ."
+  },
+  {
+   "id": "tk02",
+   "nhom": "tu-kho",
+   "text": "Con đường đèo ngoằn ngoèo uốn khúc quanh sườn núi.",
+   "doc": "Con đường đèo ngoằn ngoèo uốn khúc quanh sườn núi."
+  },
+  {
+   "id": "tk03",
+   "nhom": "tu-kho",
+   "text": "Ông cụ khuỵu gối, khuỷu tay chống xuống nền đất ẩm.",
+   "doc": "Ông cụ khuỵu gối, khuỷu tay chống xuống nền đất ẩm."
+  },
+  {
+   "id": "tk04",
+   "nhom": "tu-kho",
+   "text": "Chiếc thuyền khuya khoắt lướt qua bãi cọc nhọn hoắt.",
+   "doc": "Chiếc thuyền khuya khoắt lướt qua bãi cọc nhọn hoắt."
+  },
+  {
+   "id": "tk05",
+   "nhom": "tu-kho",
+   "text": "Tiếng chiêng ngân nga khắp buôn làng Ê Đê.",
+   "doc": "Tiếng chiêng ngân nga khắp buôn làng Ê Đê."
+  },
+  {
+   "id": "tk06",
+   "nhom": "tu-kho",
+   "text": "Người thợ nguệch ngoạc vài nét, rồi khoanh tròn chỗ cần sửa.",
+   "doc": "Người thợ nguệch ngoạc vài nét, rồi khoanh tròn chỗ cần sửa."
+  },
+  {
+   "id": "nd01",
+   "nhom": "ngu-dieu",
+   "text": "Nhưng thứ xóa sổ thành phố không phải là cú rung. Đó là lửa.",
+   "doc": "Nhưng thứ xóa sổ thành phố không phải là cú rung. Đó là lửa."
+  },
+  {
+   "id": "nd02",
+   "nhom": "ngu-dieu",
+   "text": "Vì sao chỉ 168 người lại bắt sống được một hoàng đế?",
+   "doc": "Vì sao chỉ một trăm sáu mươi tám người lại bắt sống được một hoàng đế?"
+  },
+  {
+   "id": "nd03",
+   "nhom": "ngu-dieu",
+   "text": "Thật không thể tin được!",
+   "doc": "Thật không thể tin được!"
+  },
+  {
+   "id": "nd04",
+   "nhom": "ngu-dieu",
+   "text": "Thầy cô có biết, mỗi năm học sinh phải làm bao nhiêu bài kiểm tra không?",
+   "doc": "Thầy cô có biết, mỗi năm học sinh phải làm bao nhiêu bài kiểm tra không?"
+  },
+  {
+   "id": "nd05",
+   "nhom": "ngu-dieu",
+   "text": "Khi lửa tắt, hơn một nửa dân thành phố đã mất nhà, còn những người sống sót thì dựng lều ngay trong công viên.",
+   "doc": "Khi lửa tắt, hơn một nửa dân thành phố đã mất nhà, còn những người sống sót thì dựng lều ngay trong công viên."
+  },
+  {
+   "id": "nd06",
+   "nhom": "ngu-dieu",
+   "text": "Ba ngày. Ba đêm. Không một giọt nước nào chảy ra từ vòi cứu hỏa.",
+   "doc": "Ba ngày. Ba đêm. Không một giọt nước nào chảy ra từ vòi cứu hỏa."
+  },
+  {
+   "id": "nd07",
+   "nhom": "ngu-dieu",
+   "text": "Kỳ này: San Francisco năm 1906, trận động đất và biển lửa.",
+   "doc": "Kỳ này: San Francisco năm một nghìn chín trăm linh sáu, trận động đất và biển lửa."
+  },
+  {
+   "id": "nd08",
+   "nhom": "ngu-dieu",
+   "text": "Cảm ơn bạn đã xem, đừng quên chia sẻ cho bạn bè nhé.",
+   "doc": "Cảm ơn bạn đã xem, đừng quên chia sẻ cho bạn bè nhé."
+  }
+ ]
+}
