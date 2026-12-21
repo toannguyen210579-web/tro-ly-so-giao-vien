@@ -105,14 +105,14 @@ sua(f"{web}/src/components/editor/inspector/useAutoCaptions.ts", 'initialLanguag
 # 9. Thẻ "Bản đồ" (bản đồ trận đánh) trong mục Tạo
 gp = f"{web}/src/components/editor/WorkspaceGeneratePanel.tsx"
 sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
-    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\nimport { TramAiPanel } from "../../nts/TramAiPanel";\n')
+    'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { DungTuDongPanel } from "../../nts/DungTuDongPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\nimport { TramAiPanel } from "../../nts/TramAiPanel";\n')
 # hai thẻ của mình đứng đầu hàng thẻ (hàng thẻ hẹp, thẻ cuối hay bị khuất)
 sua(gp, '        options={[\n          { value: "image", label: "Image" },',
-    '        options={[\n          { value: "detai", label: "Đề tài" },\n          { value: "tram", label: "Trạm AI" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
+    '        options={[\n          { value: "tudong", label: "Dựng tự động" },\n          { value: "detai", label: "Đề tài" },\n          { value: "tram", label: "Trạm AI" },\n          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
 # mở mục Tạo AI là thấy ngay thẻ Đề tài
-sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("detai");')
+sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("tudong");')
 sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
-    '          {tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "tram" ? (\n            <TramAiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
+    '          {tab === "tudong" ? (\n            <DungTuDongPanel />\n          ) : tab === "detai" ? (\n            <PhimDeTaiPanel />\n          ) : tab === "tram" ? (\n            <TramAiPanel />\n          ) : tab === "bando" ? (\n            <BanDoPanel />\n          ) : tab === "voice" ? (\n            <TextToSpeechPanel />')
 # 10. Bản chạy trên máy tính (Electron, thư mục apps/desktop của OpenReel): tên, biểu tượng, tắt tự cập nhật
 #     và tắt gửi báo lỗi về máy chủ OpenReel. Không ảnh hưởng bản trang web.
 dk = "apps/desktop"

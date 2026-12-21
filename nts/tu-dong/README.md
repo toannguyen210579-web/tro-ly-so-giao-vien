@@ -15,3 +15,14 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
   nên bản chính thức sẽ đi qua một Worker Cloudflare của mình giữ khóa Openverse và bộ đệm (gói miễn phí).
 - Nhánh này không kích hoạt máy đóng gói (workflow chỉ chạy ở `dung-phim`). Khi gộp vào `dung-phim`, phần công cộng phải ẩn sau công tắc,
   giữ nguyên chế độ xưởng (thư mục `hang-dung`, `viec`, trạm AI).
+
+## Dựng tự động (21/12/2026 tối)
+- `dung.ts`: lập kịch bản (một dòng chủ đề → AI viết; kịch bản dán vào → giữ nguyên lời), chọn hình theo ba chế độ
+  (máy tự tìm, ảnh của tôi, trộn; mỗi hình dùng một lần), tải hình (hỏng thì thử ứng viên kế), dựng mỗi cảnh thành đoạn MP4
+  ảnh chuyển động (Ken Burns, ảnh lệch khung thì nền mờ), ghi công nguồn ở góc hình, tấm tên phim, tấm cuối tên kênh.
+- `../DungTuDongPanel.tsx`: thẻ "Dựng tự động" (đứng đầu mục Tạo AI): một ô chữ, chọn khung, chọn nơi lấy hình, nút Dựng phim.
+  Có khóa Gemini thì đọc giọng; chưa có khóa vẫn dựng phim có phụ đề (chưa có giọng). Phụ đề chữ to viền đen.
+  Điện thoại giới hạn 3 phút. Xong hiện ô "Nguồn hình" để dán vào mô tả phim.
+- Đã thử trên bản dựng OpenReel thật trong trình duyệt không giao diện: ảnh của tôi (ngang), máy tự tìm (dọc), đủ tấm đầu,
+  cảnh, phụ đề, tấm cuối. Máy làm việc của Claude không gọi được Openverse, Commons từ trình duyệt nên chưa thử phần tìm hình
+  thật trong trình duyệt (hàm tìm đã chạy đúng ở Node).
