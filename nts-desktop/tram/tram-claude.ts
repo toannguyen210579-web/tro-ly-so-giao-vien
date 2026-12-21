@@ -61,6 +61,62 @@ export function thuMucViec(): string {
   return g;
 }
 
+/** Công cụ bắt buộc: Claude trả kết quả qua input của công cụ này, đúng khuôn JSON Schema. */
+export interface CongCu {
+  ten: string;
+  moTa: string;
+  khuon: Record<string, unknown>;
+}
+
+const MUC_SOAT = { type: "object", properties: { dat: { type: "boolean" }, ghi_chu: { type: "string" } }, required: ["dat", "ghi_chu"] };
+const CONG_CU_SOAT: CongCu = {
+  ten: "ghi_ket_qua_soat",
+  moTa: "Ghi kết quả soát lịch sử một cảnh. Ghi chú viết tiếng Việt, ngắn.",
+  khuon: {
+    type: "object",
+    properties: {
+      dat: { type: "boolean", description: "true chỉ khi mọi mục đạt" },
+      muc: {
+        type: "object",
+        properties: { kien_truc: MUC_SOAT, trang_phuc: MUC_SOAT, vat_chinh: MUC_SOAT, do_hien_dai: MUC_SOAT, meo_mo: MUC_SOAT, khop_loi_doc: MUC_SOAT },
+        required: ["kien_truc", "trang_phuc", "vat_chinh", "do_hien_dai", "meo_mo", "khop_loi_doc"],
+      },
+      khung_loi: { type: "array", items: { type: "integer" }, description: "số thứ tự khung có lỗi, từ 1" },
+      dung_duoc_den_giay: { type: ["number", "null"], description: "giây cuối còn dùng được, null nếu dùng được hết" },
+      tom_tat: { type: "string", description: "một câu tiếng Việt" },
+    },
+    required: ["dat", "muc", "khung_loi", "dung_duoc_den_giay", "tom_tat"],
+  },
+};
+const CONG_CU_CAU_LENH: CongCu = {
+  ten: "ghi_cau_lenh",
+  moTa: "Ghi phần soát lịch sử (tiếng Việt) và câu lệnh tiếng Anh cho từng cảnh.",
+  khuon: {
+    type: "object",
+    properties: {
+      canh: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            so: { type: ["integer", "string"] },
+            soat: {
+              type: "object",
+              properties: { kien_truc: { type: "string" }, trang_phuc: { type: "string" }, vat_chinh: { type: "string" }, can_kiem: { type: "string" } },
+              required: ["kien_truc", "trang_phuc", "vat_chinh", "can_kiem"],
+            },
+            anh_khung: { type: "string", description: "English prompt for the first-frame image" },
+            chuyen_dong: { type: "string", description: "English motion prompt (camera, action, 8 seconds)" },
+            cam: { type: "string", description: "English negative list" },
+          },
+          required: ["so", "soat", "anh_khung", "chuyen_dong", "cam"],
+        },
+      },
+    },
+    required: ["canh"],
+  },
+};
+
 /** Các loại việc do Claude làm. */
 export const VIEC_CLAUDE = ["soat-canh", "dich", "cau-lenh", "tu-do"];
 
@@ -168,7 +224,7 @@ export class TramClaude {
   }
 
   /** Một lần gọi Claude; tự thử lại khi quá tải (429, 5xx). Chạm trần tháng thì báo lỗi, không gọi. */
-  async goi(o: { moHinh?: string; heThong?: string; noiDung: KhoiNoiDung[]; toiDa?: number }): Promise<{ chu: string; usd: number; dungVi?: string }> {
+  async goi(o: { moHinh?: string; heThong?: string; noiDung: KhoiNoiDung[]; toiDa?: number; congCu?: CongCu }): Promise<{ chu: string; usd: number; dungVi?: string; vao?: unknown }> {
     const khoa = await this.khoa();
     if (!khoa) throw new Error("Chưa có khóa Claude API (thẻ Trạm AI → Trợ lý Claude)");
     if (!this.conTien()) throw new Error(`Đã chạm trần ${docTienClaude().tran} USD tháng này`);
@@ -178,6 +234,10 @@ export class TramClaude {
       max_tokens: o.toiDa ?? 4000,
       ...(o.heThong ? { system: o.heThong } : {}),
       messages: [{ role: "user", content: o.noiDung }],
+      // kết quả có cấu trúc: bắt Claude trả qua một công cụ có khuôn JSON (API tự kiểm), khỏi lỗi đọc JSON viết tay (0.10.12)
+      ...(o.congCu
+        ? { tools: [{ name: o.congCu.ten, description: o.congCu.moTa, input_schema: o.congCu.khuon }], tool_choice: { type: "tool", name: o.congCu.ten } }
+        : {}),
     });
     for (let lan = 0; ; lan++) {
       const r = await net.fetch(`${API}/messages`, {
@@ -187,10 +247,11 @@ export class TramClaude {
       });
       const chu = await r.text();
       if (r.ok) {
-        const j = JSON.parse(chu) as { content?: { type: string; text?: string }[]; usage?: Record<string, number>; stop_reason?: string };
+        const j = JSON.parse(chu) as { content?: { type: string; text?: string; name?: string; input?: unknown }[]; usage?: Record<string, number>; stop_reason?: string };
         const usd = this.congTien(moHinh, j.usage ?? {});
         this.loiGanNhat = undefined;
-        return { chu: (j.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join(""), usd, dungVi: j.stop_reason };
+        const vao = o.congCu ? (j.content ?? []).find((b) => b.type === "tool_use" && b.name === o.congCu?.ten)?.input : undefined;
+        return { chu: (j.content ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "").join(""), usd, dungVi: j.stop_reason, vao };
       }
       if ((r.status === 429 || r.status >= 500) && lan < 4) {
         const doi = Number(r.headers.get("retry-after")) || 2 ** lan * 5;
@@ -273,8 +334,8 @@ export class TramClaude {
       "(6) khop_loi_doc: hình khớp lời đọc của cảnh. " +
       "Bỏ qua chữ \"Veo\" nhỏ mờ ở góc dưới bên phải và dấu sao Gemini mờ: đó là dấu bắt buộc của công cụ, được giữ. " +
       "Chỉ kết luận theo những gì thấy trong khung; chỗ không chắc thì nói không chắc, không đoán. " +
-      'Trả lời DUY NHẤT một khối JSON: {"dat": true|false, "muc": {"kien_truc": {"dat": bool, "ghi_chu": "..."}, "trang_phuc": {...}, "vat_chinh": {...}, "do_hien_dai": {...}, "meo_mo": {...}, "khop_loi_doc": {...}}, ' +
-      '"khung_loi": [số thứ tự khung có lỗi, từ 1], "dung_duoc_den_giay": số giây cuối còn dùng được hoặc null nếu dùng được hết, "tom_tat": "một câu tiếng Việt"}. ' +
+      "Ghi kết quả bằng công cụ ghi_ket_qua_soat: mỗi mục (kien_truc, trang_phuc, vat_chinh, do_hien_dai, meo_mo, khop_loi_doc) có dat và ghi_chu; " +
+      "khung_loi là số thứ tự khung có lỗi (từ 1); dung_duoc_den_giay là giây cuối còn dùng được hoặc null nếu dùng được hết; tom_tat một câu tiếng Việt. " +
       "dat = true chỉ khi mọi mục đạt. Ghi chú viết tiếng Việt, ngắn.";
     const chu = [
       moTaKhung,
@@ -285,8 +346,9 @@ export class TramClaude {
       o.canCo?.length ? `Cảnh phải có: ${o.canCo.join("; ")}.` : "",
       o.cam?.length ? `Cấm có: ${o.cam.join("; ")}.` : "",
     ].filter(Boolean).join("\n");
-    const kq = await this.goi({ moHinh: o.moHinh ?? "vua", heThong, noiDung: [anh, { type: "text", text: chu }], toiDa: 1500 });
-    const j = tachJson<{ dat: boolean; muc?: SoatClaude["muc"]; khung_loi?: number[]; dung_duoc_den_giay?: number | null; tom_tat?: string }>(kq.chu);
+    const kq = await this.goi({ moHinh: o.moHinh ?? "vua", heThong, noiDung: [anh, { type: "text", text: chu }], toiDa: 2000, congCu: CONG_CU_SOAT });
+    type KqSoat = { dat: boolean; muc?: SoatClaude["muc"]; khung_loi?: number[]; dung_duoc_den_giay?: number | null; tom_tat?: string };
+    const j = (kq.vao as KqSoat | undefined) ?? tachJson<KqSoat>(kq.chu);
     return {
       dat: !!j.dat,
       muc: j.muc ?? {},
@@ -308,7 +370,9 @@ export class TramClaude {
       if (n >= toiDa || !this.conTien()) break;
       for (const kq of c.ketQua) {
         if (n >= toiDa) break;
-        if (kq.soat || (kq as KetQua & { soatLoi?: string }).soatLoi || Date.parse(kq.luc) < moc || !fs.existsSync(kq.tep)) continue;
+        const k2 = kq as KetQua & { soatLoi?: string; soatLan?: number };
+        const loiDocJson = !!k2.soatLoi && /JSON|Expected|Unexpected/i.test(k2.soatLoi);
+        if (kq.soat || (k2.soatLoi && !loiDocJson) || (k2.soatLan ?? 0) >= 2 || Date.parse(kq.luc) < moc || !fs.existsSync(kq.tep)) continue;
         n += 1;
         try {
           const s = await this.soat({ tep: kq.tep, phim: c.phim, boiCanh: c.moTa, cauLenh: c.prompt, cam: c.neg ? [c.neg] : undefined });
@@ -317,7 +381,8 @@ export class TramClaude {
           if (tg) kq.tamGhep6 = tg;
           luuCanh(c, `Claude soát ${path.basename(kq.tep)}: ${s.dat ? "ĐẠT" : "SAI"} — ${s.tomTat}`);
         } catch (e) {
-          (kq as KetQua & { soatLoi?: string }).soatLoi = (e as Error).message.slice(0, 200);
+          k2.soatLoi = (e as Error).message.slice(0, 200);
+          k2.soatLan = (k2.soatLan ?? 0) + 1;
           luuCanh(c as CanhAi, `Claude soát lỗi: ${(e as Error).message.slice(0, 200)}`);
           if (/trần|tín dụng|401|khóa/i.test((e as Error).message)) break;
         }
@@ -420,7 +485,8 @@ export class TramClaude {
       "spectators on walls, modern hats or clothing, festival, reenactment, text, logos... những thứ hay lọt vào sai thời). " +
       "Ưu tiên cảnh rộng, đám đông, phong cảnh, hành động; tránh cận mặt người nói, chữ trên hình, tay thao tác phức tạp, người thật nổi tiếng. " +
       "Mỗi cảnh dùng cùng đoạn phong cách chung để liền mạch. Chỗ bối cảnh không đủ để chắc thì ghi vào can_kiem, không bịa. " +
-      'Trả DUY NHẤT JSON: {"canh": [{"so": ..., "soat": {"kien_truc": "...", "trang_phuc": "...", "vat_chinh": "...", "can_kiem": "..."}, "anh_khung": "English prompt for the first-frame image", "chuyen_dong": "English motion prompt (camera, action, 8 seconds)", "cam": "English negative list"}]}. Phần soat viết tiếng Việt.';
+      "Ghi kết quả bằng công cụ ghi_cau_lenh: mỗi cảnh có so, soat (kien_truc, trang_phuc, vat_chinh, can_kiem; viết tiếng Việt), anh_khung (English prompt for the first-frame image), " +
+      "chuyen_dong (English motion prompt: camera, action, 8 seconds), cam (English negative list).";
     const chu = [
       v.phim ? `Phim: ${String(v.phim)}` : "",
       v.boi_canh ? `Bối cảnh lịch sử đã kiểm (nguồn có tên): ${String(v.boi_canh)}` : "",
@@ -428,8 +494,8 @@ export class TramClaude {
       v.cam_chung ? `Cấm chung: ${String(v.cam_chung)}` : "",
       `Các cảnh: ${JSON.stringify(canh)}`,
     ].filter(Boolean).join("\n");
-    const kq = await this.goi({ moHinh: String(v.mo_hinh ?? "vua"), heThong, noiDung: [{ type: "text", text: chu }], toiDa: 12000 });
-    const j = tachJson<{ canh: Record<string, unknown>[] }>(kq.chu);
+    const kq = await this.goi({ moHinh: String(v.mo_hinh ?? "vua"), heThong, noiDung: [{ type: "text", text: chu }], toiDa: 12000, congCu: CONG_CU_CAU_LENH });
+    const j = (kq.vao as { canh: Record<string, unknown>[] } | undefined) ?? tachJson<{ canh: Record<string, unknown>[] }>(kq.chu);
     const md = (j.canh ?? [])
       .map((c) => `## Cảnh ${String(c.so)}\n- Soát: ${JSON.stringify(c.soat)}\n- Ảnh khung: ${String(c.anh_khung)}\n- Chuyển động: ${String(c.chuyen_dong)}\n- Cấm: ${String(c.cam)}\n`)
       .join("\n");
