@@ -45,3 +45,7 @@ Hình có hai chế độ: người dùng tự đưa, máy tự đưa (kho ngu�
 
 ## Giọng trên máy (bản máy tính, 21/12/2026 22h40)
 - `giong-may.ts`: hỏi trạng thái, cài, đọc qua cầu nối `ntsTram`; `chiaPhuDe` cắt câu dài thành dòng phụ đề ngắn theo số tiếng. Thẻ Dựng tự động có khung "Giọng đọc": có khóa Gemini thì dùng Gemini; bản máy tính chưa cài thì nút "Cài giọng đọc trên máy" (thanh tiến độ); đã cài thì chọn Thiện Minh / Ngọc Linh và đọc offline. Lõi: `nts-desktop/tram/giong-may.ts`, ghi chú ở `giong-cong-cong/README.md`.
+
+## Giọng nhẹ trong trình duyệt (22/12/2026 21h)
+- `giong-trinh-duyet.ts`: Piper vi_VN vais1000 (MIT, dữ liệu VAIS-1000 CC BY 4.0) chạy bằng onnxruntime-web; đổi chữ ra âm bằng piper_phonemize WASM (có espeak-ng GPL-3.0, tải riêng, ghi giấy phép và nguồn trên màn hình). Lần đầu tải khoảng 80–90 MB, lưu Cache Storage. Thẻ Dựng tự động: không có khóa Gemini và chưa có giọng trên máy thì ô "Giọng nhẹ" bật sẵn.
+- Thử trong Chromium không giao diện (tệp chạy, mô hình phục vụ tại chỗ): 3 câu ra 10 giây tiếng, mốc câu, lặng 0,45/0,9 giây đúng.

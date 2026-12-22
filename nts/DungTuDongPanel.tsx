@@ -11,6 +11,7 @@ import { toast } from "../stores/notification-store";
 import { insertTimelineOverlay } from "../stores/project/insert-timeline-overlay";
 import { canBangDong, soTieng, tachCau, taoGiongViet, taoSrt, type Cau } from "./giong-viet";
 import { chuanHoa, tuDienRieng } from "./tu-dong/chuan-hoa";
+import { docGiongTrinhDuyet, GIAY_PHEP as GIAY_PHEP_GIONG_NHE } from "./tu-dong/giong-trinh-duyet";
 import { caiGiongMay, coGiongMay, docGiongMay, GIONG_MAY, trangThaiGiongMay, type TrangThaiGiongMay } from "./tu-dong/giong-may";
 import { datKhoaPro, HetLuot, khoaPro, layLuot, nhanLuotThuong, trangPro, trangXemQuangCao, type Luot } from "./tu-dong/may-chu";
 import { thoiGianCanh } from "./phim-de-tai";
@@ -89,6 +90,13 @@ export const DungTuDongPanel: React.FC = () => {
   const [oPro, setOPro] = useState(() => khoaPro());
   const hopBao = useRef<HTMLDivElement>(null);
   const [giongMay, setGiongMay] = useState<TrangThaiGiongMay | null>(null);
+  const [giongNhe, setGiongNhe] = useState(() => {
+    try {
+      return localStorage.getItem("nts-giong-nhe") !== "0";
+    } catch {
+      return true;
+    }
+  });
   const giongMayTen = (GIONG_MAY as readonly string[]).includes(mau.giong.ten) ? mau.giong.ten : "Thiện Minh";
   // bản máy tính: xem giọng trên máy đã cài chưa; đang cài, đang đọc thì cứ 1,5 giây xem lại tiến độ
   useEffect(() => {
@@ -207,6 +215,12 @@ export const DungTuDongPanel: React.FC = () => {
         tong = g.thoiLuong;
         wav = g.wav;
         if (g.nghiHong) toast.error("Có câu đọc chưa chuẩn", `${g.nghiHong} câu đã đọc lại 3 lần mà máy vẫn nghi; nghe lại trước khi đăng.`);
+      } else if (giongNhe) {
+        const g = await docGiongTrinhDuyet(kb.canh.map((c) => c.loi), setBan, sig);
+        tg = thoiGianCanh(kb.canh.map(sangCanh), g.cauCau, g.thoiLuong);
+        cau = g.cau;
+        tong = g.thoiLuong;
+        wav = g.wav;
       } else {
         ({ tg, cau, tong } = thoiGianKhongGiong(kb.canh));
       }
@@ -305,7 +319,7 @@ export const DungTuDongPanel: React.FC = () => {
       const thieu = doan.length - 2 - daDungHinh.length;
       toast.success(
         "Đã dựng xong",
-        `${kb.canh.length} cảnh, ${Math.round(TIT + tong + CUOI)} giây${wav ? "" : coGiongMay() ? ", chưa có giọng (cài giọng trên máy hoặc dán khóa Gemini)" : ", chưa có giọng (cần khóa Gemini hoặc bản máy tính)"}${thieu > 0 ? `; ${thieu} cảnh chưa tìm được hình, đang là tấm chữ` : ""}.`,
+        `${kb.canh.length} cảnh, ${Math.round(TIT + tong + CUOI)} giây${wav ? "" : coGiongMay() ? ", chưa có giọng (cài giọng trên máy, bật giọng nhẹ hoặc dán khóa Gemini)" : ", chưa có giọng (bật giọng nhẹ hoặc dán khóa Gemini)"}${thieu > 0 ? `; ${thieu} cảnh chưa tìm được hình, đang là tấm chữ` : ""}.`,
       );
     } catch (e) {
       if (e instanceof HetLuot) {
@@ -449,8 +463,27 @@ export const DungTuDongPanel: React.FC = () => {
             </span>
             {giongMay?.loi && <span className="block text-[10px] text-red-300">Lần cài trước lỗi: {giongMay.loi.slice(-200)}</span>}
           </div>
-        ) : (
-          <span className="block text-[10px] text-fg-3">Dán khóa Gemini để có giọng đọc, hoặc dùng bản máy tính (giọng đọc trên máy, miễn phí).</span>
+        ) : null}
+        {!khoaGemini.trim() && !(giongMay?.sanSang && !giongMay.dangLam) && (
+          <label className="mt-1 flex items-start gap-2 text-[11px]">
+            <input
+              type="checkbox"
+              checked={giongNhe}
+              onChange={(e) => {
+                const v = e.currentTarget.checked;
+                setGiongNhe(v);
+                try {
+                  localStorage.setItem("nts-giong-nhe", v ? "1" : "0");
+                } catch {
+                  /* bỏ qua */
+                }
+              }}
+            />
+            <span>
+              Giọng nhẹ đọc ngay trong trình duyệt (miễn phí, tải khoảng 80 MB lần đầu)
+              <span className="block text-[9px] text-fg-3">{GIAY_PHEP_GIONG_NHE}</span>
+            </span>
+          </label>
         )}
       </div>
 
