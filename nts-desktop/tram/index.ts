@@ -6,6 +6,7 @@ import path from "node:path";
 import { anhChup, batDau, caiDat, claude, dung, kaggle, luuCaiDat, modal, motLuot, themTuGiaoDien, zerogpu } from "./dieu-phoi";
 import { thuMucViec } from "./tram-claude";
 import { duongDan, ghiNhatKy, khiKhoDoi, khoGoc, tenAnToan } from "./kho";
+import { BAN_THU } from "./ban-thu";
 import { MOI_TRAM, type TramId } from "./kieu";
 import { caiGiongMay, docGiongMay, khiGiongMayDoi, trangThaiGiongMay, type CauCanDoc } from "./giong-may";
 
@@ -159,7 +160,7 @@ export function batDauTramAi(): void {
     return shell.openExternal(u);
   });
 
-  batDau();
+  if (!BAN_THU) batDau(); // bản thử không nhận việc của xưởng
 }
 
 export function dungTramAi(): void {

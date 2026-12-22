@@ -3,6 +3,7 @@
 import { app } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { BAN_THU } from "./ban-thu";
 import type { CanhAi, KetQua, TramId } from "./kieu";
 
 const GOC_XUONG = "D:\\VIET NAM TIEU DIEM\\APP NTS DUNG PHIM";
@@ -14,6 +15,7 @@ export function khoGoc(): string {
   if (goc) return goc;
   const tuDat = process.env.NTS_KHO_CANH;
   if (tuDat) goc = tuDat;
+  else if (BAN_THU) goc = path.join(app.getPath("userData"), "canh-ai");
   else if (process.platform === "win32" && fs.existsSync(GOC_XUONG)) goc = path.join(GOC_XUONG, "canh-ai");
   else goc = path.join(app.getPath("userData"), "canh-ai");
   for (const d of ["phieu", "phieu/da-nhan", "phieu/loi", "canh", "video", "anh", "tam", "nhan"]) {

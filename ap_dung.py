@@ -5,11 +5,14 @@ Chạy: python3 ap_dung.py <thư mục mã OpenReel>
 Mỗi thay đổi kiểm tra chuỗi gốc có đúng một lần; không khớp thì dừng với lỗi
 (để biết bản OpenReel đã đổi, không âm thầm bỏ qua).
 """
-import json, pathlib, re, shutil, sys
+import json, os, pathlib, re, shutil, sys
 
 UP = pathlib.Path(sys.argv[1]).resolve()
-TEN = "NTS Dựng Phim"
-TEN_DAI = "NTS Dựng Phim · Nguyen Toan Studio"
+# Bản thử app bản công cộng (NTS_BAN_THU=1): tên khác, cài song song, không đụng việc của xưởng (22/12/2026).
+BAN_THU = os.environ.get("NTS_BAN_THU") == "1"
+TEN = "NTS Dựng Phim Thử" if BAN_THU else "NTS Dựng Phim"
+TEN_DAI = f"{TEN} · Nguyen Toan Studio"
+DUOI = "-Thu" if BAN_THU else ""
 
 
 def sua(rel, cu, moi, so_lan=1):
@@ -117,12 +120,12 @@ sua(gp, '          {tab === "voice" ? (\n            <TextToSpeechPanel />',
 #     và tắt gửi báo lỗi về máy chủ OpenReel. Không ảnh hưởng bản trang web.
 dk = "apps/desktop"
 if (UP / dk).is_dir():
-    sua(f"{dk}/electron-builder.yml", "appId: video.openreel.desktop", "appId: vn.nguyentoanstudio.dungphim")
-    sua(f"{dk}/electron-builder.yml", "productName: OpenReel\n", f"productName: {TEN}\nexecutableName: NTS-Dung-Phim\n"
+    sua(f"{dk}/electron-builder.yml", "appId: video.openreel.desktop", "appId: vn.nguyentoanstudio.dungphim" + (".thu" if BAN_THU else ""))
+    sua(f"{dk}/electron-builder.yml", "productName: OpenReel\n", f"productName: {TEN}\nexecutableName: NTS-Dung-Phim{DUOI}\n"
         # Tên gói trong bản đóng gói: thư mục cài và thư mục dữ liệu mang tên mình (không còn @openreel/desktop)
-        f"extraMetadata:\n  name: nts-dung-phim\n  productName: {TEN}\n")
+        f"extraMetadata:\n  name: nts-dung-phim{DUOI.lower()}\n  productName: {TEN}\n")
     sua(f"{dk}/electron-builder.yml", "artifactName: ${productName}-${version}-${arch}.${ext}",
-        "artifactName: NTS-Dung-Phim-${version}-${arch}.${ext}")
+        "artifactName: NTS-Dung-Phim" + DUOI + "-${version}-${arch}.${ext}")
     sua(f"{dk}/electron-builder.yml",
         "publish:\n  provider: generic\n  url: https://github.com/Augani/openreel-video/releases/latest/download\n  channel: latest\n",
         "publish: null\n")
@@ -149,8 +152,8 @@ if (UP / dk).is_dir():
         'publicOrigin: "https://dung-phim.toannguyen210579.workers.dev",')
 # 11. Thư mục theo dõi để xuất (11/12/2026): lần đầu chạy trên máy có ổ D của xưởng phim thì tự đặt sẵn thư mục
 #     D:\VIET NAM TIEU DIEM\APP NTS DUNG PHIM\hang-dung: thả tệp dự án .oreel vào là app tự xuất MP4 1080p vào hang-dung\xong.
-#     Chỉ ghi khi chưa có tệp cấu hình thư mục theo dõi (không đè cấu hình người dùng đã đặt).
-if (UP / dk).is_dir():
+#     Chỉ ghi khi chưa có tệp cấu hình thư mục theo dõi (không đè cấu hình người dùng đã đặt). Bản thử không đặt.
+if (UP / dk).is_dir() and not BAN_THU:
     sua(f"{dk}/src/main/watch/ipc.ts",
         '  const userData = app.getPath("userData");\n  ledger = new Ledger(',
         r'''  const userData = app.getPath("userData");
@@ -187,6 +190,9 @@ if (UP / dk).is_dir():
 if (UP / dk).is_dir():
     shutil.copytree(GOC / "nts-desktop/tram", UP / dk / "src/main/nts-tram", dirs_exist_ok=True)
     print("đã chép nts-desktop/tram vào", dk + "/src/main/nts-tram")
+    if BAN_THU:
+        (UP / dk / "src/main/nts-tram/ban-thu.ts").write_text("export const BAN_THU: boolean = true;\n", encoding="utf-8")
+        print("bản thử: BAN_THU = true")
     sua(f"{dk}/src/main/index.ts",
         'import { registerWatchFoldersIpc, startWatchFolders, stopWatchFolders } from "./watch/ipc";\n',
         'import { registerWatchFoldersIpc, startWatchFolders, stopWatchFolders } from "./watch/ipc";\n'
@@ -253,7 +259,7 @@ if (UP / dk).is_dir():
 #     toàn đi". App tự hỏi nhánh dung-phim-ban-windows (tệp phien-ban.json do bản dựng ghi), có bản mới thì tự tải, kiểm mã
 #     băm, chờ lúc rảnh (hàng dựng trống, không cảnh AI đang làm, máy không ai đụng 10 phút; hoặc có tệp cai-ngay.txt) rồi tự
 #     cài im lặng và mở lại. Bộ cập nhật gốc của OpenReel vẫn tắt (mục 3).
-if (UP / dk).is_dir():
+if (UP / dk).is_dir() and not BAN_THU:
     shutil.copytree(GOC / "nts-desktop/cap-nhat", UP / dk / "src/main/nts-cap-nhat", dirs_exist_ok=True)
     print("đã chép nts-desktop/cap-nhat vào", dk + "/src/main/nts-cap-nhat")
     sua(f"{dk}/src/main/index.ts",

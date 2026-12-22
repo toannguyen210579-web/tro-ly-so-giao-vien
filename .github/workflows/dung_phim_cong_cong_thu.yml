@@ -1,0 +1,118 @@
+name: Dựng phim bản công cộng - đóng gói bản thử Windows
+
+# Bản thử của app bản công cộng: "NTS Dựng Phim Thử" (NTS_BAN_THU=1), cài song song với app NTS Dựng Phim
+# của xưởng (appId, tên, thư mục dữ liệu riêng; không nhận việc xưởng, không tự cập nhật, không theo dõi hang-dung).
+# Chạy khi đẩy nhánh ban-cong-cong có sửa nts/, nts-desktop/, ap_dung.py hoặc tệp này; hoặc bấm chạy tay.
+# Không ký số (chứng chỉ ký mã tốn tiền); không có bí mật nào; chỉ quyền đọc.
+# Kết quả: tệp cài NTS-Dung-Phim-<phiên bản>-x64.exe ở artifact "ban-windows" (giữ 14 ngày).
+on:
+  push:
+    branches: [ban-cong-cong]
+    paths:
+      - "nts/**"
+      - "nts-desktop/**"
+      - "ap_dung.py"
+      - ".github/workflows/dung_phim_cong_cong_thu.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: dung-phim-cong-cong-thu
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      NODE_OPTIONS: --max-old-space-size=8192
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ta
+      - name: Lấy mã OpenReel
+        run: |
+          mkdir up && cd up && git init -q && git remote add origin https://github.com/Augani/openreel-video.git
+          git fetch -q --depth 1 origin "$(cat ../ta/UPSTREAM_COMMIT)" && git checkout -q FETCH_HEAD
+          git log -1 --format='%H %ci %s'
+      - name: Áp bản sửa (bản thử)
+        env:
+          NTS_BAN_THU: "1"
+        run: |
+          python ta/ap_dung.py up
+          grep -q "boolean = true" up/apps/desktop/src/main/nts-tram/ban-thu.ts
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cài thư viện
+        working-directory: up
+        run: pnpm install --frozen-lockfile 2>&1 | tail -30
+      - name: Cài thư viện riêng của Trạm cảnh AI (Modal cho JavaScript, ngoài lockfile pnpm)
+        working-directory: up/apps/desktop
+        run: |
+          mkdir -p nts-vendor && cp ../../../ta/nts-desktop/tram-vendor/package.json ../../../ta/nts-desktop/tram-vendor/package-lock.json nts-vendor/
+          cd nts-vendor && npm ci --no-audit --no-fund 2>&1 | tail -5 && ls node_modules/modal/dist
+      - name: Dựng tệp wasm
+        working-directory: up
+        run: pnpm build:wasm 2>&1 | tail -20
+      - name: Dựng giao diện (chế độ máy tính)
+        working-directory: up/apps/web
+        run: OPENREEL_DESKTOP=1 pnpm exec vite build 2>&1 | tail -15
+      - name: Tải ffmpeg cho Windows
+        working-directory: up/apps/desktop
+        run: node scripts/fetch-ffmpeg.mjs 2>&1 | tail -10
+      - name: Dựng phần lõi
+        working-directory: up/apps/desktop
+        run: |
+          pnpm exec tsup 2>&1 | tail -10
+          # Trạm cảnh AI phải nằm trong phần lõi (mã Python các trạm, bộ Modal)
+          grep -c "TokenFlowCreate" dist/main/index.js && grep -c "enable_model_cpu_offload" dist/main/index.js
+          # Xuất nhanh bằng ffmpeg (0.10.3) phải nằm trong phần lõi
+          grep -c "nts-xuat-nhanh" dist/main/index.js && grep -c "fontsdir=phong" dist/main/index.js
+          # Bản thử không có bộ tự cập nhật của xưởng
+          ! grep -q "khong-tu-cap-nhat.txt" dist/main/index.js
+      - name: Đóng gói tệp cài
+        working-directory: up/apps/desktop
+        run: pnpm exec electron-builder --win nsis --x64 --publish never 2>&1 | tail -40
+      - name: Kiểm kết quả
+        working-directory: up/apps/desktop
+        run: |
+          ls -la release
+          ls release/win-unpacked | head -40
+          ls release/win-unpacked/resources/bin/*/ || true
+          test -f release/NTS-Dung-Phim-Thu-*-x64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ban-thu-windows
+          path: up/apps/desktop/release/NTS-Dung-Phim-Thu-*-x64.exe
+          retention-days: 14
+          compression-level: 0
+
+  # Chép tệp cài (cắt phần 45 MB) vào nhánh riêng ban-cong-cong-ban-thu (KHÔNG phải dung-phim-ban-windows của app xưởng).
+  nhanh:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ban-thu-windows
+          path: ban
+      - name: Đưa vào nhánh ban-cong-cong-ban-thu
+        shell: bash
+        run: |
+          cd ban && f=$(ls NTS-Dung-Phim-Thu-*-x64.exe) && sha256sum "$f" > "$f.sha256" && split -b 45m -d -a 2 "$f" "$f.phan" && rm "$f" && ls -la
+          git init -q && git checkout -q -b ban-cong-cong-ban-thu
+          git config user.name "dung-phim-bot"; git config user.email "dung-phim-bot@users.noreply.github.com"
+          git add . && git commit -qm "Bản thử Windows ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ban-cong-cong-ban-thu
