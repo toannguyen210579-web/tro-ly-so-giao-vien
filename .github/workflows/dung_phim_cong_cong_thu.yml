@@ -108,6 +108,16 @@ jobs:
         with:
           name: ban-thu-windows
           path: ban
+      - name: Đăng bản phát hành thử ban-thu-cong-cong (tệp cài nguyên khối, tải thẳng được)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ban && f=$(ls NTS-Dung-Phim-Thu-*-x64.exe)
+          gh release delete ban-thu-cong-cong --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create ban-thu-cong-cong "$f" --prerelease -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "NTS Dựng Phim Thử (bản công cộng) ${GITHUB_SHA::7}" \
+            --notes "Bản thử app NTS Dựng Phim bản công cộng, cài song song với app NTS Dựng Phim của xưởng (tên, dữ liệu riêng). Chưa ký số."
       - name: Đưa vào nhánh ban-cong-cong-ban-thu
         shell: bash
         run: |
