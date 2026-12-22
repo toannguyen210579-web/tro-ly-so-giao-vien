@@ -111,8 +111,9 @@ sua(gp, 'import { translateNow } from "@openreel/i18n/translate";\n',
     'import { translateNow } from "@openreel/i18n/translate";\nimport { BanDoPanel } from "../../nts/BanDoPanel";\nimport { DungTuDongPanel } from "../../nts/DungTuDongPanel";\nimport { PhimDeTaiPanel } from "../../nts/PhimDeTaiPanel";\nimport { TramAiPanel } from "../../nts/TramAiPanel";\n')
 # hai thẻ của mình đứng đầu hàng thẻ (hàng thẻ hẹp, thẻ cuối hay bị khuất)
 sua(gp, '        options={[\n          { value: "image", label: "Image" },',
-    '        options={[\n          { value: "tudong", label: "Dựng tự động" },\n          { value: "detai", label: "Đề tài" },\n'
-    + ('' if BAN_THU else '          { value: "tram", label: "Trạm AI" },\n')  # bản thử (bản công cộng) không có Trạm AI của xưởng
+    '        options={[\n          { value: "tudong", label: "Dựng tự động" },\n'
+    # bản thử (bản công cộng): không có thẻ Đề tài (công cụ cũ của xưởng, trùng việc với Dựng tự động) và Trạm AI của xưởng
+    + ('' if BAN_THU else '          { value: "detai", label: "Đề tài" },\n          { value: "tram", label: "Trạm AI" },\n')
     + '          { value: "bando", label: "Bản đồ" },\n          { value: "image", label: "Image" },')
 # mở mục Tạo AI là thấy ngay thẻ Đề tài
 sua(gp, '  const [tab, setTab] = useState("image");', '  const [tab, setTab] = useState("tudong");')
