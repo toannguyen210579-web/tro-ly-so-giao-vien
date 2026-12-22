@@ -12,3 +12,7 @@ Thử dây chuyền 21/12 21h45 (Colab, VieNeu Ngọc Linh, 12 câu khó): 11 c�
 - Lõi: `nts-desktop/tram/giong-may.ts` (kênh `nts-tram:giong-may-trang-thai|cai|doc`); mã chạy là bản chép `nts-desktop/tram/py/doc_tung_cau.py` (sửa ở đây thì chép sang đó).
 - Cài lần đầu vào thư mục dữ liệu app `giong-may/`: Python dựng sẵn python-build-standalone 20261026 (CPython 3.12.16, bản stripped; không có thì hỏi bản mới nhất trên GitHub), giải nén bằng `tar` (Windows 10 trở lên có sẵn), `pip install` gói tối thiểu + `vieneu==3.9.0 --no-deps` (không kéo gradio, librosa, torch), thử đọc một câu để tải mô hình vào `giong-may/hf`. Đọc sau đó chạy offline (`HF_HUB_OFFLINE=1`).
 - Thử trên máy làm việc Linux: tải Python, giải nén, cài gói đạt (Python + gói khoảng 355 MB); bước tải mô hình không thử được vì máy làm việc chặn Hugging Face (máy người dùng không bị). Đường đọc đã thử với mô hình giả: tiến độ từng câu, lặng 0,45/0,9 giây, mốc câu, trả WAV đúng.
+
+## Dùng cho phim kênh lịch sử (anh dặn 22/12/2026 20h53: "để cho phim sắp tới sử dụng giọng đó luôn")
+- Từ phim Đinh Bộ Lĩnh (đăng 25/12), bản Việt đọc bằng dây chuyền này: VieNeu Thiện Minh + Ngọc Linh như đã chốt 8/12 (mỗi câu ghi `"giong"` theo chương), chữ đã chuẩn hóa ở trường `doc`, chạy `--nghe` để máy nghe soát và đọc lại câu hỏng, ra WAV −16 LUFS + mốc từng câu.
+- Chạy trên Colab (đã làm 21/12): tải `doc_tung_cau.py` + tệp việc vào bảng Tệp, `python doc_tung_cau.py viec.json ra --nghe`, tải zip về Downloads. Việc `giong` của app 0.10.13 chưa có dây chuyền này (cần bản 0.10.14 trở lên).

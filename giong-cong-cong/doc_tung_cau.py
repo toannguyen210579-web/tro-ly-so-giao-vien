@@ -29,18 +29,24 @@ class VieNeu:
     def __init__(self, giong):
         from vieneu import Vieneu
         self.tts = Vieneu(backend="onnx")
-        ma = giong
+        self._ds = []
         try:
-            for v in self.tts.list_preset_voices():
-                if isinstance(v, (list, tuple)) and any(giong in str(x) for x in v):
-                    ma = v[-1]
+            self._ds = list(self.tts.list_preset_voices())
         except Exception:
             pass
-        self.giong = ma
+        self.giong = self.ma(giong)
         self.sr = getattr(self.tts, "sample_rate", None)
 
-    def doc(self, text, nhiet):
-        au = np.asarray(self.tts.infer(text, voice=self.giong, temperature=nhiet), dtype=np.float32).reshape(-1)
+    def ma(self, ten):
+        """Tên giọng (Thiện Minh, Ngọc Linh...) ra mã giọng có sẵn của VieNeu."""
+        for v in self._ds:
+            if isinstance(v, (list, tuple)) and any(ten in str(x) for x in v):
+                return v[-1]
+        return ten
+
+    def doc(self, text, nhiet, giong=None):
+        g = self.ma(giong) if giong else self.giong
+        au = np.asarray(self.tts.infer(text, voice=g, temperature=nhiet), dtype=np.float32).reshape(-1)
         sr = self.sr or (48000 if len(au) > 0 else SR)
         return au, sr
 
@@ -213,10 +219,10 @@ def danh_gia(y, text, may_nghe):
     return diem, ly_do, cer, nghe
 
 
-def doc_mot_cau(may, text, may_nghe):
+def doc_mot_cau(may, text, may_nghe, giong=None):
     tot = None
     for lan, nhiet in enumerate(NHIET):
-        au, sr = may.doc(text, nhiet)
+        au, sr = may.doc(text, nhiet, giong)
         y = cat_lang(ve_sr(au, sr))
         diem, ly_do, cer, nghe = danh_gia(y, text, may_nghe)
         if tot is None or diem < tot["diem"]:
@@ -269,7 +275,7 @@ def main():
     for i, c in enumerate(cau):
         text = c.get("doc") or c["text"]
         t0 = time.time()
-        r = doc_mot_cau(may, text, may_nghe)
+        r = doc_mot_cau(may, text, may_nghe, c.get("giong"))  # phim hai giọng: mỗi câu có thể ghi giọng riêng
         cac.append(r["y"])
         kq.append({"text": c["text"], "lan_doc": r["lan"], "nghi_hong": r["ly_do"], "sai_chu": r["cer"], "giay_doc": round(time.time() - t0, 2)})
         print(f"TIEN_DO {i + 1}/{len(cau)}", flush=True)  # app máy tính đọc dòng này để hiện tiến độ
