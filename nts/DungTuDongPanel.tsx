@@ -352,11 +352,12 @@ export const DungTuDongPanel: React.FC = () => {
         </span>
       </div>
 
-      {!khoaGemini && (
+      {/* Chỉ báo khi không có giọng nào: AI viết kịch bản đã đi qua máy chủ của app, không cần khóa Gemini */}
+      {!khoaGemini.trim() && !giongMay?.sanSang && !giongNhe && (
         <div className="rounded-[7px] border border-amber-500/30 bg-status-warning/10 p-2 text-[10px] text-amber-300">
           {laBanMayTinh()
-            ? "Chưa có khóa Gemini: AI chưa viết được kịch bản và chưa đọc được giọng. Dán kịch bản vẫn dựng được phim có phụ đề, chưa có giọng."
-            : "Chưa có khóa Gemini (dán ở Âm thanh > Lời thuyết minh). Dán kịch bản vẫn dựng được phim có phụ đề, chưa có giọng."}
+            ? "Chưa có giọng đọc: bấm \"Cài giọng đọc trên máy\" ở khung Giọng đọc (một lần), hoặc bật giọng nhẹ. Không có giọng thì phim chỉ có phụ đề."
+            : "Chưa có giọng đọc: bật \"Giọng nhẹ\" ở khung Giọng đọc để app đọc ngay trên điện thoại. Không có giọng thì phim chỉ có phụ đề."}
         </div>
       )}
 

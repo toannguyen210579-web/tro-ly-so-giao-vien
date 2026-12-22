@@ -270,4 +270,25 @@ if (UP / dk).is_dir() and not BAN_THU:
     sua(f"{dk}/src/main/index.ts", "  setTimeout(() => batDauTramAi(), 3000);\n",
         "  setTimeout(() => batDauTramAi(), 3000);\n  batDauTuCapNhat();\n")
     sua(f"{dk}/src/main/index.ts", "  dungTramAi();\n", "  dungTramAi();\n  dungTuCapNhat();\n")
+# 16. Bản công cộng trên điện thoại (22/12/2026): mở app là vào thẳng thẻ "Dựng tự động" (mục Tạo AI), mỗi phiên một lần,
+#     không phải tìm trong "Tìm công cụ". Chỉ khi trình dựng ở chế độ điện thoại; máy tính, bản xưởng không đổi.
+ei = f"{web}/src/components/editor/EditorInterface.tsx"
+sua(ei, 'import React, { useEffect, useState, useRef, useCallback } from "react";\n',
+    'import React, { useEffect, useState, useRef, useCallback } from "react";\n'
+    'import { useEditorWorkspaceStore as ntsWorkspace } from "../../stores/editor-workspace-store";\n')
+sua(ei, '  const [compactPanel, setCompactPanel] = useState<"timeline" | "media" | "inspector" | "chat">("timeline");\n',
+    '  const [compactPanel, setCompactPanel] = useState<"timeline" | "media" | "inspector" | "chat">("timeline");\n'
+    '  // NTS Dựng Phim: điện thoại vào thẳng thẻ "Dựng tự động" (mỗi phiên một lần)\n'
+    '  useEffect(() => {\n'
+    '    if (!phone) return;\n'
+    '    try {\n'
+    '      if (sessionStorage.getItem("nts-mo-dung-tu-dong")) return;\n'
+    '      sessionStorage.setItem("nts-mo-dung-tu-dong", "1");\n'
+    '    } catch {\n'
+    '      // không có sessionStorage thì vẫn mở\n'
+    '    }\n'
+    '    setCompactPanel("media");\n'
+    '    ntsWorkspace.getState().setSection("ai");\n'
+    '  }, [phone]);\n')
+
 print("XONG")
