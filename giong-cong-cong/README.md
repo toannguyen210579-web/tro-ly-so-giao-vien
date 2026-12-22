@@ -15,4 +15,5 @@ Thử dây chuyền 21/12 21h45 (Colab, VieNeu Ngọc Linh, 12 câu khó): 11 c�
 
 ## Dùng cho phim kênh lịch sử (anh dặn 22/12/2026 20h53: "để cho phim sắp tới sử dụng giọng đó luôn")
 - Từ phim Đinh Bộ Lĩnh (đăng 25/12), bản Việt đọc bằng dây chuyền này: VieNeu Thiện Minh + Ngọc Linh như đã chốt 8/12 (mỗi câu ghi `"giong"` theo chương), chữ đã chuẩn hóa ở trường `doc`, chạy `--nghe` để máy nghe soát và đọc lại câu hỏng, ra WAV −16 LUFS + mốc từng câu.
+- Giọng tách bạch (anh dặn 22/12/2026 21h01: "Giọng phải khác", "chọn giọng tương tự giọng của mình nhưng không cùng giọng"): Thiện Minh, Ngọc Linh chỉ dùng cho phim hai kênh lịch sử; app bản công cộng dùng Thanh Bình (nam Bắc, kể chuyện) + Quỳnh Anh (nữ Bắc, đọc truyện) cùng mô hình VieNeu.
 - Chạy trên Colab (đã làm 21/12): tải `doc_tung_cau.py` + tệp việc vào bảng Tệp, `python doc_tung_cau.py viec.json ra --nghe`, tải zip về Downloads. Việc `giong` của app 0.10.13 chưa có dây chuyền này (cần bản 0.10.14 trở lên).

@@ -26,7 +26,9 @@ export async function trangThaiGiongMay(): Promise<TrangThaiGiongMay | null> {
 
 export const caiGiongMay = () => goiTram<TrangThaiGiongMay>("giong-may-cai");
 
-export const GIONG_MAY = ["Thiện Minh", "Ngọc Linh"] as const;
+/** Giọng của bản công cộng: cùng kiểu với giọng phim của mình (nam Bắc kể chuyện, nữ Bắc đọc truyện)
+ *  nhưng KHÁC giọng: Thiện Minh, Ngọc Linh để riêng cho phim hai kênh lịch sử (anh dặn 22/12/2026 21h01). */
+export const GIONG_MAY = ["Thanh Bình", "Quỳnh Anh"] as const;
 
 /** Chia một câu dài thành các dòng phụ đề ngắn, thời gian chia theo số tiếng. */
 export function chiaPhuDe(text: string, bd: number, kt: number, toiDa = 12): Cau[] {

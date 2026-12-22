@@ -97,7 +97,7 @@ export const DungTuDongPanel: React.FC = () => {
       return true;
     }
   });
-  const giongMayTen = (GIONG_MAY as readonly string[]).includes(mau.giong.ten) ? mau.giong.ten : "Thiện Minh";
+  const giongMayTen = (GIONG_MAY as readonly string[]).includes(mau.giong.ten) ? mau.giong.ten : GIONG_MAY[0];
   // bản máy tính: xem giọng trên máy đã cài chưa; đang cài, đang đọc thì cứ 1,5 giây xem lại tiến độ
   useEffect(() => {
     if (!coGiongMay()) return;

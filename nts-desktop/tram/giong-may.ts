@@ -197,7 +197,7 @@ export function caiGiongMay(): Promise<void> {
       datTrangThai({ buoc: "Tải mô hình giọng (khoảng 500 MB)", phanTram: 48 });
       const ma = ghiMaPy();
       const thu = path.join(goc, "thu.json");
-      fs.writeFileSync(thu, JSON.stringify({ giong: "Thiện Minh", cau: [{ text: "Xin chào, giọng đọc đã sẵn sàng." }] }), "utf8");
+      fs.writeFileSync(thu, JSON.stringify({ giong: "Thanh Bình", cau: [{ text: "Xin chào, giọng đọc đã sẵn sàng." }] }), "utf8");
       const w = await chay(pythonExe(), [ma, thu, path.join(goc, "thu")], {
         env: moiTruongPy(),
         gioiHanGiay: 3600,
@@ -234,7 +234,7 @@ export interface KetQuaGiongMay {
 let hangDoc: Promise<unknown> = Promise.resolve();
 
 /** Đọc cả lời phim bằng giọng trên máy. Chạy lần lượt (một lượt đọc mỗi lúc). */
-export function docGiongMay(cau: CauCanDoc[], giong = "Thiện Minh"): Promise<KetQuaGiongMay> {
+export function docGiongMay(cau: CauCanDoc[], giong = "Thanh Bình"): Promise<KetQuaGiongMay> {
   const viec = hangDoc.then(async () => {
     if (!trangThaiGiongMay().sanSang) throw new Error("Giọng trên máy chưa cài.");
     const tam = fs.mkdtempSync(path.join(os.tmpdir(), "nts-giong-"));
