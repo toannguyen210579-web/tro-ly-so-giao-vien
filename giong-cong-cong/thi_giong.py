@@ -103,7 +103,7 @@ class HeVieNeu:
         except Exception:
             ds = []
         self.giong = []
-        for muon in ("Thiện Minh", "Ngọc Linh"):
+        for muon in os.environ.get("THI_GIONG_VN", "Thiện Minh,Ngọc Linh").split(","):
             ma = muon
             for v in ds or []:
                 if isinstance(v, (list, tuple)) and any(muon in str(x) for x in v):
