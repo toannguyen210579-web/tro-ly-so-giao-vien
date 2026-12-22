@@ -21,6 +21,7 @@ import { GIOI_HAN_DIEN_THOAI_GIAY, type CanhTuDong, type KichBanTuDong } from ".
 import { ghiCongGop, tuLieuNguoiDung, type TuLieu } from "./tu-dong/nguon-hinh";
 import { laDienThoai, luuMau, mauDangDung, type MauKenh } from "./tu-dong/mau-kenh";
 import { chonHinh, dungDoanCanh, dungTamChu, laKichBanDan, lapKichBan, sangCanh, taiHinh, type CheDoHinh } from "./tu-dong/dung";
+import { chiaSeHoacTai, xuatPhim } from "./tu-dong/xuat";
 
 const oNhap =
   "h-8 w-full min-w-0 rounded-[7px] border border-border bg-bg-1 px-2 text-[12px] text-fg-2 outline-none focus:border-accent";
@@ -120,6 +121,9 @@ export const DungTuDongPanel: React.FC = () => {
     if (loi || hetLuot) hopBao.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [loi, hetLuot]);
   const [kq, setKq] = useState<{ kb: KichBanTuDong; nguon: string; giay: number } | null>(null);
+  // xuất một chạm: tiến độ 0..1, tệp đã xuất (điện thoại, trình duyệt) để chia sẻ lại
+  const [xuat, setXuat] = useState<{ phan: number; buoc: string } | null>(null);
+  const [tepXuat, setTepXuat] = useState<File | null>(null);
   const dung = useRef<AbortController | null>(null);
   const chonTep = useRef<HTMLInputElement>(null);
   const { khoa: khoaGemini } = useKhoaGemini();
@@ -173,6 +177,7 @@ export const DungTuDongPanel: React.FC = () => {
     setLoi("");
     setHetLuot(null);
     setKq(null);
+    setTepXuat(null);
     const ac = new AbortController();
     dung.current = ac;
     const sig = ac.signal;
@@ -592,8 +597,42 @@ export const DungTuDongPanel: React.FC = () => {
       {kq && (
         <div className="space-y-1.5 rounded-[7px] border border-border p-2 text-[10px] text-fg-3">
           <div className="text-[11px] text-fg-2">
-            {kq.kb.tieuDe}: {kq.kb.canh.length} cảnh, {Math.round(kq.giay)} giây. Sửa tiếp trên dòng thời gian, rồi Xuất.
+            {kq.kb.tieuDe}: {kq.kb.canh.length} cảnh, {Math.round(kq.giay)} giây. Xem lại rồi bấm Xuất phim (muốn sửa thì sửa trên dòng thời gian trước).
           </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button
+              type="button"
+              className="h-8 text-[12px]"
+              disabled={!!xuat}
+              onClick={async () => {
+                setXuat({ phan: 0, buoc: "" });
+                try {
+                  const tep = await xuatPhim(kq.kb.tieuDe, (t) => setXuat(t), laBanMayTinh());
+                  if (tep) {
+                    setTepXuat(tep);
+                    const cach = await chiaSeHoacTai(tep);
+                    toast.success("Đã xuất phim", cach === "tai" ? "Phim đã tải về máy." : "Chọn nơi đăng hoặc Lưu video.");
+                  } else toast.success("Đã xuất phim", "Phim đã lưu vào chỗ bạn chọn.");
+                } catch (e) {
+                  if ((e as Error)?.name !== "AbortError") toast.error("Xuất phim không thành", (e as Error)?.message ?? "");
+                } finally {
+                  setXuat(null);
+                }
+              }}
+            >
+              {xuat ? `Đang xuất ${Math.round(xuat.phan * 100)}%` : "Xuất phim"}
+            </Button>
+            {tepXuat && !xuat && (
+              <Button type="button" variant="outline" className="h-8 text-[12px]" onClick={() => void chiaSeHoacTai(tepXuat)}>
+                Chia sẻ / Lưu lại
+              </Button>
+            )}
+          </div>
+          {xuat && (
+            <div className="h-1.5 w-full overflow-hidden rounded bg-bg-1">
+              <div className="h-full bg-accent transition-all" style={{ width: `${Math.round(xuat.phan * 100)}%` }} />
+            </div>
+          )}
           {kq.kb.nguon === "de-tai" && <div className="text-amber-300">Kịch bản do AI viết: soát lại tên, năm, số liệu trước khi đăng.</div>}
           {kq.nguon && (
             <>
