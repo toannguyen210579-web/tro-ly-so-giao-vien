@@ -1,0 +1,8 @@
+# Bản thử trang web của app NTS Dựng Phim bản công cộng (điện thoại, trình duyệt): tệp tĩnh đóng gói từ nhánh ban-cong-cong
+# với NTS_BAN_THU=1. Worker riêng "dung-phim-thu", không đụng Worker "dung-phim" của xưởng.
+name = "dung-phim-thu"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
