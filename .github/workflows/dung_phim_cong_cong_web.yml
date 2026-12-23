@@ -56,6 +56,16 @@ jobs:
         shell: bash
         working-directory: up
         run: pnpm build 2>&1 | tee ../log_build_full.txt | tail -5; tail -120 ../log_build_full.txt > ../log_build.txt
+      # Giọng nhẹ Piper vais1000 (MIT, dữ liệu CC BY 4.0) đặt ngay trên trang, cắt phần 20 MB (Cloudflare giới hạn 25 MB mỗi tệp)
+      - name: Đặt giọng nhẹ lên trang
+        shell: bash
+        run: |
+          D=up/apps/web/dist/nts/giong; mkdir -p "$D"
+          U=https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx
+          curl -fsSL --retry 3 "$U" -o m.onnx; curl -fsSL --retry 3 "$U.json" -o m.json
+          split -b 20000000 -d -a 1 m.onnx "$D/vais1000.phan"
+          python3 -c "import json,os,glob;json.dump({'phan':len(glob.glob('$D/vais1000.phan*')),'byte':os.path.getsize('m.onnx'),'cauHinh':json.load(open('m.json'))},open('$D/vais1000.json','w'))"
+          ls -la "$D"
       - name: Thống kê bản dựng
         shell: bash
         run: |

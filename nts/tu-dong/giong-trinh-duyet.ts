@@ -14,6 +14,8 @@ const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
 const PIPER_WASM = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
 const MO_HINH = "https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx";
 const KHO_DEM = "nts-giong-trinh-duyet-v1";
+// Bản web đặt sẵn mô hình trên chính trang của app, cắt phần dưới 25 MB (thử 23/12/2026: trang gọi thẳng huggingface.co bị trình duyệt từ chối).
+const TREN_TRANG = "/nts/giong/vais1000";
 
 export const GIAY_PHEP =
   "Giọng nhẹ: Piper vi_VN vais1000 (MIT), dữ liệu VAIS-1000 của Quoc Truong Do, Chi Mai Luong (CC BY 4.0); " +
@@ -89,10 +91,42 @@ async function taiDem(url: string, bao?: (u: number) => void): Promise<ArrayBuff
 export async function daCoGiongTrinhDuyet(): Promise<boolean> {
   try {
     const kho = await caches.open(KHO_DEM);
-    return !!(await kho.match(diaChi("nts-piper-mo-hinh", MO_HINH)));
+    return !!((await kho.match(`${TREN_TRANG}.phan0`)) ?? (await kho.match(diaChi("nts-piper-mo-hinh", MO_HINH))));
   } catch {
     return false;
   }
+}
+
+/** Mô hình đặt trên trang của app: { phan, byte, cauHinh }. Không có (bản máy tính, bản dựng thiếu tệp) thì null. */
+async function moHinhTrenTrang(): Promise<{ phan: number; byte: number; cauHinh: CauHinh } | null> {
+  try {
+    const r = await fetch(`${TREN_TRANG}.json`);
+    if (!r.ok) return null;
+    const j = (await r.json()) as { phan?: number; byte?: number; cauHinh?: CauHinh };
+    return j.phan && j.byte && j.cauHinh ? { phan: j.phan, byte: j.byte, cauHinh: j.cauHinh } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function taiMoHinh(bao?: (t: string) => void): Promise<{ b: ArrayBuffer; ch: CauHinh }> {
+  const chu = (u: number) => bao?.(`Đang tải giọng nhẹ ${Math.round(u * 100)}% (khoảng 63 MB, một lần)`);
+  const m = await moHinhTrenTrang();
+  if (m) {
+    const b = new Uint8Array(m.byte);
+    let o = 0;
+    for (let i = 0; i < m.phan; i++) {
+      const p = new Uint8Array(await taiDem(`${TREN_TRANG}.phan${i}`, (u) => chu((i + u) / m.phan)));
+      if (o + p.byteLength > m.byte) throw new Error("Tệp giọng nhẹ tải về không đúng, thử lại.");
+      b.set(p, o);
+      o += p.byteLength;
+    }
+    if (o !== m.byte) throw new Error("Tệp giọng nhẹ tải về chưa đủ, thử lại.");
+    return { b: b.buffer, ch: m.cauHinh };
+  }
+  const mh = diaChi("nts-piper-mo-hinh", MO_HINH);
+  const ch = JSON.parse(new TextDecoder().decode(await taiDem(`${mh}.json`))) as CauHinh;
+  return { b: await taiDem(mh, chu), ch };
 }
 
 let phien: Promise<{ ort: Ort; s: Awaited<ReturnType<Ort["InferenceSession"]["create"]>>; ch: CauHinh }> | null = null;
@@ -105,9 +139,7 @@ function napMay(bao?: (t: string) => void) {
     ort.env.wasm.wasmPaths = diaChi("nts-ort", ORT);
     ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
     await napScript(`${diaChi("nts-piper-wasm", PIPER_WASM)}.js`, "createPiperPhonemize");
-    const mh = diaChi("nts-piper-mo-hinh", MO_HINH);
-    const ch = JSON.parse(new TextDecoder().decode(await taiDem(`${mh}.json`))) as CauHinh;
-    const b = await taiDem(mh, (u) => bao?.(`Đang tải giọng nhẹ ${Math.round(u * 100)}% (khoảng 63 MB, một lần)`));
+    const { b, ch } = await taiMoHinh(bao);
     bao?.("Đang mở giọng…");
     const s = await ort.InferenceSession.create(b);
     return { ort, s, ch };
