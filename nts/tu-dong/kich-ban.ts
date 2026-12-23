@@ -55,6 +55,18 @@ const TU_DUNG = new Set(
   "và với của là có được bị đã đang sẽ những các một hai ba bốn năm sáu bảy tám chín mười này đó kia khi thì mà để cho từ trong ngoài trên dưới về đến tới ra vào lại cũng rất quá nhiều ít hơn nhất không chưa còn đều vẫn nên vì do bởi nếu như theo tại ở người ta họ chúng tôi anh chị em ông bà".split(/\s+/),
 );
 
+/**
+ * Các bậc từ khóa tiếng Việt để tìm hình, hẹp trước rộng sau: hai tên riêng gộp, từng tên riêng, rồi từ khóa thô.
+ * Kho ảnh khớp mọi từ nên một chuỗi dài gần như không ra gì (thử 23/12/2026).
+ */
+export function bacTuKhoa(loi: string): string[] {
+  const ten = (loi.match(/(?<!\p{L})\p{Lu}\p{Ll}+(?:\s+\p{Lu}\p{Ll}+){0,3}/gu) ?? []).filter(
+    (t, i) => !(i === 0 && loi.startsWith(t) && !t.includes(" ")),
+  );
+  const rieng = [...new Set(ten)].slice(0, 3);
+  return [...new Set([rieng.slice(0, 2).join(" "), ...rieng, tuKhoaTho(loi)])].filter(Boolean);
+}
+
 /** Từ khóa thô tiếng Việt: các cụm viết hoa (tên riêng) và danh từ dài, bỏ từ dừng. */
 export function tuKhoaTho(loi: string): string {
   // cụm chữ viết hoa liền nhau (tên riêng); dùng \p{Lu} vì chữ Việt có dấu nằm ngoài khoảng A-Z

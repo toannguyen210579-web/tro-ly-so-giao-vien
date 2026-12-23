@@ -5,7 +5,7 @@
 
 import { xuatPhimBanDo } from "../ban-do/xuat-phim";
 import { soanKichBan, type Canh } from "../phim-de-tai";
-import { chiaCanhTho, lamKyBangGemini, tuKhoaTho, tuKhoaTim, type CanhTuDong, type KichBanTuDong } from "./kich-ban";
+import { chiaCanhTho, lamKyBangGemini, tuKhoaTho, bacTuKhoa, tuKhoaTim, type CanhTuDong, type KichBanTuDong } from "./kich-ban";
 import { timAnh, type KhoaNguon, type TuLieu } from "./nguon-hinh";
 import type { MauKenh } from "./mau-kenh";
 import { vietKichBanMayChu } from "./may-chu";
@@ -100,10 +100,11 @@ export async function chonHinh(
     bao?.(`Đang tìm hình cảnh ${i + 1}/${canh.length} (${q})…`);
     let ds = daTim.get(q);
     if (!ds) {
-      ds = await timAnh(q, khoa, doc, signal).catch(() => [] as TuLieu[]);
-      // từ khóa tiếng Anh không ra gì thì thử từ khóa tiếng Việt thô
-      if (!ds.length && canh[i].tuKhoaViet && canh[i].tuKhoaViet !== q) {
-        ds = await timAnh(canh[i].tuKhoaViet, khoa, doc, signal).catch(() => [] as TuLieu[]);
+      // có từ khóa tiếng Anh (AI viết) thì thử trước; không ra gì thì lần lượt các bậc từ khóa tiếng Việt
+      ds = [];
+      for (const tk of [...new Set([...(canh[i].tuKhoa ? [canh[i].tuKhoa] : []), ...bacTuKhoa(canh[i].loi)])]) {
+        ds = await timAnh(tk, khoa, doc, signal).catch(() => [] as TuLieu[]);
+        if (ds.length) break;
       }
       daTim.set(q, ds);
     }
@@ -112,6 +113,16 @@ export async function chonHinh(
     if (moi) {
       chon[i] = moi;
       daDung.add(moi.url);
+    }
+  }
+  // cảnh vẫn trống: mượn hình chưa dùng của cảnh khác trong cùng phim (cùng đề tài), hơn là để tấm tối
+  const conLai = ungVien.flat().filter((t, i, a) => !t.cuaNguoiDung && !daDung.has(t.url) && a.findIndex((x) => x.url === t.url) === i);
+  for (let i = k; i < canh.length; i++) {
+    const t = chon[i] ? undefined : conLai.shift();
+    if (t) {
+      chon[i] = t;
+      ungVien[i] = [t, ...conLai];
+      daDung.add(t.url);
     }
   }
   return { chon, ungVien };
